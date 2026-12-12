@@ -1,0 +1,25 @@
+# EfficientAT dymn10_as AudioSet benchmark
+# Python 3.10/3.11 recommended.
+#
+# If you have an NVIDIA GPU, install the matching CUDA PyTorch wheels FIRST
+# (see README), then install this file. Otherwise pip installs CPU wheels.
+
+# PyTorch stack (needed for the vendored EfficientAT model + Kaldi mel banks)
+torch==2.5.1
+torchvision==0.20.1
+torchaudio==2.5.1
+
+# Audio I/O and resampling (librosa uses soxr for high-quality resampling)
+numpy==1.26.4
+librosa==0.10.2.post1
+soundfile>=0.12.1
+soxr>=0.3.7
+
+# Benchmarking / server
+psutil>=5.9
+fastapi>=0.115,<1
+uvicorn>=0.30,<1
+nvidia-ml-py>=12.535.133
+
+# AudioSet sample preparation (10-second YouTube segments)
+yt-dlp>=2024.12.13

@@ -1,0 +1,38 @@
+# --- Python ---
+__pycache__/
+*.py[cod]
+*.egg-info/
+.venv/
+venv/
+
+# --- Node / vendored JS runtime binaries (re-fetchable) ---
+node_modules/
+
+# --- Caches ---
+.cache/
+
+# --- Model weights (keep locally, re-download or retrain instead of pushing) ---
+*.onnx
+*.pt
+*.pth
+*.safetensors
+*.bin
+*.ckpt
+
+# --- Vendored third-party runtime/library binaries (re-fetchable) ---
+vad_stt_pipeline/vendor/
+vad_inference/vendor/
+efficient_at_test/katex/
+
+# --- Vendored third-party repo copy (unused scratch/reference) ---
+vad_stt_pipeline/temp_efficientat/
+
+# --- Large downloaded inference models ---
+stt_server_inference/models/
+
+# --- Dataset-like sample/audio dirs ---
+efficient_at_test/samples/audio/
+
+# --- Generated report artifacts ---
+efficient_at_test/workbook/*.png
+efficient_at_test/workbook/*.pdf

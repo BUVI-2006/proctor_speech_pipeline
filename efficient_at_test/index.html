@@ -1,0 +1,455 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>EfficientAT dymn10_as · AudioSet benchmark</title>
+<style>
+  :root {
+    --bg: #0b0f14;
+    --panel: #111821;
+    --panel2: #0e151d;
+    --border: #223041;
+    --text: #e6edf5;
+    --muted: #8ea3b8;
+    --accent: #45d6a4;
+    --accent2: #6aa8ff;
+    --warn: #ffc861;
+    --err: #ff6b7a;
+    --mono: ui-monospace, SFMono-Regular, Menlo, Consolas, "Liberation Mono", monospace;
+  }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; padding: 0; }
+  body {
+    background:
+      radial-gradient(900px 380px at 15% -10%, #123327 0%, transparent 60%),
+      radial-gradient(800px 340px at 100% 0%, #17243b 0%, transparent 55%),
+      var(--bg);
+    color: var(--text);
+    font: 14px/1.5 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+    min-height: 100vh;
+  }
+  .wrap { max-width: 1240px; margin: 0 auto; padding: 26px 20px 60px; }
+  header { display: flex; align-items: flex-start; justify-content: space-between; gap: 18px; margin-bottom: 22px; flex-wrap: wrap; }
+  h1 { font-size: 24px; margin: 0 0 4px; letter-spacing: -0.02em; font-weight: 650; }
+  h1 span { color: var(--accent); font-family: var(--mono); font-size: 20px; }
+  .sub { color: var(--muted); margin: 0; font-size: 13px; }
+  .pill {
+    display: inline-flex; align-items: center; gap: 8px;
+    border: 1px solid var(--border); background: rgba(17,24,33,.8);
+    padding: 7px 12px; border-radius: 999px; color: var(--muted);
+    font-size: 12px; white-space: nowrap;
+  }
+  .dot { width: 8px; height: 8px; border-radius: 50%; background: var(--warn); box-shadow: 0 0 12px var(--warn); }
+  .dot.ok { background: var(--accent); box-shadow: 0 0 12px var(--accent); }
+  .grid { display: grid; gap: 14px; }
+  .panel {
+    background: linear-gradient(180deg, rgba(255,255,255,.018), transparent 60%), var(--panel);
+    border: 1px solid var(--border); border-radius: 14px; padding: 16px;
+  }
+  .controls { display: flex; align-items: flex-end; gap: 14px; flex-wrap: wrap; }
+  .field { display: flex; flex-direction: column; gap: 5px; }
+  .field label { font-size: 11px; color: var(--muted); text-transform: uppercase; letter-spacing: .08em; }
+  input[type=number] {
+    width: 100px; padding: 8px 10px; border-radius: 8px;
+    border: 1px solid var(--border); background: var(--panel2); color: var(--text);
+    font-family: var(--mono); font-size: 13px;
+  }
+  input[type=number]:focus { outline: none; border-color: var(--accent2); }
+  button {
+    padding: 9px 16px; border-radius: 9px; border: 1px solid var(--border);
+    background: var(--panel2); color: var(--text); font: inherit; cursor: pointer;
+    transition: border-color .15s, background .15s, opacity .15s;
+  }
+  button:hover:not(:disabled) { border-color: #3a5069; background: #15202c; }
+  button.primary { background: var(--accent); border-color: var(--accent); color: #04140e; font-weight: 700; }
+  button.primary:hover:not(:disabled) { background: #5ee6b7; }
+  button:disabled { opacity: .45; cursor: wait; }
+  .spacer { flex: 1; }
+  .state { color: var(--muted); font-size: 12px; min-height: 18px; }
+  .state .err { color: var(--err); }
+  .state .ok { color: var(--accent); }
+  .mono { font-family: var(--mono); }
+  .hint { color: var(--muted); font-size: 12px; }
+  .empty { padding: 26px; border: 1px dashed #2d4055; border-radius: 14px; background: rgba(17,24,33,.5); }
+  .empty h2 { margin: 0 0 8px; font-size: 17px; }
+  .empty p { color: var(--muted); margin: 0 0 14px; }
+  pre {
+    margin: 10px 0 0; padding: 14px; border-radius: 10px; overflow: auto;
+    background: #070b10; border: 1px solid var(--border); color: #b8f5dd;
+    font: 12px/1.7 var(--mono);
+  }
+  .section-title { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; margin: 24px 2px 10px; }
+  .section-title h2 { font-size: 15px; margin: 0; letter-spacing: .02em; }
+  .section-title .hint { text-align: right; }
+  .cards { grid-template-columns: repeat(auto-fit, minmax(155px, 1fr)); }
+  .card { background: var(--panel); border: 1px solid var(--border); border-radius: 12px; padding: 13px 14px; min-height: 78px; }
+  .card .k { font-size: 10.5px; letter-spacing: .09em; color: var(--muted); text-transform: uppercase; margin-bottom: 7px; }
+  .card .v { font-family: var(--mono); font-size: 18px; font-weight: 600; letter-spacing: -0.02em; }
+  .card .s { font-size: 11px; color: var(--muted); margin-top: 3px; }
+  .table-wrap { border: 1px solid var(--border); border-radius: 14px; overflow: auto; background: var(--panel); }
+  table { width: 100%; border-collapse: collapse; min-width: 1000px; }
+  thead th {
+    position: sticky; top: 0; z-index: 1; background: #121c27; text-align: left;
+    font-size: 10.5px; text-transform: uppercase; letter-spacing: .09em; color: var(--muted);
+    padding: 11px 12px; border-bottom: 1px solid var(--border); white-space: nowrap;
+  }
+  tbody td { padding: 12px; border-bottom: 1px solid #1a2633; vertical-align: top; }
+  tbody tr:last-child td { border-bottom: none; }
+  tbody tr:hover { background: rgba(106,168,255,.035); }
+  .file { font-family: var(--mono); font-size: 12px; word-break: break-all; max-width: 220px; }
+  .file-meta { color: var(--muted); font-size: 11px; margin-top: 3px; }
+  audio { width: 210px; height: 30px; margin-top: 7px; filter: invert(.9) hue-rotate(160deg); }
+  .chips { display: flex; flex-wrap: wrap; gap: 5px; max-width: 220px; }
+  .chip { border: 1px solid #2c3d51; border-radius: 999px; padding: 2px 8px; font-size: 11px; color: #c5d5e6; background: #0c141d; }
+  .chip.gt { border-color: #2c6755; color: #9cf0d2; background: #0c211a; }
+  .preds { display: flex; flex-direction: column; gap: 5px; min-width: 250px; }
+  .pred-head { display: flex; justify-content: space-between; gap: 10px; font-size: 11px; }
+  .pred-head span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; max-width: 210px; }
+  .pred-head b { font-family: var(--mono); color: var(--muted); font-weight: 500; }
+  .bar { height: 3px; border-radius: 2px; background: #1a2735; overflow: hidden; }
+  .bar i { display: block; height: 100%; background: #3d6d99; }
+  .pred.hit .pred-head span { color: var(--accent); }
+  .pred.hit .bar i { background: var(--accent); }
+  .badge { display: inline-block; padding: 2px 7px; border-radius: 6px; font-size: 10.5px; font-family: var(--mono); white-space: nowrap; }
+  .badge.yes { background: #0c2a20; color: #8cf0ca; border: 1px solid #245d4a; }
+  .badge.no { background: #2a1218; color: #ff9aa5; border: 1px solid #5b2630; }
+  .badge.na { background: #1a2028; color: var(--muted); border: 1px solid #2b3948; }
+  .num { font-family: var(--mono); font-size: 12px; white-space: nowrap; }
+  .saved { margin-top: 12px; font-size: 11px; color: var(--muted); word-break: break-all; }
+  .saved a { color: var(--accent2); }
+  footer { margin-top: 28px; color: #6f8398; font-size: 11.5px; line-height: 1.7; border-top: 1px solid #1a2633; padding-top: 16px; }
+  @media (max-width: 720px) {
+    .wrap { padding: 18px 12px 40px; }
+    h1 { font-size: 20px; }
+    .controls { gap: 10px; }
+    input[type=number] { width: 82px; }
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <div>
+      <h1>EfficientAT <span>dymn10_as</span></h1>
+      <p class="sub">AudioSet sound-event tagging · 527 classes · 32 kHz mono · batch size 1</p>
+    </div>
+    <div class="pill"><span class="dot" id="statusDot"></span><span id="statusText">Checking server…</span></div>
+  </header>
+
+  <section class="panel grid">
+    <div class="controls">
+      <div class="field">
+        <label for="repeats">Repeats / clip</label>
+        <input id="repeats" type="number" min="1" max="50" step="1" value="3">
+      </div>
+      <div class="field">
+        <label for="warmup">Warm-up passes</label>
+        <input id="warmup" type="number" min="0" max="20" step="1" value="1">
+      </div>
+      <div class="field">
+        <label for="threshold">Multi-label threshold</label>
+        <input id="threshold" type="number" min="0" max="1" step="0.05" value="0.5">
+      </div>
+      <button id="btnLoad" type="button">Load model</button>
+      <button id="btnRun" class="primary" type="button">Run benchmark</button>
+      <div class="spacer"></div>
+      <div style="text-align:right">
+        <div class="state" id="runState">Ready.</div>
+        <div class="hint mono" id="elapsed"></div>
+      </div>
+    </div>
+    <div class="hint" id="modelMeta">—</div>
+  </section>
+
+  <div id="emptyState" class="empty" style="margin-top:16px" hidden>
+    <h2>No samples yet</h2>
+    <p>Prepare 20 AudioSet evaluation clips (10-second segments, 32 kHz mono WAV):</p>
+    <pre>pip install -U yt-dlp
+winget install --id Gyan.FFmpeg -e
+python download_samples.py --target 20</pre>
+    <p style="margin-top:12px">Then click <b>Load model</b> (downloads ~40 MB of weights on first use) and <b>Run benchmark</b>.</p>
+  </div>
+
+  <div id="results" hidden>
+    <div class="section-title">
+      <h2>Run metrics</h2>
+      <div class="hint" id="runMeta"></div>
+    </div>
+    <section class="grid cards">
+      <div class="card"><div class="k">Model load</div><div class="v" id="mLoad">—</div><div class="s">includes first-run download</div></div>
+      <div class="card"><div class="k">Latency · mean</div><div class="v" id="mMean">—</div><div class="s" id="mMeanSub">preprocess + forward</div></div>
+      <div class="card"><div class="k">Latency · median</div><div class="v" id="mMedian">—</div><div class="s">pooled runs</div></div>
+      <div class="card"><div class="k">Latency · P95</div><div class="v" id="mP95">—</div><div class="s">pooled runs</div></div>
+      <div class="card"><div class="k">Throughput</div><div class="v" id="mTput">—</div><div class="s">samples / second</div></div>
+      <div class="card"><div class="k">RTF</div><div class="v" id="mRtf">—</div><div class="s">aggregate (lower is better)</div></div>
+      <div class="card"><div class="k">Peak RAM</div><div class="v" id="mRam">—</div><div class="s" id="mRamSub">sampled during run</div></div>
+      <div class="card"><div class="k">Peak VRAM</div><div class="v" id="mVram">—</div><div class="s" id="mVramSub">PyTorch allocated</div></div>
+      <div class="card"><div class="k">CPU / GPU util</div><div class="v" id="mUtil">—</div><div class="s">mean during measurement</div></div>
+      <div class="card"><div class="k">Model size</div><div class="v" id="mSize">—</div><div class="s" id="mParams">—</div></div>
+      <div class="card"><div class="k">Top-1 accuracy</div><div class="v" id="mTop1">—</div><div class="s">top-1 in ground truth</div></div>
+      <div class="card"><div class="k">Top-5 accuracy</div><div class="v" id="mTop5">—</div><div class="s">any GT in top-5</div></div>
+      <div class="card"><div class="k">Precision · macro</div><div class="v" id="mPrec">—</div><div class="s" id="mThresh">threshold 0.5</div></div>
+      <div class="card"><div class="k">Recall · macro</div><div class="v" id="mRec">—</div><div class="s">multi-label</div></div>
+      <div class="card"><div class="k">F1 · macro</div><div class="v" id="mF1">—</div><div class="s" id="mF1Micro">micro —</div></div>
+    </section>
+
+    <div class="section-title">
+      <h2>Per-clip predictions</h2>
+      <div class="hint">Green = label is in that clip's AudioSet ground truth. Scores are sigmoid probabilities.</div>
+    </div>
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>Clip</th>
+            <th>Ground truth</th>
+            <th>Top-5 predictions</th>
+            <th>Latency</th>
+            <th>RTF</th>
+            <th>Hits</th>
+          </tr>
+        </thead>
+        <tbody id="samplesBody"></tbody>
+      </table>
+    </div>
+
+    <div class="saved" id="savedPaths"></div>
+  </div>
+
+  <footer>
+    Latency = host→device copy + 128-bin log-mel + CNN forward, measured at batch size 1 after warm-up.
+    AudioSet ground truth contains positive labels only, so precision/recall at 0.5 are indicative rather than a
+    complete negative-label evaluation. RTF = processing time / audio duration (10 s clips).
+  </footer>
+</div>
+
+<script>
+const $ = (id) => document.getElementById(id);
+
+function esc(value) {
+  return String(value).replace(/[&<>"']/g, (c) => ({
+    "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;"
+  }[c]));
+}
+function fmt(value, digits = 2, suffix = "") {
+  return value === null || value === undefined ? "—" : Number(value).toFixed(digits) + suffix;
+}
+function pct(value, digits = 1) {
+  return value === null || value === undefined ? "—" : (Number(value) * 100).toFixed(digits) + "%";
+}
+function encodePath(path) {
+  return "/audio/" + String(path).split("/").map(encodeURIComponent).join("/");
+}
+function badge(value) {
+  if (value === null || value === undefined) return '<span class="badge na">n/a</span>';
+  return value
+    ? '<span class="badge yes">hit</span>'
+    : '<span class="badge no">miss</span>';
+}
+function setState(text, cls = "") {
+  $("runState").innerHTML = cls ? `<span class="${cls}">${esc(text)}</span>` : esc(text);
+}
+
+let timer = null;
+function startTimer(label) {
+  const started = Date.now();
+  if (timer) clearInterval(timer);
+  $("elapsed").textContent = "0.0 s";
+  timer = setInterval(() => {
+    $("elapsed").textContent = `${label} ${((Date.now() - started) / 1000).toFixed(1)} s`;
+  }, 100);
+}
+function stopTimer() {
+  if (timer) clearInterval(timer);
+  timer = null;
+}
+
+async function getJSON(url, options) {
+  const response = await fetch(url, options);
+  let body = null;
+  try { body = await response.json(); } catch (_) {}
+  if (!response.ok) {
+    const detail = body && body.detail ? body.detail : `${response.status} ${response.statusText}`;
+    throw new Error(detail);
+  }
+  return body;
+}
+
+function setBusy(busy) {
+  $("btnRun").disabled = busy;
+  $("btnLoad").disabled = busy;
+}
+
+async function refreshStatus() {
+  try {
+    const status = await getJSON("/api/status");
+    $("statusDot").classList.toggle("ok", !!status.model_loaded);
+    $("statusText").textContent = status.model_loaded
+      ? `Model loaded · ${status.device}`
+      : `Ready · ${status.device}`;
+    $("modelMeta").textContent =
+      `${status.model} · ${status.sample_count} samples (${status.labeled_sample_count} labelled) · ` +
+      `${status.torch_threads} CPU threads · weights ${status.weights_cached ? "cached" : "not cached"}`;
+    $("emptyState").hidden = status.sample_count > 0;
+    if (status.read_error) {
+      setState(`Sample read error: ${status.read_error}`, "err");
+    }
+    return status;
+  } catch (error) {
+    $("statusDot").classList.remove("ok");
+    $("statusText").textContent = "Server unavailable";
+    setState(error.message, "err");
+    return null;
+  }
+}
+
+function renderMetrics(result) {
+  const m = result.metrics;
+  const model = result.model;
+  const lat = m.latency_ms || {};
+  const ml = m.multilabel || {};
+  const rtf = m.rtf || {};
+
+  $("runMeta").textContent =
+    `${result.config.sample_count} clips · ${result.config.labeled_sample_count} labelled · ` +
+    `${result.config.repeats} repeats · ${result.config.device} · ` +
+    new Date(result.created_at).toLocaleString();
+
+  $("mLoad").textContent = fmt(model.model_load_ms, 0, " ms");
+  $("mMean").textContent = fmt(lat.mean, 2, " ms");
+  $("mMeanSub").textContent = `forward ${fmt(m.forward_ms?.mean, 2)} ms · pre ${fmt(m.preprocess_ms?.mean, 2)} ms`;
+  $("mMedian").textContent = fmt(lat.median, 2, " ms");
+  $("mP95").textContent = fmt(lat.p95, 2, " ms");
+  $("mTput").textContent = fmt(m.throughput_samples_per_sec, 1);
+  $("mRtf").textContent = fmt(rtf.aggregate, 4);
+  $("mRam").textContent = fmt(m.peak_ram_mb, 1, " MB");
+  $("mRamSub").textContent = `process peak ${fmt(m.process_peak_ram_mb, 1)} MB`;
+  $("mVram").textContent = m.peak_vram_allocated_mb === null ? "n/a" : fmt(m.peak_vram_allocated_mb, 1, " MB");
+  $("mVramSub").textContent = m.peak_vram_reserved_mb === null
+    ? "CPU run"
+    : `reserved ${fmt(m.peak_vram_reserved_mb, 1)} MB`;
+  $("mUtil").textContent = `${fmt(m.cpu_utilization_pct, 0, "%")} / ${fmt(m.gpu_utilization_pct, 0, "%")}`;
+  $("mSize").textContent = model.checkpoint_size_mb === null ? "n/a" : fmt(model.checkpoint_size_mb, 1, " MB");
+  $("mParams").textContent = `${(model.num_parameters / 1e6).toFixed(2)}M params`;
+  $("mTop1").textContent = pct(m.top1_accuracy);
+  $("mTop5").textContent = pct(m.top5_accuracy);
+  $("mPrec").textContent = pct(ml.precision_macro);
+  $("mRec").textContent = pct(ml.recall_macro);
+  $("mF1").textContent = pct(ml.f1_macro);
+  $("mF1Micro").textContent = `micro F1 ${pct(ml.f1_micro)}`;
+  $("mThresh").textContent = `threshold ${Number(result.config.threshold).toFixed(2)}`;
+}
+
+function renderSamples(result) {
+  const body = $("samplesBody");
+  body.innerHTML = result.samples.map((s) => {
+    const gt = new Set(s.ground_truth || []);
+    const gtChips = gt.size
+      ? [...gt].map((label) => `<span class="chip gt">${esc(label)}</span>`).join("")
+      : '<span class="chip">unlabelled</span>';
+
+    const preds = (s.top5 || []).map((p) => {
+      const hit = gt.has(p.label);
+      return `<div class="pred${hit ? " hit" : ""}">
+        <div class="pred-head"><span>${esc(p.label)}</span><b>${(p.score * 100).toFixed(1)}%</b></div>
+        <div class="bar"><i style="width:${Math.max(1.5, p.score * 100).toFixed(1)}%"></i></div>
+      </div>`;
+    }).join("");
+
+    const resample = s.audio_meta && s.audio_meta.resampled ? " · resampled" : "";
+    const src = s.audio_meta && s.audio_meta.source_sample_rate
+      ? ` · src ${s.audio_meta.source_sample_rate} Hz`
+      : "";
+    return `<tr>
+      <td>
+        <div class="file">${esc(s.name)}</div>
+        <div class="file-meta">${fmt(s.duration_s, 1)} s · 32 kHz mono${src}${resample}</div>
+        <audio controls preload="none" src="${encodePath(s.file)}"></audio>
+      </td>
+      <td><div class="chips">${gtChips}</div></td>
+      <td><div class="preds">${preds}</div></td>
+      <td class="num">${fmt(s.latency_ms_median, 2)} ms<div class="file-meta">fwd ${fmt(s.forward_ms_median, 2)} ms</div></td>
+      <td class="num">${fmt(s.rtf, 4)}</td>
+      <td>${badge(s.top1_hit)}<div style="margin-top:5px">${badge(s.top5_hit)}</div></td>
+    </tr>`;
+  }).join("");
+}
+
+function renderResult(result) {
+  $("results").hidden = false;
+  renderMetrics(result);
+  renderSamples(result);
+  const saved = result.saved || {};
+  const links = Object.entries(saved).map(([key, path]) => {
+    if (key === "latest_json") {
+      return `<a href="/api/results/latest" download="benchmark_latest.json">download latest JSON</a>`;
+    }
+    return `${esc(key)}: <span class="mono">${esc(path)}</span>`;
+  }).join(" · ");
+  $("savedPaths").innerHTML = links ? `Saved — ${links}` : "";
+}
+
+async function loadLatest() {
+  try {
+    const result = await getJSON("/api/results/latest");
+    renderResult(result);
+  } catch (_) {
+    // No previous run yet.
+  }
+}
+
+async function loadModel() {
+  setBusy(true);
+  setState("Loading dymn10_as (first run downloads weights)…");
+  startTimer("loading");
+  try {
+    const response = await getJSON("/api/model/load", { method: "POST" });
+    setState(`Model loaded in ${fmt(response.load_ms, 0)} ms on ${response.model.device}.`, "ok");
+    await refreshStatus();
+  } catch (error) {
+    setState(`Model load failed: ${error.message}`, "err");
+  } finally {
+    stopTimer();
+    setBusy(false);
+    $("elapsed").textContent = "";
+  }
+}
+
+async function runBenchmark() {
+  setBusy(true);
+  setState("Running benchmark…");
+  startTimer("running");
+  try {
+    const body = {
+      repeats: Math.max(1, parseInt($("repeats").value || "3", 10)),
+      warmup: Math.max(0, parseInt($("warmup").value || "1", 10)),
+      threshold: Math.min(1, Math.max(0, parseFloat($("threshold").value || "0.5")))
+    };
+    const result = await getJSON("/api/benchmark", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify(body)
+    });
+    renderResult(result);
+    setState("Benchmark complete.", "ok");
+    await refreshStatus();
+  } catch (error) {
+    setState(`Benchmark failed: ${error.message}`, "err");
+  } finally {
+    stopTimer();
+    setBusy(false);
+    $("elapsed").textContent = "";
+  }
+}
+
+$("btnRun").addEventListener("click", runBenchmark);
+$("btnLoad").addEventListener("click", loadModel);
+
+(async function init() {
+  await refreshStatus();
+  await loadLatest();
+})();
+</script>
+</body>
+</html>

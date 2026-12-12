@@ -1,0 +1,805 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+  <meta charset="utf-8">
+  <title>Browser VAD + Parakeet-TDT STT Pipeline</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <style>
+    :root {
+      --bg: #0f172a;
+      --surface: #1e293b;
+      --surface-border: #334155;
+      --text: #f8fafc;
+      --text-muted: #94a3b8;
+      --primary: #2563eb;
+      --primary-hover: #1d4ed8;
+      --success: #10b981;
+      --success-bg: #064e3b;
+      --danger: #ef4444;
+      --danger-hover: #dc2626;
+      --warn: #f59e0b;
+      --card-bg: #1e293b;
+      --accent: #38bdf8;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.5;
+      padding-bottom: 60px;
+    }
+
+    header {
+      background: #0b1120;
+      border-bottom: 1px solid var(--surface-border);
+      padding: 16px 24px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+
+    header h1 {
+      font-size: 1.25rem;
+      font-weight: 600;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    header h1 span {
+      background: #3b82f6;
+      color: #fff;
+      font-size: 0.75rem;
+      padding: 2px 8px;
+      border-radius: 9999px;
+      font-weight: 500;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+    }
+
+    .status-strip {
+      display: flex;
+      gap: 16px;
+      font-size: 0.85rem;
+      align-items: center;
+      flex-wrap: wrap;
+    }
+
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 4px 10px;
+      border-radius: 9999px;
+      font-weight: 500;
+      font-size: 0.78rem;
+      border: 1px solid transparent;
+    }
+
+    .badge.green {
+      background: rgba(16, 185, 129, 0.15);
+      color: #34d399;
+      border-color: rgba(16, 185, 129, 0.3);
+    }
+
+    .badge.red {
+      background: rgba(239, 68, 68, 0.15);
+      color: #f87171;
+      border-color: rgba(239, 68, 68, 0.3);
+    }
+
+    .badge.yellow {
+      background: rgba(245, 158, 11, 0.15);
+      color: #fbbf24;
+      border-color: rgba(245, 158, 11, 0.3);
+    }
+
+    .badge.slate {
+      background: rgba(148, 163, 184, 0.15);
+      color: #cbd5e1;
+      border-color: rgba(148, 163, 184, 0.3);
+    }
+
+    .badge .dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: currentColor;
+    }
+
+    .badge.green .dot {
+      box-shadow: 0 0 8px currentColor;
+    }
+
+    main {
+      max-width: 1240px;
+      margin: 20px auto;
+      padding: 0 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+    }
+
+    /* Grid Layout */
+    .top-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 20px;
+    }
+
+    @media (max-width: 900px) {
+      .top-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--surface-border);
+      border-radius: 8px;
+      padding: 18px;
+    }
+
+    .card-title {
+      font-size: 0.95rem;
+      font-weight: 600;
+      color: var(--text);
+      margin-bottom: 14px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    /* Controls */
+    .controls-row {
+      display: flex;
+      gap: 12px;
+      align-items: center;
+      margin-bottom: 16px;
+      flex-wrap: wrap;
+    }
+
+    button.btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 9px 18px;
+      font-size: 0.9rem;
+      font-weight: 600;
+      border: none;
+      border-radius: 6px;
+      cursor: pointer;
+      transition: background 0.15s ease, opacity 0.15s ease;
+    }
+
+    button.btn:disabled {
+      opacity: 0.45;
+      cursor: not-allowed;
+    }
+
+    button.btn-primary {
+      background: #10b981;
+      color: #fff;
+    }
+
+    button.btn-primary:hover:not(:disabled) {
+      background: #059669;
+    }
+
+    button.btn-danger {
+      background: var(--danger);
+      color: #fff;
+    }
+
+    button.btn-danger:hover:not(:disabled) {
+      background: var(--danger-hover);
+    }
+
+    button.btn-secondary {
+      background: #334155;
+      color: #f8fafc;
+    }
+
+    button.btn-secondary:hover:not(:disabled) {
+      background: #475569;
+    }
+
+    .timer-display {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      font-size: 1.4rem;
+      font-weight: 700;
+      color: var(--accent);
+      padding: 4px 12px;
+      background: #0f172a;
+      border: 1px solid var(--surface-border);
+      border-radius: 6px;
+      letter-spacing: 0.05em;
+    }
+
+    /* VAD Live Indicator */
+    .vad-live-box {
+      background: #0f172a;
+      border: 1px solid var(--surface-border);
+      border-radius: 6px;
+      padding: 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .vad-indicator-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .vad-state-pill {
+      font-size: 0.95rem;
+      font-weight: 700;
+      padding: 6px 16px;
+      border-radius: 9999px;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      transition: all 0.1s ease;
+    }
+
+    .vad-state-pill.non-speech {
+      background: #334155;
+      color: #94a3b8;
+    }
+
+    .vad-state-pill.speech {
+      background: #10b981;
+      color: #fff;
+      box-shadow: 0 0 16px rgba(16, 185, 129, 0.4);
+      animation: pulse 1s infinite alternate;
+    }
+
+    @keyframes pulse {
+      from {
+        box-shadow: 0 0 8px rgba(16, 185, 129, 0.3);
+      }
+
+      to {
+        box-shadow: 0 0 20px rgba(16, 185, 129, 0.7);
+      }
+    }
+
+    .prob-bar-container {
+      position: relative;
+      background: #1e293b;
+      height: 18px;
+      border-radius: 9999px;
+      overflow: hidden;
+      border: 1px solid #334155;
+    }
+
+    .prob-bar-fill {
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(90deg, #3b82f6, #10b981);
+      transition: width 0.05s linear;
+    }
+
+    .prob-threshold-marker {
+      position: absolute;
+      top: 0;
+      bottom: 0;
+      width: 2px;
+      background: #ef4444;
+      z-index: 2;
+    }
+
+    /* Stats Grid */
+    .stats-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 10px;
+    }
+
+    @media (max-width: 900px) {
+      .stats-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+
+    .stat-box {
+      background: #0f172a;
+      border: 1px solid var(--surface-border);
+      border-radius: 6px;
+      padding: 10px 12px;
+    }
+
+    .stat-label {
+      font-size: 0.75rem;
+      color: var(--text-muted);
+      margin-bottom: 4px;
+    }
+
+    .stat-value {
+      font-size: 1.25rem;
+      font-weight: 700;
+      font-family: ui-monospace, SFMono-Regular, monospace;
+      color: var(--text);
+    }
+
+    .stat-value.highlight {
+      color: #38bdf8;
+    }
+
+    .stat-value.green {
+      color: #34d399;
+    }
+
+    .stat-value.red {
+      color: #f87171;
+    }
+
+    /* Configuration Toggle */
+    details.config-drawer {
+      background: #0f172a;
+      border: 1px solid var(--surface-border);
+      border-radius: 6px;
+      padding: 10px 14px;
+      margin-top: 12px;
+    }
+
+    details.config-drawer summary {
+      cursor: pointer;
+      font-size: 0.85rem;
+      font-weight: 600;
+      color: var(--accent);
+      user-select: none;
+    }
+
+    .config-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+      gap: 12px;
+      margin-top: 12px;
+      font-size: 0.8rem;
+    }
+
+    .config-item {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    .config-item label {
+      color: var(--text-muted);
+      font-size: 0.75rem;
+    }
+
+    .config-item input {
+      background: #1e293b;
+      border: 1px solid var(--surface-border);
+      color: #fff;
+      padding: 5px 8px;
+      border-radius: 4px;
+      font-size: 0.85rem;
+    }
+
+    /* Live Transcription Section */
+    .transcription-card {
+      background: var(--surface);
+      border: 1px solid var(--surface-border);
+      border-radius: 8px;
+      padding: 18px;
+    }
+
+    .table-container {
+      overflow-x: auto;
+      margin-top: 10px;
+    }
+
+    table.transcript-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.88rem;
+    }
+
+    table.transcript-table th {
+      text-align: left;
+      padding: 10px 12px;
+      background: #0f172a;
+      border-bottom: 2px solid var(--surface-border);
+      color: var(--text-muted);
+      font-weight: 600;
+      font-size: 0.78rem;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+    }
+
+    table.transcript-table td {
+      padding: 12px;
+      border-bottom: 1px solid var(--surface-border);
+      vertical-align: middle;
+    }
+
+    table.transcript-table tr:hover {
+      background: rgba(255, 255, 255, 0.02);
+    }
+
+    .transcript-text {
+      font-size: 0.95rem;
+      font-weight: 500;
+      color: #ffffff;
+      line-height: 1.4;
+    }
+
+    .transcript-text.empty {
+      color: var(--text-muted);
+      font-style: italic;
+    }
+
+    .audio-btn {
+      background: #334155;
+      color: #f8fafc;
+      border: none;
+      border-radius: 4px;
+      padding: 4px 8px;
+      cursor: pointer;
+      font-size: 0.75rem;
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+    }
+
+    .audio-btn:hover {
+      background: #475569;
+    }
+
+    /* Audio Event Labels styling */
+    .event-labels-cell {
+      display: flex;
+      flex-direction: column;
+      gap: 3px;
+      min-width: 180px;
+      max-width: 260px;
+    }
+
+    .event-tag {
+      background: rgba(15, 23, 42, 0.6);
+      padding: 3px 6px;
+      border-radius: 4px;
+      border: 1px solid rgba(51, 65, 85, 0.6);
+    }
+
+    .event-header {
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.75rem;
+      margin-bottom: 2px;
+    }
+
+    .event-name {
+      font-weight: 600;
+      color: #f1f5f9;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      max-width: 140px;
+    }
+
+    .event-score {
+      font-family: ui-monospace, SFMono-Regular, monospace;
+      color: #38bdf8;
+      font-weight: 600;
+      font-size: 0.72rem;
+    }
+
+    .event-mini-bar {
+      height: 3px;
+      background: #334155;
+      border-radius: 2px;
+      overflow: hidden;
+    }
+
+    .event-mini-bar-fill {
+      height: 100%;
+      background: linear-gradient(90deg, #38bdf8, #a855f7);
+      border-radius: 2px;
+    }
+
+    .timing-badge {
+      font-size: 0.72rem;
+      color: var(--text-muted);
+      font-family: ui-monospace, SFMono-Regular, monospace;
+    }
+
+    /* Modal for JSON View */
+    dialog#reportModal {
+      margin: auto;
+      background: #0f172a;
+      color: #f8fafc;
+      border: 1px solid var(--surface-border);
+      border-radius: 8px;
+      padding: 20px;
+      max-width: 800px;
+      width: 90vw;
+      max-height: 80vh;
+      box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.5);
+    }
+
+    dialog#reportModal::backdrop {
+      background: rgba(0, 0, 0, 0.7);
+    }
+
+    dialog#reportModal pre {
+      background: #020617;
+      padding: 12px;
+      border-radius: 6px;
+      overflow: auto;
+      max-height: 55vh;
+      font-size: 0.8rem;
+      color: #a5f3fc;
+      border: 1px solid #1e293b;
+    }
+
+    .empty-state {
+      text-align: center;
+      padding: 40px 20px;
+      color: var(--text-muted);
+      font-size: 0.9rem;
+    }
+  </style>
+</head>
+
+<body>
+
+  <header>
+    <h1>
+      Browser VAD + Parakeet-TDT STT
+      <span>Experimental Pipeline</span>
+    </h1>
+    <div class="status-strip">
+      <div id="micStatus" class="badge slate">
+        <span class="dot"></span> Mic: Not Active
+      </div>
+      <div id="sttStatus" class="badge yellow">
+        <span class="dot"></span> STT: Checking...
+      </div>
+      <div id="classifierStatus" class="badge yellow">
+        <span class="dot"></span> Classifier: Checking...
+      </div>
+      <div id="modelStatus" class="badge slate">
+        <span class="dot"></span> Silero VAD: Loading...
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <div class="top-grid">
+      <!-- Recording Controls Card -->
+      <div class="card">
+        <div class="card-title">
+          <span>Recording Controls</span>
+          <span class="timer-display" id="sessionTimer">00:00.0</span>
+        </div>
+
+        <div class="controls-row">
+          <button id="startBtn" class="btn btn-primary" disabled>
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor">
+              <circle cx="12" cy="12" r="10" />
+            </svg>
+            Start Recording
+          </button>
+          <button id="stopBtn" class="btn btn-danger" disabled>
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor">
+              <rect x="4" y="4" width="16" height="16" rx="2" />
+            </svg>
+            Stop Recording
+          </button>
+          <button id="downloadReportBtn" class="btn btn-secondary" disabled title="Download JSON session report">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
+              <polyline points="7 10 12 15 17 10" />
+              <line x1="12" y1="15" x2="12" y2="3" />
+            </svg>
+            Download JSON Report
+          </button>
+          <button id="viewReportBtn" class="btn btn-secondary" disabled title="Inspect JSON in modal">
+            View JSON
+          </button>
+        </div>
+
+        <!-- Real-Time VAD Meter -->
+        <div class="vad-live-box">
+          <div class="vad-indicator-row">
+            <div>
+              <div style="font-size:0.75rem; color:var(--text-muted); margin-bottom:2px;">Current VAD State</div>
+              <div id="vadStatePill" class="vad-state-pill non-speech">NON-SPEECH</div>
+            </div>
+            <div style="text-align:right;">
+              <div style="font-size:0.75rem; color:var(--text-muted); margin-bottom:2px;">Speech Confidence</div>
+              <div id="vadProbText" style="font-family:ui-monospace,monospace; font-size:1.1rem; font-weight:700;">0.00
+              </div>
+            </div>
+          </div>
+
+          <div>
+            <div class="prob-bar-container">
+              <div id="probBarFill" class="prob-bar-fill"></div>
+              <div id="thresholdMarker" class="prob-threshold-marker" style="left: 50%;"></div>
+            </div>
+            <div
+              style="display:flex; justify-content:space-between; font-size:0.7rem; color:var(--text-muted); margin-top:2px;">
+              <span>0.0</span>
+              <span id="thresholdLabel">Threshold: 0.50</span>
+              <span>1.0</span>
+            </div>
+          </div>
+
+          <div style="margin-top: 6px; padding-top: 6px; border-top: 1px dashed #334155;">
+            <div
+              style="display:flex; justify-content:space-between; font-size:0.75rem; color:var(--text-muted); margin-bottom:2px;">
+              <span>Microphone Input Level (RMS)</span>
+              <span id="micRmsText" style="font-family:ui-monospace,monospace;">0.0</span>
+            </div>
+            <div class="prob-bar-container" style="height: 8px;">
+              <div id="micRmsBar" class="prob-bar-fill"
+                style="background: linear-gradient(90deg, #38bdf8, #a855f7); width: 0%;"></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Config Drawer -->
+        <details class="config-drawer">
+          <summary>⚙ Pipeline Configuration & Thresholds</summary>
+          <div class="config-grid">
+            <div class="config-item">
+              <label for="cfgThreshold">VAD Speech Threshold (0-1)</label>
+              <input type="number" id="cfgThreshold" min="0.1" max="0.95" step="0.05" value="0.50">
+            </div>
+            <div class="config-item">
+              <label for="cfgMinSpeech">Min Speech Duration (ms)</label>
+              <input type="number" id="cfgMinSpeech" min="50" max="2000" step="50" value="250">
+            </div>
+            <div class="config-item">
+              <label for="cfgMinSilence">Pause / Hangover Duration (ms)</label>
+              <input type="number" id="cfgMinSilence" min="100" max="3000" step="50" value="500">
+            </div>
+            <div class="config-item">
+              <label for="cfgPreSpeech">Pre-speech Padding (ms)</label>
+              <input type="number" id="cfgPreSpeech" min="0" max="1000" step="50" value="250">
+            </div>
+            <div class="config-item">
+              <label for="cfgPostSpeech">Post-speech Padding (ms)</label>
+              <input type="number" id="cfgPostSpeech" min="0" max="1000" step="50" value="200">
+            </div>
+            <div class="config-item">
+              <label for="cfgSttUrl">STT Server URL (Port 8001)</label>
+              <input type="text" id="cfgSttUrl" value="http://127.0.0.1:8001">
+            </div>
+            <div class="config-item">
+              <label for="cfgClassifierUrl">Classifier URL (Port 8002)</label>
+              <input type="text" id="cfgClassifierUrl" value="http://127.0.0.1:8002">
+            </div>
+            <div class="config-item">
+              <label for="cfgClassifierTopK">Classifier Top-K Results</label>
+              <input type="number" id="cfgClassifierTopK" min="1" max="20" step="1" value="5">
+            </div>
+            <div class="config-item">
+              <label for="cfgClassifierThreshold">Classifier Score Threshold</label>
+              <input type="number" id="cfgClassifierThreshold" min="0.01" max="0.9" step="0.02" value="0.05">
+            </div>
+          </div>
+        </details>
+      </div>
+
+      <!-- VAD Statistics Card -->
+      <div class="card">
+        <div class="card-title">
+          <span>Session Statistics</span>
+          <button id="clearStatsBtn" class="btn btn-secondary" style="padding:4px 8px; font-size:0.75rem;">Reset
+            Stats</button>
+        </div>
+
+        <div class="stats-grid">
+          <div class="stat-box">
+            <div class="stat-label">Total Audio Duration</div>
+            <div id="statTotalAudio" class="stat-value">0.0 s</div>
+          </div>
+          <div class="stat-box">
+            <div class="stat-label">Speech Duration (VAD)</div>
+            <div id="statSpeechDuration" class="stat-value highlight">0.0 s</div>
+          </div>
+          <div class="stat-box">
+            <div class="stat-label">Non-Speech Duration</div>
+            <div id="statNonSpeechDuration" class="stat-value">0.0 s</div>
+          </div>
+          <div class="stat-box">
+            <div class="stat-label">Speech Segments Selected</div>
+            <div id="statSegmentsDetected" class="stat-value green">0</div>
+          </div>
+
+          <div class="stat-box">
+            <div class="stat-label">Segments Sent to STT</div>
+            <div id="statSentStt" class="stat-value">0</div>
+          </div>
+          <div class="stat-box">
+            <div class="stat-label">Successful Transcriptions</div>
+            <div id="statSuccessStt" class="stat-value green">0</div>
+          </div>
+          <div class="stat-box">
+            <div class="stat-label">Failed STT Requests</div>
+            <div id="statFailedStt" class="stat-value red">0</div>
+          </div>
+          <div class="stat-box">
+            <div class="stat-label">Rejected 32ms Chunks</div>
+            <div id="statRejectedChunks" class="stat-value" title="Non-speech chunks (32 ms) rejected by VAD">0</div>
+          </div>
+        </div>
+
+        <div style="margin-top:14px; font-size:0.78rem; color:var(--text-muted); line-height:1.4;">
+          <span>Missed Speech Segments: <strong id="statMissedSegments" style="color:#cbd5e1;">null (No ground-truth
+              annotation)</strong></span>
+          <br>
+          <span>VAD operates on 32 ms chunks (512 samples @ 16 kHz). Speech tracker segments utterances using pause
+            thresholds and sends confirmed audio to local Parakeet-TDT.</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Live Transcription Area Card -->
+    <div class="transcription-card">
+      <div class="card-title">
+        <span>Live Transcription Results</span>
+        <span style="font-size:0.8rem; color:var(--text-muted);" id="transcriptionCount">0 segments</span>
+      </div>
+
+      <div class="table-container">
+        <table class="transcript-table">
+          <thead>
+            <tr>
+              <th style="width:60px;">ID</th>
+              <th style="width:90px;">Time</th>
+              <th style="width:80px;">Duration</th>
+              <th style="width:110px;">VAD Decision</th>
+              <th style="min-width:180px;">Audio Events (EfficientAT)</th>
+              <th style="width:85px;">Cls Time</th>
+              <th style="width:110px;">STT Status</th>
+              <th style="width:85px;">STT Time</th>
+              <th>Transcript</th>
+              <th style="width:75px;">Audio</th>
+            </tr>
+          </thead>
+          <tbody id="transcriptBody">
+            <tr id="emptyRow">
+              <td colspan="10" class="empty-state">
+                No speech segments recorded yet. Click <strong>Start Recording</strong> and speak into your microphone.
+              </td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </main>
+
+  <!-- JSON Report Modal -->
+  <dialog id="reportModal">
+    <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:12px;">
+      <h3 style="font-size:1rem; font-weight:600;">Session JSON Report</h3>
+      <button id="closeModalBtn" class="btn btn-secondary" style="padding:4px 10px;">Close</button>
+    </div>
+    <pre><code id="jsonReportCode">{}</code></pre>
+    <div style="display:flex; justify-content:flex-end; gap:8px; margin-top:12px;">
+      <button id="modalDownloadBtn" class="btn btn-primary" style="padding:6px 14px;">Download Report</button>
+    </div>
+  </dialog>
+
+  <script type="module" src="/frontend/js/app.js"></script>
+</body>
+
+</html>

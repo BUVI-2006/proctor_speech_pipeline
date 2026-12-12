@@ -1,0 +1,340 @@
+<!-- ============================ 05 PART A DIVIDER ============================ -->
+<section class="page divider" data-folio="A">
+  <div class="divider-inner">
+    <div class="partno">Part A &middot; Pages 05&ndash;16</div>
+    <h1>Quadratic<br>Equations</h1>
+    <div class="tagline">Every question in this chapter is about one of three things: the discriminant \(D\), the pair \((S,P)\), or the value \(f(k)\) at a boundary. Identify which one, and the algebra collapses.</div>
+    <div class="bigrule"></div>
+
+    <table class="route">
+      <tbody>
+        <tr><td>A1.1</td><td>Roots, discriminant, nature, symmetric functions, power sums</td><td>p. 06</td></tr>
+        <tr><td>A1.2</td><td>Transformations, special coefficients, graph, range</td><td>p. 07</td></tr>
+        <tr><td>A1.3</td><td>Location of roots, sign scheme, inequalities</td><td>p. 08</td></tr>
+        <tr><td>A1.4</td><td>Common roots, reducible equations, radicals, modulus</td><td>p. 09</td></tr>
+        <tr><td>A2</td><td>Top five PYQ themes; shortcuts and traps</td><td>p. 10</td></tr>
+        <tr><td>A3&ndash;A4</td><td>Levels 1, 2 and 3 with fastest-route solutions</td><td>p. 12</td></tr>
+        <tr><td>A5</td><td>PYQ Vault 2021&ndash;2025 (12 questions)</td><td>p. 14</td></tr>
+        <tr><td>A6</td><td>Error control, self-test, final checks</td><td>p. 16</td></tr>
+      </tbody>
+    </table>
+
+    <div class="grid3" style="margin-top:9mm">
+      <div><div class="kicker" style="margin-bottom:.5mm">Coverage</div><div style="font-size:15pt;font-weight:700">14</div><div class="tiny muted">testable result groups</div></div>
+      <div><div class="kicker" style="margin-bottom:.5mm">Practice</div><div style="font-size:15pt;font-weight:700">9 + 12</div><div class="tiny muted">model + vault questions</div></div>
+      <div><div class="kicker" style="margin-bottom:.5mm">Target</div><div style="font-size:15pt;font-weight:700">90 sec</div><div class="tiny muted">per standard question</div></div>
+    </div>
+
+    <div class="bottom">
+      <b>The one-line big idea:</b> a quadratic is completely controlled by its vertex and its two roots. \(D\) tells you whether the roots are real; \(f(k)\) tells you where they sit relative to \(k\).
+    </div>
+  </div>
+</section>
+
+<!-- ============================ 06 A1.1 ============================ -->
+<section class="page" data-folio="A1.1">
+  <div class="ph"><span>Part A &middot; Quadratic Equations</span><span class="r">A1.1 &middot; Roots, nature, symmetric functions</span></div>
+
+  <div class="kicker">A1 &middot; Concept compression</div>
+  <h2><span class="num">A1.1</span>Roots, nature and symmetric functions</h2>
+  <p class="small" style="margin-bottom:2mm">Assume \(a,b,c\in\mathbb{R}\), \(a\ne0\), unless stated. The four quantities \(D,\ S,\ P,\ f(k)\) cover almost every JEE Main item here.</p>
+
+  <h3>1 &middot; The formula you must never re-derive</h3>
+  <table class="tight">
+    <thead><tr><th style="width:36mm">Object</th><th>Result</th><th style="width:55mm">Use it when</th></tr></thead>
+    <tbody>
+      <tr><td class="leadcol">Standard form</td><td>\(ax^2+bx+c=0,\ a\ne0\)</td><td>Check the leading coefficient first &mdash; always.</td></tr>
+      <tr><td class="leadcol">Roots</td><td>\(\displaystyle \alpha,\beta=\frac{-b\pm\sqrt{D}}{2a},\quad D=b^2-4ac\)</td><td>Only when factorisation is not obvious.</td></tr>
+      <tr><td class="leadcol">Sum and product</td><td>\(\displaystyle S=\alpha+\beta=-\frac ba,\qquad P=\alpha\beta=\frac ca\)</td><td>Any symmetric expression; avoids finding roots.</td></tr>
+      <tr><td class="leadcol">Forming an equation</td><td>\(x^2-Sx+P=0\); non-monic: \(a(x^2-Sx+P)=0\)</td><td>&ldquo;Find the equation whose roots are&hellip;&rdquo;</td></tr>
+      <tr><td class="leadcol">Root difference</td><td>\(\displaystyle |\alpha-\beta|=\frac{\sqrt{D}}{|a|}\)</td><td>&ldquo;Roots differ by&hellip;&rdquo;, distance between roots.</td></tr>
+      <tr><td class="leadcol">Vertex / axis</td><td>\(\displaystyle \left(-\frac{b}{2a},\ -\frac{D}{4a}\right),\quad x=-\frac{b}{2a}\)</td><td>Max-min, range, location, graph questions.</td></tr>
+      <tr><td class="leadcol">Factor form</td><td>\(f(x)=a(x-\alpha)(x-\beta)\), \(f(0)=c\)</td><td>Sign charts and quick evaluations.</td></tr>
+    </tbody>
+  </table>
+
+  <h3>2 &middot; Nature of roots &mdash; say the condition, not the story</h3>
+  <table class="tight">
+    <thead><tr><th style="width:27mm">Discriminant</th><th style="width:40mm">Roots (real coefficients)</th><th>Graph of \(y=ax^2+bx+c\)</th><th style="width:38mm">Exam phrasing</th></tr></thead>
+    <tbody>
+      <tr><td class="leadcol">\(D\gt0\)</td><td>Two distinct real roots</td><td>Cuts the \(x\)-axis at two points.</td><td>&ldquo;real and distinct&rdquo;</td></tr>
+      <tr><td class="leadcol">\(D=0\)</td><td>Two equal real roots \(=-b/2a\)</td><td>Touches the \(x\)-axis at the vertex.</td><td>&ldquo;equal roots&rdquo;, &ldquo;perfect square&rdquo;</td></tr>
+      <tr><td class="leadcol">\(D\lt0\)</td><td>Non-real conjugate pair \(p\pm iq\)</td><td>Never meets the \(x\)-axis; sign of \(a\) throughout.</td><td>&ldquo;no real roots&rdquo;, &ldquo;imaginary roots&rdquo;</td></tr>
+      <tr><td class="leadcol">Extra</td><td colspan="3">If \(a,b,c\in\mathbb{Q}\) and \(D\) is a perfect square, both roots are rational. If one root is \(p+\sqrt q\) (with \(p,q\in\mathbb{Q}\), \(q\) not a square), the other is \(p-\sqrt q\). A non-real root forces its conjugate to be a root &mdash; <b>only when coefficients are real</b>.</td></tr>
+    </tbody>
+  </table>
+
+  <div class="box">
+    <div class="bt">The assumption that decides the answer</div>
+    <p style="margin-bottom:0">&ldquo;Real coefficients&rdquo; is not decoration. For \(x^2+ix+1=0\), the roots do <b>not</b> come in conjugate pairs. If a question gives complex coefficients, abandon the conjugate-root theorem and solve directly.</p>
+  </div>
+
+  <h3>3 &middot; Symmetric functions &mdash; the 15-second table</h3>
+  <table class="tight">
+    <thead><tr><th>Expression</th><th>In terms of \(S=\alpha+\beta,\ P=\alpha\beta\)</th><th>Expression</th><th>In terms of \(S,P\)</th></tr></thead>
+    <tbody>
+      <tr><td>\(\alpha^2+\beta^2\)</td><td>\(S^2-2P\)</td><td>\(\alpha^3+\beta^3\)</td><td>\(S^3-3PS\)</td></tr>
+      <tr><td>\(\alpha^4+\beta^4\)</td><td>\((S^2-2P)^2-2P^2\)</td><td>\(\alpha^2\beta+\alpha\beta^2\)</td><td>\(PS\)</td></tr>
+      <tr><td>\(\dfrac1\alpha+\dfrac1\beta\)</td><td>\(\dfrac SP\)</td><td>\(\dfrac{\alpha}{\beta}+\dfrac{\beta}{\alpha}\)</td><td>\(\dfrac{S^2-2P}{P}\)</td></tr>
+      <tr><td>\(\dfrac1{\alpha^2}+\dfrac1{\beta^2}\)</td><td>\(\dfrac{S^2-2P}{P^2}\)</td><td>\((\alpha+1)(\beta+1)\)</td><td>\(P+S+1\)</td></tr>
+      <tr><td>\(\alpha^3\beta+\alpha\beta^3\)</td><td>\(P(S^2-2P)\)</td><td>\((\alpha-\beta)^2\)</td><td>\(S^2-4P=\dfrac{D}{a^2}\)</td></tr>
+      <tr><td>\(\alpha^2+\beta^2+\alpha\beta\)</td><td>\(S^2-P\)</td><td>\(\alpha^3\beta^2+\alpha^2\beta^3\)</td><td>\(P^2S\)</td></tr>
+    </tbody>
+  </table>
+
+  <h3>4 &middot; Power sums without expanding</h3>
+  <div class="grid2" style="align-items:start">
+    <div>
+      <p class="small">For \(S_n=\alpha^n+\beta^n\), each root satisfies \(x^2=Sx-P\). Hence</p>
+      \[S_n=S\,S_{n-1}-P\,S_{n-2},\qquad S_0=2,\quad S_1=S.\]
+      <p class="small" style="margin-bottom:0">This is faster than computing \(\alpha^n,\beta^n\) and safer than expanding.</p>
+    </div>
+    <div class="box" style="margin-top:0">
+      <div class="bt">Micro-example &mdash; \(x^2-3x+2=0\)</div>
+      <p class="small" style="margin-bottom:0">\(S=3,\ P=2\), so \(S_2=5,\ S_3=9,\ S_4=17,\ S_5=33\). Roots \(1,2\) confirm it.</p>
+    </div>
+  </div>
+
+  <div class="trap">
+    <div class="bt">Trap &mdash; \(\alpha^2+\beta^2\ne(\alpha+\beta)^2\)</div>
+    <p style="margin-bottom:0">The missing term is \(-2\alpha\beta\): write \(S^2-2P\) before touching numbers. Likewise \(\alpha^3+\beta^3=(S^3-3PS)\), not \(S^3\).</p>
+  </div>
+
+  <div class="pf"><span><b>A1.1</b> &middot; Concept compression</span><span class="pn"></span></div>
+</section>
+
+<!-- ============================ 07 A1.2 ============================ -->
+<section class="page" data-folio="A1.2">
+  <div class="ph"><span>Part A &middot; Quadratic Equations</span><span class="r">A1.2 &middot; Transformations, special coefficients, graph</span></div>
+
+  <div class="kicker">A1 &middot; Concept compression</div>
+  <h2><span class="num">A1.2</span>Transformations, special coefficients, graph</h2>
+
+  <h3>1 &middot; New roots &rarr; new equation</h3>
+  <table class="tight">
+    <thead><tr><th style="width:38mm">If roots become</th><th>Equation (from \(ax^2+bx+c=0\))</th><th style="width:46mm">Fast way to remember</th></tr></thead>
+    <tbody>
+      <tr><td class="leadcol">\(-\alpha,\ -\beta\)</td><td>\(ax^2-bx+c=0\)</td><td>Replace \(x\) by \(-x\).</td></tr>
+      <tr><td class="leadcol">\(k\alpha,\ k\beta\)</td><td>\(ax^2+kbx+k^2c=0\)</td><td>Sum \(\times k\), product \(\times k^2\).</td></tr>
+      <tr><td class="leadcol">\(\dfrac1\alpha,\ \dfrac1\beta\)</td><td>\(cx^2+bx+a=0\)</td><td>Reverse the coefficients (\(c\ne0\)).</td></tr>
+      <tr><td class="leadcol">\(\alpha^2,\ \beta^2\)</td><td>\(a^2x^2-(b^2-2ac)x+c^2=0\)</td><td>Sum \(S^2-2P\), product \(P^2\).</td></tr>
+      <tr><td class="leadcol">\(\alpha^3,\ \beta^3\)</td><td>\(a^3x^2+(b^3-3abc)x+c^3=0\)</td><td>Sum \(S^3-3PS\), product \(P^3\).</td></tr>
+      <tr><td class="leadcol">\(\alpha+1,\ \beta+1\)</td><td>\(x^2-(S+2)x+(P+S+1)=0\)</td><td>Replace \(x\) by \(x-1\).</td></tr>
+    </tbody>
+  </table>
+
+  <div class="box">
+    <div class="bt">Universal method &mdash; substitution, not memory</div>
+    <p style="margin-bottom:0">To obtain the equation whose roots are \(g(\alpha),g(\beta)\), put \(y=g(x)\), eliminate \(x\) using \(f(x)=0\), and simplify. For linear \(g\), substitute \(x=g^{-1}(y)\). This one idea generates every row above and survives if the exam invents a new transformation.</p>
+  </div>
+
+  <h3>2 &middot; Special coefficient conditions &mdash; look before you solve</h3>
+  <table class="tight">
+    <thead><tr><th style="width:58mm">Condition on coefficients</th><th>Immediate conclusion</th><th style="width:52mm">Typical question</th></tr></thead>
+    <tbody>
+      <tr><td>\(a+b+c=0\)</td><td>\(x=1\) is a root; other root \(=c/a\)</td><td>&ldquo;One root is \(1\), find&hellip;&rdquo;</td></tr>
+      <tr><td>\(a-b+c=0\)</td><td>\(x=-1\) is a root; other root \(=-c/a\)</td><td>Roots differ by \(2\), find coefficients.</td></tr>
+      <tr><td>\(b=0\)</td><td>Roots are \(\pm\sqrt{-c/a}\) (real iff \(ac\lt0\))</td><td>Roots equal in magnitude, opposite sign.</td></tr>
+      <tr><td>\(c=0\)</td><td>Roots \(0\) and \(-b/a\)</td><td>One root zero; factor out \(x\).</td></tr>
+      <tr><td>\(a=c\)</td><td>Product \(=1\): roots are reciprocals</td><td>&ldquo;Roots reciprocal to each other&rdquo;.</td></tr>
+      <tr><td>\(b^2=4ac\)</td><td>Equal roots \(=-b/2a\)</td><td>Tangency / perfect square.</td></tr>
+      <tr><td>Roots in ratio \(m:n\)</td><td>\(mn\,b^2=(m+n)^2ac\)</td><td>&ldquo;Roots are in the ratio \(2:3\)&rdquo;.</td></tr>
+      <tr><td>Roots differ by \(d\)</td><td>\(D=a^2d^2\)</td><td>&ldquo;Roots differ by \(1/2\)&rdquo;.</td></tr>
+      <tr><td>Roots are \(k\) and \(1/k\)</td><td>\(a=c\) (product \(1\))</td><td>Reciprocal roots, parameter hunt.</td></tr>
+    </tbody>
+  </table>
+
+  <div class="trap">
+    <div class="bt">Parameter discipline &mdash; the most common silent error</div>
+    <p style="margin-bottom:0">If the coefficient of \(x^2\) contains a parameter, <b>split the problem</b>: (i) coefficient \(=0\) gives a linear equation; (ii) coefficient \(\ne0\) gives a quadratic. Only in case (ii) may you use \(D\). Questions that say &ldquo;the equation has two roots&rdquo; usually intend \(a\ne0\), but verify.</p>
+  </div>
+
+  <h3>3 &middot; Graph, vertex and range</h3>
+  <div class="grid2" style="align-items:start">
+    <div>
+      <table class="tight plain" style="margin-top:0">
+        <tbody>
+          <tr><td class="leadcol" style="width:30mm">Shape</td><td>Parabola; opens up if \(a\gt0\), down if \(a\lt0\).</td></tr>
+          <tr><td class="leadcol">Vertex</td><td>\(\left(-\dfrac{b}{2a},\ -\dfrac{D}{4a}\right)\)</td></tr>
+          <tr><td class="leadcol">Axis</td><td>\(x=-b/2a\)</td></tr>
+          <tr><td class="leadcol">Extremum</td><td>Minimum \(=-D/4a\) if \(a\gt0\); maximum if \(a\lt0\).</td></tr>
+          <tr><td class="leadcol">Range</td><td>\(a\gt0:\ \left[-\frac{D}{4a},\infty\right)\); \(a\lt0:\ \left(-\infty,-\frac{D}{4a}\right]\)</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div>
+      <div class="box" style="margin-top:0">
+        <div class="bt">Max/min on a closed interval \([p,q]\)</div>
+        <p class="small" style="margin-bottom:1mm">Do <b>not</b> automatically use the vertex. Check whether \(x_v=-b/2a\) lies in \([p,q]\).</p>
+        <ul class="small" style="margin-bottom:0">
+          <li>If \(x_v\in[p,q]\): compare \(f(x_v),f(p),f(q)\).</li>
+          <li>If \(x_v\notin[p,q]\): the extremum is at an endpoint (monotone on the interval).</li>
+          <li>For \(a\gt0\), maximum is at the endpoint farther from the vertex; minimum may be the vertex.</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
+  <h3>4 &middot; Range of a rational quadratic &mdash; the discriminant trick</h3>
+  <p class="small">For \(y=\dfrac{ax^2+bx+c}{px^2+qx+r}\), cross-multiply and treat the result as a quadratic in \(x\):</p>
+  \[(a-py)x^2+(b-qy)x+(c-ry)=0.\]
+  <p class="small">For real \(x\), its discriminant must be \(\ge0\). Solve the resulting inequality in \(y\). Also check values of \(y\) that make the leading coefficient \(a-py=0\) separately (the horizontal asymptote may or may not be attained). This is usually faster than calculus and is a recurring JEE Main shortcut.</p>
+
+  <div class="pf"><span><b>A1.2</b> &middot; Concept compression</span><span class="pn"></span></div>
+</section>
+
+<!-- ============================ 08 A1.3 ============================ -->
+<section class="page" data-folio="A1.3">
+  <div class="ph"><span>Part A &middot; Quadratic Equations</span><span class="r">A1.3 &middot; Location of roots, sign, inequalities</span></div>
+
+  <div class="kicker">A1 &middot; Concept compression</div>
+  <h2><span class="num">A1.3</span>Location of roots, sign and inequalities</h2>
+
+  <div class="grid2" style="align-items:center;margin-bottom:1mm">
+    <div>
+      <p class="small" style="margin-bottom:0">For \(a\gt0\), the graph is a cup. It is <b>positive outside</b> the roots and <b>negative between</b> them. Every location condition is a statement about the vertex, the value \(f(k)\), and the discriminant.</p>
+    </div>
+    <div>
+      <svg viewBox="0 0 300 106" width="100%" style="display:block" xmlns="http://www.w3.org/2000/svg">
+        <line x1="20" y1="82" x2="284" y2="82" stroke="#111" stroke-width="1"/>
+        <polygon points="284,82 278,79 278,85" fill="#111"/>
+        <path d="M58 16 Q150 158 242 16" fill="none" stroke="#17233c" stroke-width="1.7"/>
+        <circle cx="100" cy="82" r="2.6" fill="#111"/><circle cx="200" cy="82" r="2.6" fill="#111"/>
+        <text x="93" y="95" font-size="8" font-family="Georgia">&#945;</text>
+        <text x="193" y="95" font-size="8" font-family="Georgia">&#946;</text>
+        <text x="55" y="72" font-size="8" font-family="Georgia">+</text>
+        <text x="145" y="72" font-size="8" font-family="Georgia">&#8722;</text>
+        <text x="235" y="72" font-size="8" font-family="Georgia">+</text>
+        <text x="250" y="76" font-size="7" font-family="Segoe UI" fill="#555">x</text>
+        <text x="60" y="30" font-size="7" font-family="Segoe UI" fill="#555">y = f(x), a &gt; 0</text>
+      </svg>
+    </div>
+  </div>
+
+  <h3>1 &middot; Master table &mdash; assume \(a\gt0\) (if \(a\lt0\), multiply by \(-1\))</h3>
+  <table class="tight">
+    <thead><tr><th style="width:51mm">Requirement</th><th>Necessary and sufficient conditions</th><th style="width:44mm">Memory hook</th></tr></thead>
+    <tbody>
+      <tr><td class="leadcol">Both roots real</td><td>\(D\ge0\)</td><td>Start here for &ldquo;both&rdquo; statements.</td></tr>
+      <tr><td class="leadcol">Both roots \(\gt k\)</td><td>\(D\ge0,\quad f(k)\gt0,\quad -\dfrac{b}{2a}\gt k\)</td><td>Real, same side, vertex right.</td></tr>
+      <tr><td class="leadcol">Both roots \(\lt k\)</td><td>\(D\ge0,\quad f(k)\gt0,\quad -\dfrac{b}{2a}\lt k\)</td><td>Real, same side, vertex left.</td></tr>
+      <tr><td class="leadcol">\(k\) lies between the roots</td><td>\(a\,f(k)\lt0\)</td><td><b>One-line test.</b> No \(D\) needed; it is automatic.</td></tr>
+      <tr><td class="leadcol">Both roots in \((p,q)\)</td><td>\(D\ge0,\ f(p)\gt0,\ f(q)\gt0,\ p\lt-\dfrac{b}{2a}\lt q\)</td><td>Real, above both walls, vertex inside.</td></tr>
+      <tr><td class="leadcol">Exactly one root in \((p,q)\)</td><td>\(f(p)\,f(q)\lt0\)</td><td>Sign change across the interval.</td></tr>
+      <tr><td class="leadcol">One root \(\lt p\), other \(\gt q\)</td><td>\(f(p)\lt0\) and \(f(q)\lt0\)</td><td>Both walls are crossed.</td></tr>
+      <tr><td class="leadcol">Both roots positive</td><td>\(D\ge0,\quad S\gt0,\quad P\gt0\)</td><td>Real, sum positive, product positive.</td></tr>
+      <tr><td class="leadcol">Both roots negative</td><td>\(D\ge0,\quad S\lt0,\quad P\gt0\)</td><td>Real, sum negative, product positive.</td></tr>
+      <tr><td class="leadcol">Roots of opposite sign</td><td>\(P\lt0\) &nbsp;(equivalently \(ac\lt0\))</td><td>Product negative; \(D\gt0\) automatic.</td></tr>
+      <tr><td class="leadcol">Equal magnitude, opposite sign</td><td>\(b=0\) and \(ac\lt0\)</td><td>Sum zero, but need distinct real roots.</td></tr>
+    </tbody>
+  </table>
+
+  <div class="trap">
+    <div class="bt">Three location traps that cost marks every year</div>
+    <ul class="small" style="margin-bottom:0">
+      <li><b>\(f(k)\gt0\) alone does not put both roots on one side of \(k\).</b> Both roots could be on the other side. The vertex condition decides.</li>
+      <li><b>For &ldquo;\(k\) between the roots&rdquo;, do not add \(D\ge0\).</b> If \(a f(k)\lt0\), the graph crosses the axis on both sides of \(k\); \(D\gt0\) follows.</li>
+      <li><b>For &ldquo;exactly one root in \((p,q)\)&rdquo;, strict \(f(p)f(q)\lt0\) is enough.</b> If a root equals an endpoint, count it separately; do not mix open and closed intervals.</li>
+    </ul>
+  </div>
+
+  <h3>2 &middot; Sign of a quadratic &amp; inequality solution sets</h3>
+  <table class="tight">
+    <thead><tr><th style="width:20mm">Case</th><th style="width:36mm">Sign of \(f(x)\)</th><th>Solution of \(f(x)\gt0\)</th><th>Solution of \(f(x)\lt0\)</th></tr></thead>
+    <tbody>
+      <tr><td class="leadcol">\(a\gt0,\ D\lt0\)</td><td>Positive for all \(x\)</td><td>All real \(x\)</td><td>No real solution</td></tr>
+      <tr><td class="leadcol">\(a\gt0,\ D=0\)</td><td>Positive except \(0\) at vertex</td><td>\(\mathbb{R}\setminus\{-b/2a\}\)</td><td>No real solution</td></tr>
+      <tr><td class="leadcol">\(a\gt0,\ D\gt0\)</td><td>\(+\), \(-\), \(+\)</td><td>\(x\lt\alpha\) or \(x\gt\beta\)</td><td>\(\alpha\lt x\lt\beta\)</td></tr>
+      <tr><td class="leadcol">\(a\lt0\)</td><td>Reverse every sign</td><td>Between the roots (if real)</td><td>Outside the roots (if real)</td></tr>
+    </tbody>
+  </table>
+
+  <h3>3 &middot; Wavy curve in five lines</h3>
+  <ol class="small numberlist" style="margin-bottom:2mm">
+    <li>Bring everything to one side; factor numerator and denominator completely.</li>
+    <li>Mark all real zeros of numerator (solid) and denominator (open) on a number line.</li>
+    <li>Start from the right with the sign of the leading coefficient; alternate at each <b>simple</b> root.</li>
+    <li>At a repeated factor with even multiplicity, the sign does <b>not</b> change; with odd multiplicity, it does.</li>
+    <li>Read the intervals matching the inequality; exclude denominator zeros and any domain restrictions.</li>
+  </ol>
+
+  <div class="box">
+    <div class="bt">The 20-second inequality check</div>
+    <p style="margin-bottom:0">\(ax^2+bx+c\gt0\) for all \(x\) \(\iff a\gt0,\ D\lt0\). For \(\ge0\): \(a\gt0,\ D\le0\). If \(a\) is a parameter, test \(a=0\) separately.</p>
+  </div>
+
+  <div class="pf"><span><b>A1.3</b> &middot; Concept compression</span><span class="pn"></span></div>
+</section>
+
+<!-- ============================ 09 A1.4 ============================ -->
+<section class="page" data-folio="A1.4">
+  <div class="ph"><span>Part A &middot; Quadratic Equations</span><span class="r">A1.4 &middot; Common roots, reducibles, radicals</span></div>
+
+  <div class="kicker">A1 &middot; Concept compression</div>
+  <h2><span class="num">A1.4</span>Common roots, reducibles and equations in disguise</h2>
+
+  <h3>1 &middot; Common roots</h3>
+  <div class="grid2" style="align-items:start">
+    <div>
+      <table class="tight plain" style="margin-top:0">
+        <tbody>
+          <tr><td class="leadcol" style="width:30mm">One common root</td><td>For \(a_1x^2+b_1x+c_1=0\) and \(a_2x^2+b_2x+c_2=0\):<br>\(\dfrac{x}{a_1c_2-a_2c_1}=\dfrac{1}{a_1b_2-a_2b_1}\)<br>plus the consistency condition<br>\((a_1c_2-a_2c_1)^2=(a_1b_2-a_2b_1)(b_1c_2-b_2c_1)\).</td></tr>
+          <tr><td class="leadcol">Both roots common</td><td>\(\dfrac{a_1}{a_2}=\dfrac{b_1}{b_2}=\dfrac{c_1}{c_2}\) &nbsp;(same equation up to a constant).</td></tr>
+          <tr><td class="leadcol">Fast elimination</td><td>Subtract the equations first. The \(x^2\) terms cancel whenever the leading coefficients are equal &mdash; the common root then comes from a linear equation.</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="box" style="margin-top:0">
+      <div class="bt">The symmetric pair &mdash; a JEE Main favourite</div>
+      <p class="small" style="margin-bottom:0">For \(x^2+ax+b=0\) and \(x^2+bx+a=0\) with \(a\ne b\): subtract to get \((a-b)(x-1)=0\), so \(x=1\). Then \(1+a+b=0\), hence \(a+b=-1\). If \(a=b\), the equations are identical and every root is common &mdash; the condition \(a\ne b\) is what makes the answer unique.</p>
+    </div>
+  </div>
+
+  <h3>2 &middot; Equations reducible to quadratics</h3>
+  <table class="tight">
+    <thead><tr><th style="width:44mm">Form</th><th style="width:30mm">Substitution</th><th>What you must check after solving</th></tr></thead>
+    <tbody>
+      <tr><td class="leadcol">\(x^4+px^2+q=0\)</td><td>\(t=x^2\)</td><td>\(t\ge0\); each positive \(t\) gives \(\pm\sqrt t\).</td></tr>
+      <tr><td class="leadcol">\(a\,f(x)^2+b\,f(x)+c=0\)</td><td>\(t=f(x)\)</td><td>Range of \(f\); reject \(t\) outside it.</td></tr>
+      <tr><td class="leadcol">Terms in \(|x|\)</td><td>\(t=|x|\ge0\)</td><td>Each \(t\gt0\) gives \(x=\pm t\); \(t=0\) gives one solution.</td></tr>
+      <tr><td class="leadcol">Terms in \(\sqrt{x}\)</td><td>\(t=\sqrt{x}\ge0\)</td><td>\(x=t^2\); reject negative \(t\).</td></tr>
+      <tr><td class="leadcol">\(e^{2x}+pe^x+q=0\)</td><td>\(t=e^x\gt0\)</td><td>Only positive \(t\) gives a real \(x\).</td></tr>
+      <tr><td class="leadcol">\((\log x)^2+p\log x+q=0\)</td><td>\(t=\log x\)</td><td>Domain \(x\gt0\); check the base.</td></tr>
+      <tr><td class="leadcol">\(a\sin^2x+b\sin x+c=0\)</td><td>\(t=\sin x\)</td><td>\(-1\le t\le1\); then solve all branches.</td></tr>
+      <tr><td class="leadcol">\(x+\dfrac1x=t\)</td><td>\(t\)</td><td>\(|t|\ge2\) for real \(x\); divide by \(x\) only after \(x\ne0\).</td></tr>
+      <tr><td class="leadcol">Palindromic quartic</td><td>divide by \(x^2\), \(t=x+1/x\)</td><td>Symmetry \(a\leftrightarrow\) constant, \(b\leftrightarrow x^3\) coefficient.</td></tr>
+    </tbody>
+  </table>
+
+  <h3>3 &middot; Radical and modulus equations &mdash; equivalence, not squaring</h3>
+  <table class="tight">
+    <thead><tr><th style="width:44mm">Equation</th><th>Equivalent system</th><th style="width:40mm">Why</th></tr></thead>
+    <tbody>
+      <tr><td>\(\sqrt{A}=B\)</td><td>\(B\ge0\) and \(A=B^2\)</td><td>A square root is non-negative.</td></tr>
+      <tr><td>\(\sqrt{A}\lt B\)</td><td>\(A\ge0,\ B\gt0,\ A\lt B^2\)</td><td>Both sides non-negative.</td></tr>
+      <tr><td>\(\sqrt{A}\gt B\)</td><td>\(A\ge0\) and either \(B\lt0\) or \(A\gt B^2\)</td><td>If \(B\lt0\), automatically true.</td></tr>
+      <tr><td>\(|A|=B\)</td><td>\(B\ge0\) and \(A=\pm B\)</td><td>Modulus cannot equal a negative.</td></tr>
+      <tr><td>\(|A|\lt B\)</td><td>\(-B\lt A\lt B\) &nbsp;(with \(B\gt0\))</td><td>Distance from \(0\) less than \(B\).</td></tr>
+      <tr><td>\(|A|\gt B\)</td><td>\(A\gt B\) or \(A\lt-B\)</td><td>Distance greater than \(B\).</td></tr>
+    </tbody>
+  </table>
+
+  <div class="grid2">
+    <div>
+      <h3>4 &middot; Rational-root theorem</h3>
+      <p class="small">If \(a_nx^n+\cdots+a_0=0\) has integer coefficients and a rational root \(p/q\) in lowest terms, then \(p\mid a_0\) and \(q\mid a_n\). For a monic integer polynomial, every rational root is an integer dividing the constant term. Use this to test candidates quickly &mdash; it is a search tool, not a proof of existence.</p>
+      <h3>5 &middot; Descartes&rsquo; rule of signs</h3>
+      <p class="small" style="margin-bottom:0">The number of positive real roots is at most the number of sign changes in \(f(x)\), and differs from it by an even number. For negative roots, apply the rule to \(f(-x)\). Useful for &ldquo;number of positive roots&rdquo; questions and for eliminating options.</p>
+    </div>
+    <div>
+      <h3>6 &middot; Identity vs equation</h3>
+      <p class="small" style="margin-bottom:0">If \(ax^2+bx+c=0\) for <b>all</b> \(x\), then \(a=b=c=0\). If two quadratics agree at three distinct points, their coefficients are equal. Do not confuse this with an equation having two roots &mdash; an identity has infinitely many.</p>
+      <div class="trap" style="margin-top:2mm">
+        <div class="bt">Never do this</div>
+        <p class="small" style="margin-bottom:0">Do not cancel \(x\) or \((x-k)\) from both sides without recording the lost root; do not square without checking \(B\ge0\); do not assume \(x=0\) is in the domain of a substituted expression.</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="pf"><span><b>A1.4</b> &middot; Concept compression</span><span class="pn"></span></div>
+</section>

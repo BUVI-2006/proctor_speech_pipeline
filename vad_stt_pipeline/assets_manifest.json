@@ -1,0 +1,34 @@
+{
+  "onnxruntimeWeb": {
+    "version": "1.31.1",
+    "source": "https://registry.npmjs.org/onnxruntime-web/-/onnxruntime-web-1.31.1.tgz",
+    "integrityVerified": true,
+    "files": [
+      {
+        "path": "vendor/ort/ort.wasm.min.mjs",
+        "bytes": 53725,
+        "sha256": "c21d9c326d453a4a61398270c804d5979e118540597cb0c07f7b3d64e6098234"
+      },
+      {
+        "path": "vendor/ort/ort-wasm-simd-threaded.mjs",
+        "bytes": 24738,
+        "sha256": "30ed0b5cd1182ede931fea448afb567d4dc705ec957af09f108a2be5f770dac3"
+      },
+      {
+        "path": "vendor/ort/ort-wasm-simd-threaded.wasm",
+        "bytes": 14848852,
+        "sha256": "4b884c203b0fa48d057be3332c65513ff85aa3c5bddd6946acc0fab7ecda001d"
+      }
+    ]
+  },
+  "sileroVad": {
+    "version": "6.2.3",
+    "source": "https://files.pythonhosted.org/packages/84/ef/9099037ed6f180ea33220178df4107112c0ce2bf5fb4d6f6ab19db2844ed/silero_vad-6.2.3-py3-none-any.whl",
+    "integrityVerified": true,
+    "file": {
+      "path": "models/silero_vad.onnx",
+      "bytes": 2327524,
+      "sha256": "1a153a22f4509e292a94e67d6f9b85e8deb25b4988682b7e174c65279d8788e3"
+    }
+  }
+}

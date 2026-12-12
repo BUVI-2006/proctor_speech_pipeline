@@ -1,0 +1,17 @@
+.venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+
+# Downloaded / generated data
+.cache/
+resources/
+samples/audio/
+samples/metadata.csv
+results/
+
+# OS / editors
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/

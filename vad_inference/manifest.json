@@ -1,0 +1,20 @@
+{
+  "dataset": "charcot-ai/marimba-bench",
+  "split": "test",
+  "rowsApi": "https://datasets-server.huggingface.co/rows",
+  "selection": "The same 10 rows scored by bench_vad.py (Python, Silero torch-jit): top-ranked balanced speech/non-speech windows from the first 200 test rows of ami_vad and voxconverse_vad. datasetIndex is the 0-based row index in the split.",
+  "vad": { "threshold": 0.5, "minSpeechMs": 250, "minSilenceMs": 100, "padMs": 30 },
+  "pythonReference": { "source": "vad_bench_silero.json from bench_vad.py, silero-vad 6.2.3 torch-jit, 1 thread", "pooled": { "tp": 345, "fp": 21, "tn": 360, "fn": 74 }, "overallRtf": 0.0393 },
+  "rows": [
+    { "n": 1, "config": "ami_vad", "datasetIndex": 105, "id": "EN2002c.Mix-Headset.wav:1912.0", "python": { "tp": 15, "fp": 3, "tn": 38, "fn": 24 } },
+    { "n": 2, "config": "ami_vad", "datasetIndex": 28, "id": "IS1009d.Mix-Headset.wav:1504.0", "python": { "tp": 34, "fp": 5, "tn": 37, "fn": 4 } },
+    { "n": 3, "config": "ami_vad", "datasetIndex": 39, "id": "IS1009d.Mix-Headset.wav:1000.0", "python": { "tp": 38, "fp": 2, "tn": 36, "fn": 4 } },
+    { "n": 4, "config": "ami_vad", "datasetIndex": 160, "id": "IS1009a.Mix-Headset.wav:160.0", "python": { "tp": 38, "fp": 7, "tn": 30, "fn": 5 } },
+    { "n": 5, "config": "voxconverse_vad", "datasetIndex": 185, "id": "gwloo.wav:304.0", "python": { "tp": 36, "fp": 0, "tn": 37, "fn": 7 } },
+    { "n": 6, "config": "voxconverse_vad", "datasetIndex": 14, "id": "vtzqw.wav:568.0", "python": { "tp": 34, "fp": 1, "tn": 35, "fn": 10 } },
+    { "n": 7, "config": "ami_vad", "datasetIndex": 149, "id": "TS3003d.Mix-Headset.wav:1096.0", "python": { "tp": 39, "fp": 1, "tn": 34, "fn": 6 } },
+    { "n": 8, "config": "voxconverse_vad", "datasetIndex": 192, "id": "bxcfq.wav:192.0", "python": { "tp": 44, "fp": 0, "tn": 35, "fn": 1 } },
+    { "n": 9, "config": "voxconverse_vad", "datasetIndex": 51, "id": "xtdcl.wav:72.0", "python": { "tp": 42, "fp": 2, "tn": 29, "fn": 7 } },
+    { "n": 10, "config": "voxconverse_vad", "datasetIndex": 69, "id": "ltgmz.wav:0.0", "python": { "tp": 25, "fp": 0, "tn": 49, "fn": 6 } }
+  ]
+}

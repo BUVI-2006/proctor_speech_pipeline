@@ -1,0 +1,1995 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-11-29T11:12:14.549202+00:00",
+  "environment": {
+    "runtime": "python",
+    "pythonVersion": "3.13.5",
+    "os": "Windows-11-10.0.26300-SP0",
+    "cpu": "Intel64 Family 6 Model 183 Stepping 1, GenuineIntel",
+    "logicalCores": 20,
+    "physicalCores": 14,
+    "totalRamGB": 15.69,
+    "torchVersion": "2.10.0+cu130",
+    "torchThreads": 4,
+    "cudaAvailable": true,
+    "gpuName": "NVIDIA GeForce RTX 3050 6GB Laptop GPU",
+    "gpuTotalVramMB": 6143.5,
+    "transformersVersion": "5.24.1",
+    "numpyVersion": "2.3.5"
+  },
+  "limitations": [
+    "Uses the Hugging Face Transformers implementation of nvidia/canary-1b-v2 (CanaryForConditionalGeneration + CanaryProcessor) via model.safetensors rather than the 6.36 GB NeMo .nemo archive.",
+    "CUDA operations are asynchronous; torch.cuda.synchronize() is called before and after timed inference and model-load regions so GPU kernel execution is included in latency.",
+    "On CUDA, default dtype is float16 (unless overridden with --dtype) to fit comfortably within 6 GB laptop VRAM with headroom for activations and KV cache.",
+    "process_rss is the resident memory of this Python process sampled via psutil every 20 ms during loading and each inference run; spikes shorter than 20 ms may be missed.",
+    "Peak VRAM is measured via PyTorch CUDA allocator stats (max_memory_allocated and max_memory_reserved) reset per run while also tracking the global session maximum; NVML device/process memory is also queried when supported by the driver.",
+    "Accuracy, WER, and CER are reported both normalized (lowercased, punctuation removed, whitespace collapsed) and raw (case and punctuation preserved, matching Canary's PnC output).",
+    "Audio is captured with PortAudio (sounddevice) at 16 kHz mono; if the input device rejects 16 kHz it is captured at its default rate and resampled to 16 kHz."
+  ],
+  "sessions": [
+    {
+      "id": 1,
+      "startedAt": "2026-11-29T11:05:39.734120+00:00",
+      "mode": "warm",
+      "memoryMode": "process_rss_and_cuda_vram",
+      "cacheState": {
+        "modelFilesPresentBeforeLoad": 7,
+        "verifiedEmptyBeforeLoad": false,
+        "clearedByThisScript": false,
+        "claim": "warm: model files already on disk before load"
+      },
+      "config": {
+        "model": "nvidia/canary-1b-v2",
+        "backend": "pytorch-cuda",
+        "dtype": "float16",
+        "threads": 4,
+        "sourceLanguage": "en",
+        "targetLanguage": "en",
+        "punctuation": true,
+        "targetRuns": 6,
+        "decoding": "CanaryForConditionalGeneration.generate greedy defaults, max_new_tokens = max(16, ceil(12 * audio seconds))"
+      },
+      "init": {
+        "stages": {
+          "assetRetrieval": {
+            "ms": 382.1,
+            "status": "measured",
+            "method": "time.perf_counter() around listing the repo and hf_hub_download of config, tokenizer, processor and chat_template files"
+          },
+          "modelWeightRetrieval": {
+            "ms": 0.2,
+            "status": "measured",
+            "method": "time.perf_counter() around hf_hub_download of the .safetensors weight file(s)"
+          },
+          "runtimeInitialization": {
+            "ms": 14457.5,
+            "status": "measured",
+            "method": "time.perf_counter() around importing torch, transformers, CanaryForConditionalGeneration, AutoProcessor and initializing CUDA"
+          },
+          "modelLoading": {
+            "ms": 7690.2,
+            "status": "measured",
+            "method": "time.perf_counter() around CanaryForConditionalGeneration.from_pretrained, moving to target device/dtype and eval()"
+          },
+          "pipelineConstruction": {
+            "ms": 363.8,
+            "status": "measured",
+            "method": "time.perf_counter() around AutoProcessor.from_pretrained, encoder timing hooks and parameter/buffer inspection"
+          },
+          "totalInitialization": {
+            "ms": 22893.8,
+            "status": "measured",
+            "method": "sum of the sequential stage timings; memory checkpoints between stages are excluded"
+          }
+        },
+        "files": [
+          {
+            "file": "chat_template.jinja",
+            "category": "tokenizer_config",
+            "bytes": 534,
+            "mb": 0.0,
+            "fetchMs": 0.0,
+            "downloadedThisRun": false
+          },
+          {
+            "file": "config.json",
+            "category": "tokenizer_config",
+            "bytes": 1591,
+            "mb": 0.0,
+            "fetchMs": 0.0,
+            "downloadedThisRun": false
+          },
+          {
+            "file": "generation_config.json",
+            "category": "tokenizer_config",
+            "bytes": 252,
+            "mb": 0.0,
+            "fetchMs": 0.0,
+            "downloadedThisRun": false
+          },
+          {
+            "file": "processor_config.json",
+            "category": "tokenizer_config",
+            "bytes": 362,
+            "mb": 0.0,
+            "fetchMs": 0.0,
+            "downloadedThisRun": false
+          },
+          {
+            "file": "tokenizer.json",
+            "category": "tokenizer_config",
+            "bytes": 2189980,
+            "mb": 2.09,
+            "fetchMs": 0.0,
+            "downloadedThisRun": false
+          },
+          {
+            "file": "tokenizer_config.json",
+            "category": "tokenizer_config",
+            "bytes": 328,
+            "mb": 0.0,
+            "fetchMs": 0.0,
+            "downloadedThisRun": false
+          },
+          {
+            "file": "model.safetensors",
+            "category": "model_weights",
+            "bytes": 3916173816,
+            "mb": 3734.75,
+            "fetchMs": 0.0,
+            "downloadedThisRun": false
+          }
+        ]
+      },
+      "warmup": {
+        "ms": 4385.0,
+        "note": "1.0 s silence clip, first inference after load"
+      },
+      "checkpoints": [
+        {
+          "processRss": {
+            "metric": "process_rss",
+            "method": "psutil memory_info().rss",
+            "status": "measured",
+            "bytes": 38404096,
+            "mb": 36.62
+          },
+          "processUss": {
+            "metric": "process_uss",
+            "method": "psutil memory_full_info().uss",
+            "status": "measured",
+            "bytes": 24039424,
+            "mb": 22.93
+          },
+          "label": "before_load",
+          "atSeconds": 0.0,
+          "vram": {
+            "status": "not_applicable",
+            "reason": "running on CPU"
+          }
+        },
+        {
+          "processRss": {
+            "metric": "process_rss",
+            "method": "psutil memory_info().rss",
+            "status": "measured",
+            "bytes": 52129792,
+            "mb": 49.71
+          },
+          "processUss": {
+            "metric": "process_uss",
+            "method": "psutil memory_full_info().uss",
+            "status": "measured",
+            "bytes": 35749888,
+            "mb": 34.09
+          },
+          "label": "after_asset_retrieval",
+          "atSeconds": 0.39,
+          "vram": {
+            "status": "not_applicable",
+            "reason": "running on CPU"
+          }
+        },
+        {
+          "processRss": {
+            "metric": "process_rss",
+            "method": "psutil memory_info().rss",
+            "status": "measured",
+            "bytes": 52264960,
+            "mb": 49.84
+          },
+          "processUss": {
+            "metric": "process_uss",
+            "method": "psutil memory_full_info().uss",
+            "status": "measured",
+            "bytes": 35749888,
+            "mb": 34.09
+          },
+          "label": "after_weight_retrieval",
+          "atSeconds": 0.4,
+          "vram": {
+            "status": "not_applicable",
+            "reason": "running on CPU"
+          }
+        },
+        {
+          "processRss": {
+            "metric": "process_rss",
+            "method": "psutil memory_info().rss",
+            "status": "measured",
+            "bytes": 832409600,
+            "mb": 793.85
+          },
+          "processUss": {
+            "metric": "process_uss",
+            "method": "psutil memory_full_info().uss",
+            "status": "measured",
+            "bytes": 666337280,
+            "mb": 635.47
+          },
+          "label": "after_runtime_init",
+          "atSeconds": 15.1,
+          "vram": {
+            "status": "measured",
+            "allocatedBytes": 0,
+            "allocatedMB": 0.0,
+            "reservedBytes": 2097152,
+            "reservedMB": 2.0,
+            "peakAllocatedBytes": 512,
+            "peakAllocatedMB": 0.0,
+            "peakReservedBytes": 2097152,
+            "peakReservedMB": 2.0,
+            "deviceFreeBytes": 5389680640,
+            "deviceFreeMB": 5140.0,
+            "deviceTotalBytes": 6441926656,
+            "deviceTotalMB": 6143.5,
+            "nvml": {
+              "deviceUsedBytes": 248016896,
+              "deviceUsedMB": 236.53,
+              "deviceTotalBytes": 6442450944,
+              "deviceTotalMB": 6144.0
+            }
+          }
+        },
+        {
+          "processRss": {
+            "metric": "process_rss",
+            "method": "psutil memory_info().rss",
+            "status": "measured",
+            "bytes": 2821009408,
+            "mb": 2690.32
+          },
+          "processUss": {
+            "metric": "process_uss",
+            "method": "psutil memory_full_info().uss",
+            "status": "measured",
+            "bytes": 2657722368,
+            "mb": 2534.6
+          },
+          "label": "after_model_loading",
+          "atSeconds": 22.93,
+          "vram": {
+            "status": "measured",
+            "allocatedBytes": 1928654848,
+            "allocatedMB": 1839.31,
+            "reservedBytes": 1946157056,
+            "reservedMB": 1856.0,
+            "peakAllocatedBytes": 1928654848,
+            "peakAllocatedMB": 1839.31,
+            "peakReservedBytes": 1946157056,
+            "peakReservedMB": 1856.0,
+            "deviceFreeBytes": 3445620736,
+            "deviceFreeMB": 3286.0,
+            "deviceTotalBytes": 6441926656,
+            "deviceTotalMB": 6143.5,
+            "nvml": {
+              "deviceUsedBytes": 2192076800,
+              "deviceUsedMB": 2090.53,
+              "deviceTotalBytes": 6442450944,
+              "deviceTotalMB": 6144.0
+            }
+          }
+        },
+        {
+          "processRss": {
+            "metric": "process_rss",
+            "method": "psutil memory_info().rss",
+            "status": "measured",
+            "bytes": 2842460160,
+            "mb": 2710.78
+          },
+          "processUss": {
+            "metric": "process_uss",
+            "method": "psutil memory_full_info().uss",
+            "status": "measured",
+            "bytes": 2677903360,
+            "mb": 2553.85
+          },
+          "label": "after_pipeline_ready",
+          "atSeconds": 23.43,
+          "vram": {
+            "status": "measured",
+            "allocatedBytes": 1928654848,
+            "allocatedMB": 1839.31,
+            "reservedBytes": 1946157056,
+            "reservedMB": 1856.0,
+            "peakAllocatedBytes": 1928654848,
+            "peakAllocatedMB": 1839.31,
+            "peakReservedBytes": 1946157056,
+            "peakReservedMB": 1856.0,
+            "deviceFreeBytes": 3445620736,
+            "deviceFreeMB": 3286.0,
+            "deviceTotalBytes": 6441926656,
+            "deviceTotalMB": 6143.5,
+            "nvml": {
+              "deviceUsedBytes": 2192076800,
+              "deviceUsedMB": 2090.53,
+              "deviceTotalBytes": 6442450944,
+              "deviceTotalMB": 6144.0
+            }
+          }
+        },
+        {
+          "processRss": {
+            "metric": "process_rss",
+            "method": "psutil memory_info().rss",
+            "status": "measured",
+            "bytes": 3649269760,
+            "mb": 3480.21
+          },
+          "processUss": {
+            "metric": "process_uss",
+            "method": "psutil memory_full_info().uss",
+            "status": "measured",
+            "bytes": 3435786240,
+            "mb": 3276.62
+          },
+          "label": "after_warmup",
+          "atSeconds": 27.98,
+          "vram": {
+            "status": "measured",
+            "allocatedBytes": 1938223104,
+            "allocatedMB": 1848.43,
+            "reservedBytes": 1948254208,
+            "reservedMB": 1858.0,
+            "peakAllocatedBytes": 1939364352,
+            "peakAllocatedMB": 1849.52,
+            "peakReservedBytes": 1948254208,
+            "peakReservedMB": 1858.0,
+            "deviceFreeBytes": 3424649216,
+            "deviceFreeMB": 3266.0,
+            "deviceTotalBytes": 6441926656,
+            "deviceTotalMB": 6143.5,
+            "nvml": {
+              "deviceUsedBytes": 2213048320,
+              "deviceUsedMB": 2110.53,
+              "deviceTotalBytes": 6442450944,
+              "deviceTotalMB": 6144.0
+            }
+          }
+        },
+        {
+          "processRss": {
+            "metric": "process_rss",
+            "method": "psutil memory_info().rss",
+            "status": "measured",
+            "bytes": 3434942464,
+            "mb": 3275.82
+          },
+          "processUss": {
+            "metric": "process_uss",
+            "method": "psutil memory_full_info().uss",
+            "status": "measured",
+            "bytes": 3216490496,
+            "mb": 3067.48
+          },
+          "label": "after_run_1",
+          "atSeconds": 81.04,
+          "vram": {
+            "status": "measured",
+            "allocatedBytes": 1938223104,
+            "allocatedMB": 1848.43,
+            "reservedBytes": 1988100096,
+            "reservedMB": 1896.0,
+            "peakAllocatedBytes": 1968940032,
+            "peakAllocatedMB": 1877.73,
+            "peakReservedBytes": 1988100096,
+            "peakReservedMB": 1896.0,
+            "deviceFreeBytes": 3384803328,
+            "deviceFreeMB": 3228.0,
+            "deviceTotalBytes": 6441926656,
+            "deviceTotalMB": 6143.5,
+            "nvml": {
+              "deviceUsedBytes": 2252894208,
+              "deviceUsedMB": 2148.53,
+              "deviceTotalBytes": 6442450944,
+              "deviceTotalMB": 6144.0
+            }
+          }
+        },
+        {
+          "processRss": {
+            "metric": "process_rss",
+            "method": "psutil memory_info().rss",
+            "status": "measured",
+            "bytes": 3448373248,
+            "mb": 3288.62
+          },
+          "processUss": {
+            "metric": "process_uss",
+            "method": "psutil memory_full_info().uss",
+            "status": "measured",
+            "bytes": 3229569024,
+            "mb": 3079.96
+          },
+          "label": "after_run_2",
+          "atSeconds": 118.4,
+          "vram": {
+            "status": "measured",
+            "allocatedBytes": 1938223104,
+            "allocatedMB": 1848.43,
+            "reservedBytes": 2036334592,
+            "reservedMB": 1942.0,
+            "peakAllocatedBytes": 1980565504,
+            "peakAllocatedMB": 1888.81,
+            "peakReservedBytes": 2036334592,
+            "peakReservedMB": 1942.0,
+            "deviceFreeBytes": 3336568832,
+            "deviceFreeMB": 3182.0,
+            "deviceTotalBytes": 6441926656,
+            "deviceTotalMB": 6143.5,
+            "nvml": {
+              "deviceUsedBytes": 2301128704,
+              "deviceUsedMB": 2194.53,
+              "deviceTotalBytes": 6442450944,
+              "deviceTotalMB": 6144.0
+            }
+          }
+        },
+        {
+          "processRss": {
+            "metric": "process_rss",
+            "method": "psutil memory_info().rss",
+            "status": "measured",
+            "bytes": 3464749056,
+            "mb": 3304.24
+          },
+          "processUss": {
+            "metric": "process_uss",
+            "method": "psutil memory_full_info().uss",
+            "status": "measured",
+            "bytes": 3245608960,
+            "mb": 3095.25
+          },
+          "label": "after_run_3",
+          "atSeconds": 155.16,
+          "vram": {
+            "status": "measured",
+            "allocatedBytes": 1938223104,
+            "allocatedMB": 1848.43,
+            "reservedBytes": 2109734912,
+            "reservedMB": 2012.0,
+            "peakAllocatedBytes": 2002031616,
+            "peakAllocatedMB": 1909.29,
+            "peakReservedBytes": 2109734912,
+            "peakReservedMB": 2012.0,
+            "deviceFreeBytes": 3263168512,
+            "deviceFreeMB": 3112.0,
+            "deviceTotalBytes": 6441926656,
+            "deviceTotalMB": 6143.5,
+            "nvml": {
+              "deviceUsedBytes": 2374529024,
+              "deviceUsedMB": 2264.53,
+              "deviceTotalBytes": 6442450944,
+              "deviceTotalMB": 6144.0
+            }
+          }
+        },
+        {
+          "processRss": {
+            "metric": "process_rss",
+            "method": "psutil memory_info().rss",
+            "status": "measured",
+            "bytes": 3480363008,
+            "mb": 3319.13
+          },
+          "processUss": {
+            "metric": "process_uss",
+            "method": "psutil memory_full_info().uss",
+            "status": "measured",
+            "bytes": 3261054976,
+            "mb": 3109.98
+          },
+          "label": "after_run_4",
+          "atSeconds": 210.94,
+          "vram": {
+            "status": "measured",
+            "allocatedBytes": 1938223104,
+            "allocatedMB": 1848.43,
+            "reservedBytes": 2195718144,
+            "reservedMB": 2094.0,
+            "peakAllocatedBytes": 2020526080,
+            "peakAllocatedMB": 1926.92,
+            "peakReservedBytes": 2195718144,
+            "peakReservedMB": 2094.0,
+            "deviceFreeBytes": 3177185280,
+            "deviceFreeMB": 3030.0,
+            "deviceTotalBytes": 6441926656,
+            "deviceTotalMB": 6143.5,
+            "nvml": {
+              "deviceUsedBytes": 2460512256,
+              "deviceUsedMB": 2346.53,
+              "deviceTotalBytes": 6442450944,
+              "deviceTotalMB": 6144.0
+            }
+          }
+        },
+        {
+          "processRss": {
+            "metric": "process_rss",
+            "method": "psutil memory_info().rss",
+            "status": "measured",
+            "bytes": 3493838848,
+            "mb": 3331.98
+          },
+          "processUss": {
+            "metric": "process_uss",
+            "method": "psutil memory_full_info().uss",
+            "status": "measured",
+            "bytes": 3274518528,
+            "mb": 3122.82
+          },
+          "label": "after_run_5",
+          "atSeconds": 262.84,
+          "vram": {
+            "status": "measured",
+            "allocatedBytes": 1938223104,
+            "allocatedMB": 1848.43,
+            "reservedBytes": 2311061504,
+            "reservedMB": 2204.0,
+            "peakAllocatedBytes": 2045691904,
+            "peakAllocatedMB": 1950.92,
+            "peakReservedBytes": 2311061504,
+            "peakReservedMB": 2204.0,
+            "deviceFreeBytes": 3061841920,
+            "deviceFreeMB": 2920.0,
+            "deviceTotalBytes": 6441926656,
+            "deviceTotalMB": 6143.5,
+            "nvml": {
+              "deviceUsedBytes": 2575855616,
+              "deviceUsedMB": 2456.53,
+              "deviceTotalBytes": 6442450944,
+              "deviceTotalMB": 6144.0
+            }
+          }
+        },
+        {
+          "processRss": {
+            "metric": "process_rss",
+            "method": "psutil memory_info().rss",
+            "status": "measured",
+            "bytes": 3553525760,
+            "mb": 3388.91
+          },
+          "processUss": {
+            "metric": "process_uss",
+            "method": "psutil memory_full_info().uss",
+            "status": "measured",
+            "bytes": 3334152192,
+            "mb": 3179.7
+          },
+          "label": "after_run_6",
+          "atSeconds": 394.67,
+          "vram": {
+            "status": "measured",
+            "allocatedBytes": 1938223104,
+            "allocatedMB": 1848.43,
+            "reservedBytes": 2617245696,
+            "reservedMB": 2496.0,
+            "peakAllocatedBytes": 2246816768,
+            "peakAllocatedMB": 2142.73,
+            "peakReservedBytes": 2617245696,
+            "peakReservedMB": 2496.0,
+            "deviceFreeBytes": 2755657728,
+            "deviceFreeMB": 2628.0,
+            "deviceTotalBytes": 6441926656,
+            "deviceTotalMB": 6143.5,
+            "nvml": {
+              "deviceUsedBytes": 2882039808,
+              "deviceUsedMB": 2748.53,
+              "deviceTotalBytes": 6442450944,
+              "deviceTotalMB": 6144.0
+            }
+          }
+        },
+        {
+          "processRss": {
+            "metric": "process_rss",
+            "method": "psutil memory_info().rss",
+            "status": "measured",
+            "bytes": 3547734016,
+            "mb": 3383.38
+          },
+          "processUss": {
+            "metric": "process_uss",
+            "method": "psutil memory_full_info().uss",
+            "status": "measured",
+            "bytes": 3328176128,
+            "mb": 3174.0
+          },
+          "label": "after_all_tests",
+          "atSeconds": 394.81,
+          "vram": {
+            "status": "measured",
+            "allocatedBytes": 1938223104,
+            "allocatedMB": 1848.43,
+            "reservedBytes": 2617245696,
+            "reservedMB": 2496.0,
+            "peakAllocatedBytes": 2246816768,
+            "peakAllocatedMB": 2142.73,
+            "peakReservedBytes": 2617245696,
+            "peakReservedMB": 2496.0,
+            "deviceFreeBytes": 2755657728,
+            "deviceFreeMB": 2628.0,
+            "deviceTotalBytes": 6441926656,
+            "deviceTotalMB": 6143.5,
+            "nvml": {
+              "deviceUsedBytes": 2882039808,
+              "deviceUsedMB": 2748.53,
+              "deviceTotalBytes": 6442450944,
+              "deviceTotalMB": 6144.0
+            }
+          }
+        }
+      ],
+      "runs": [
+        {
+          "run": 1,
+          "audioSource": "microphone",
+          "audioSec": 9.282,
+          "captureSampleRate": 16000,
+          "resampledTo16k": false,
+          "referenceText": "Good morning, everyone. Today is a beautiful day, and I am planning to complete my project before the evening.",
+          "hypothesisText": "Good morning everyone, today is a beautiful day and I am planning to complete my project before the evening.",
+          "outcome": "transcribed",
+          "accuracyMetrics": {
+            "normalized": {
+              "reference": "good morning everyone today is a beautiful day and i am planning to complete my project before the evening",
+              "hypothesis": "good morning everyone today is a beautiful day and i am planning to complete my project before the evening",
+              "exactMatch": true,
+              "wer": 0.0,
+              "werPct": 0.0,
+              "cer": 0.0,
+              "cerPct": 0.0,
+              "wordAccuracy": 1.0,
+              "wordAccuracyPct": 100.0,
+              "charAccuracy": 1.0,
+              "charAccuracyPct": 100.0,
+              "wordEdits": {
+                "hits": 19,
+                "substitutions": 0,
+                "deletions": 0,
+                "insertions": 0,
+                "refWords": 19,
+                "hypWords": 19
+              },
+              "charEdits": {
+                "hits": 106,
+                "substitutions": 0,
+                "deletions": 0,
+                "insertions": 0,
+                "refChars": 106,
+                "hypChars": 106
+              }
+            },
+            "raw": {
+              "reference": "Good morning, everyone. Today is a beautiful day, and I am planning to complete my project before the evening.",
+              "hypothesis": "Good morning everyone, today is a beautiful day and I am planning to complete my project before the evening.",
+              "exactMatch": false,
+              "wer": 0.210526,
+              "werPct": 21.05,
+              "cer": 0.036364,
+              "cerPct": 3.64,
+              "wordAccuracy": 0.789474,
+              "wordAccuracyPct": 78.95,
+              "charAccuracy": 0.963636,
+              "charAccuracyPct": 96.36,
+              "wordEdits": {
+                "hits": 15,
+                "substitutions": 4,
+                "deletions": 0,
+                "insertions": 0,
+                "refWords": 19,
+                "hypWords": 19
+              },
+              "charEdits": {
+                "hits": 106,
+                "substitutions": 2,
+                "deletions": 2,
+                "insertions": 0,
+                "refChars": 110,
+                "hypChars": 108
+              }
+            }
+          },
+          "latency": {
+            "inferenceMs": 1670.7,
+            "inferenceSec": 1.6707,
+            "preprocessMs": 65.41,
+            "encoderMs": 1328.33,
+            "decoderMs": 275.93,
+            "generateMs": 1604.26,
+            "postprocessMs": 0.75
+          },
+          "rtf": 0.18,
+          "rtfx": 5.56,
+          "throughput": {
+            "audioSecPerSec": 5.56,
+            "generatedTokens": 30,
+            "maxNewTokens": 112,
+            "tokensPerSec": 17.96,
+            "decodeTokensPerSec": 18.7,
+            "wordsPerSec": 11.37,
+            "charsPerSec": 63.45
+          },
+          "cpuTimeMs": 1421.9,
+          "cpuCoresUsed": 0.85,
+          "memoryBefore": {
+            "processRss": {
+              "metric": "process_rss",
+              "method": "psutil memory_info().rss",
+              "status": "measured",
+              "bytes": 3646324736,
+              "mb": 3477.41
+            },
+            "processUss": {
+              "metric": "process_uss",
+              "method": "psutil memory_full_info().uss",
+              "status": "measured",
+              "bytes": 3368484864,
+              "mb": 3212.44
+            }
+          },
+          "memoryAfter": {
+            "processRss": {
+              "metric": "process_rss",
+              "method": "psutil memory_info().rss",
+              "status": "measured",
+              "bytes": 3434942464,
+              "mb": 3275.82
+            },
+            "processUss": {
+              "metric": "process_uss",
+              "method": "psutil memory_full_info().uss",
+              "status": "measured",
+              "bytes": 3216490496,
+              "mb": 3067.48
+            }
+          },
+          "memoryIncrease": {
+            "processRss": {
+              "status": "measured",
+              "bytes": -211382272,
+              "mb": -201.59
+            },
+            "processUss": {
+              "status": "measured",
+              "bytes": -151994368,
+              "mb": -144.95
+            }
+          },
+          "peakRamDuringRun": {
+            "metric": "process_rss_peak",
+            "status": "measured",
+            "bytes": 3585605632,
+            "mb": 3419.5,
+            "method": "maximum RSS sampled every 20 ms"
+          },
+          "vramPeakDuringRun": {
+            "status": "measured",
+            "allocatedBytes": 1938223104,
+            "allocatedMB": 1848.43,
+            "reservedBytes": 1988100096,
+            "reservedMB": 1896.0,
+            "peakAllocatedBytes": 1968940032,
+            "peakAllocatedMB": 1877.73,
+            "peakReservedBytes": 1988100096,
+            "peakReservedMB": 1896.0,
+            "deviceFreeBytes": 3384803328,
+            "deviceFreeMB": 3228.0,
+            "deviceTotalBytes": 6441926656,
+            "deviceTotalMB": 6143.5,
+            "nvml": {
+              "deviceUsedBytes": 2252894208,
+              "deviceUsedMB": 2148.53,
+              "deviceTotalBytes": 6442450944,
+              "deviceTotalMB": 6144.0
+            }
+          }
+        },
+        {
+          "run": 2,
+          "audioSource": "microphone",
+          "audioSec": 12.818,
+          "captureSampleRate": 16000,
+          "resampledTo16k": false,
+          "referenceText": "My internship starts on December 3rd, 2026. I need to process approximately 2,500 audio recordings, each lasting between 15 and 45 seconds. The total dataset size is around 3.2 gigabytes.",
+          "hypothesisText": "My internship starts on December 3, 2026. I need to process approximately 2,500 audio recording fees lasting between 15 and 40 bp. A total dataset size is around 3.2 gigabytes.",
+          "outcome": "transcribed",
+          "accuracyMetrics": {
+            "normalized": {
+              "reference": "my internship starts on december 3rd 2026 i need to process approximately 2 500 audio recordings each lasting between 15 and 45 seconds the total dataset size is around 3 2 gigabytes",
+              "hypothesis": "my internship starts on december 3 2026 i need to process approximately 2 500 audio recording fees lasting between 15 and 40 bp a total dataset size is around 3 2 gigabytes",
+              "exactMatch": false,
+              "wer": 0.1875,
+              "werPct": 18.75,
+              "cer": 0.098901,
+              "cerPct": 9.89,
+              "wordAccuracy": 0.8125,
+              "wordAccuracyPct": 81.25,
+              "charAccuracy": 0.901099,
+              "charAccuracyPct": 90.11,
+              "wordEdits": {
+                "hits": 26,
+                "substitutions": 6,
+                "deletions": 0,
+                "insertions": 0,
+                "refWords": 32,
+                "hypWords": 32
+              },
+              "charEdits": {
+                "hits": 164,
+                "substitutions": 8,
+                "deletions": 10,
+                "insertions": 0,
+                "refChars": 182,
+                "hypChars": 172
+              }
+            },
+            "raw": {
+              "reference": "My internship starts on December 3rd, 2026. I need to process approximately 2,500 audio recordings, each lasting between 15 and 45 seconds. The total dataset size is around 3.2 gigabytes.",
+              "hypothesis": "My internship starts on December 3, 2026. I need to process approximately 2,500 audio recording fees lasting between 15 and 40 bp. A total dataset size is around 3.2 gigabytes.",
+              "exactMatch": false,
+              "wer": 0.2,
+              "werPct": 20.0,
+              "cer": 0.101604,
+              "cerPct": 10.16,
+              "wordAccuracy": 0.8,
+              "wordAccuracyPct": 80.0,
+              "charAccuracy": 0.898396,
+              "charAccuracyPct": 89.84,
+              "wordEdits": {
+                "hits": 24,
+                "substitutions": 6,
+                "deletions": 0,
+                "insertions": 0,
+                "refWords": 30,
+                "hypWords": 30
+              },
+              "charEdits": {
+                "hits": 168,
+                "substitutions": 8,
+                "deletions": 11,
+                "insertions": 0,
+                "refChars": 187,
+                "hypChars": 176
+              }
+            }
+          },
+          "latency": {
+            "inferenceMs": 1038.67,
+            "inferenceSec": 1.0387,
+            "preprocessMs": 8.48,
+            "encoderMs": 590.04,
+            "decoderMs": 438.97,
+            "generateMs": 1029.01,
+            "postprocessMs": 0.92
+          },
+          "rtf": 0.081,
+          "rtfx": 12.34,
+          "throughput": {
+            "audioSecPerSec": 12.34,
+            "generatedTokens": 71,
+            "maxNewTokens": 154,
+            "tokensPerSec": 68.36,
+            "decodeTokensPerSec": 69.0,
+            "wordsPerSec": 30.81,
+            "charsPerSec": 165.6
+          },
+          "cpuTimeMs": 1406.2,
+          "cpuCoresUsed": 1.35,
+          "memoryBefore": {
+            "processRss": {
+              "metric": "process_rss",
+              "method": "psutil memory_info().rss",
+              "status": "measured",
+              "bytes": 3435335680,
+              "mb": 3276.19
+            },
+            "processUss": {
+              "metric": "process_uss",
+              "method": "psutil memory_full_info().uss",
+              "status": "measured",
+              "bytes": 3216654336,
+              "mb": 3067.64
+            }
+          },
+          "memoryAfter": {
+            "processRss": {
+              "metric": "process_rss",
+              "method": "psutil memory_info().rss",
+              "status": "measured",
+              "bytes": 3448373248,
+              "mb": 3288.62
+            },
+            "processUss": {
+              "metric": "process_uss",
+              "method": "psutil memory_full_info().uss",
+              "status": "measured",
+              "bytes": 3229569024,
+              "mb": 3079.96
+            }
+          },
+          "memoryIncrease": {
+            "processRss": {
+              "status": "measured",
+              "bytes": 13037568,
+              "mb": 12.43
+            },
+            "processUss": {
+              "status": "measured",
+              "bytes": 12914688,
+              "mb": 12.32
+            }
+          },
+          "peakRamDuringRun": {
+            "metric": "process_rss_peak",
+            "status": "measured",
+            "bytes": 3462205440,
+            "mb": 3301.82,
+            "method": "maximum RSS sampled every 20 ms"
+          },
+          "vramPeakDuringRun": {
+            "status": "measured",
+            "allocatedBytes": 1938223104,
+            "allocatedMB": 1848.43,
+            "reservedBytes": 2036334592,
+            "reservedMB": 1942.0,
+            "peakAllocatedBytes": 1980565504,
+            "peakAllocatedMB": 1888.81,
+            "peakReservedBytes": 2036334592,
+            "peakReservedMB": 1942.0,
+            "deviceFreeBytes": 3336568832,
+            "deviceFreeMB": 3182.0,
+            "deviceTotalBytes": 6441926656,
+            "deviceTotalMB": 6143.5,
+            "nvml": {
+              "deviceUsedBytes": 2301128704,
+              "deviceUsedMB": 2194.53,
+              "deviceTotalBytes": 6442450944,
+              "deviceTotalMB": 6144.0
+            }
+          }
+        },
+        {
+          "run": 3,
+          "audioSource": "microphone",
+          "audioSec": 19.318,
+          "captureSampleRate": 16000,
+          "resampledTo16k": false,
+          "referenceText": "Automatic speech recognition is not just about converting audio into text. The model must understand different accents, variations in pronunciation, background noise, and speaking speed. Frameworks like Whisper, NVIDIA Parakeet, and Wav2Vec2 use different architectures and training approaches to recognize spoken language.",
+          "hypothesisText": "Automatic speech recognition is not just about covering audio and text to text. The model must understand different accents, variations in pronunciation, background noise and speaking speed. Frameworks like Vesper, NVIDIA, Paragraph and Wave to Wave 2 use different architectures and training approaches to recognize spoken language.",
+          "outcome": "transcribed",
+          "accuracyMetrics": {
+            "normalized": {
+              "reference": "automatic speech recognition is not just about converting audio into text the model must understand different accents variations in pronunciation background noise and speaking speed frameworks like whisper nvidia parakeet and wav2vec2 use different architectures and training approaches to recognize spoken language",
+              "hypothesis": "automatic speech recognition is not just about covering audio and text to text the model must understand different accents variations in pronunciation background noise and speaking speed frameworks like vesper nvidia paragraph and wave to wave 2 use different architectures and training approaches to recognize spoken language",
+              "exactMatch": false,
+              "wer": 0.238095,
+              "werPct": 23.81,
+              "cer": 0.08254,
+              "cerPct": 8.25,
+              "wordAccuracy": 0.761905,
+              "wordAccuracyPct": 76.19,
+              "charAccuracy": 0.91746,
+              "charAccuracyPct": 91.75,
+              "wordEdits": {
+                "hits": 37,
+                "substitutions": 5,
+                "deletions": 0,
+                "insertions": 5,
+                "refWords": 42,
+                "hypWords": 47
+              },
+              "charEdits": {
+                "hits": 303,
+                "substitutions": 9,
+                "deletions": 3,
+                "insertions": 14,
+                "refChars": 315,
+                "hypChars": 326
+              }
+            },
+            "raw": {
+              "reference": "Automatic speech recognition is not just about converting audio into text. The model must understand different accents, variations in pronunciation, background noise, and speaking speed. Frameworks like Whisper, NVIDIA Parakeet, and Wav2Vec2 use different architectures and training approaches to recognize spoken language.",
+              "hypothesis": "Automatic speech recognition is not just about covering audio and text to text. The model must understand different accents, variations in pronunciation, background noise and speaking speed. Frameworks like Vesper, NVIDIA, Paragraph and Wave to Wave 2 use different architectures and training approaches to recognize spoken language.",
+              "exactMatch": false,
+              "wer": 0.285714,
+              "werPct": 28.57,
+              "cer": 0.089783,
+              "cerPct": 8.98,
+              "wordAccuracy": 0.714286,
+              "wordAccuracyPct": 71.43,
+              "charAccuracy": 0.910217,
+              "charAccuracyPct": 91.02,
+              "wordEdits": {
+                "hits": 35,
+                "substitutions": 7,
+                "deletions": 0,
+                "insertions": 5,
+                "refWords": 42,
+                "hypWords": 47
+              },
+              "charEdits": {
+                "hits": 308,
+                "substitutions": 11,
+                "deletions": 4,
+                "insertions": 14,
+                "refChars": 323,
+                "hypChars": 333
+              }
+            }
+          },
+          "latency": {
+            "inferenceMs": 1324.22,
+            "inferenceSec": 1.3242,
+            "preprocessMs": 22.74,
+            "encoderMs": 708.13,
+            "decoderMs": 592.14,
+            "generateMs": 1300.27,
+            "postprocessMs": 0.18
+          },
+          "rtf": 0.0685,
+          "rtfx": 14.59,
+          "throughput": {
+            "audioSecPerSec": 14.59,
+            "generatedTokens": 102,
+            "maxNewTokens": 232,
+            "tokensPerSec": 77.03,
+            "decodeTokensPerSec": 78.45,
+            "wordsPerSec": 35.49,
+            "charsPerSec": 246.18
+          },
+          "cpuTimeMs": 1765.6,
+          "cpuCoresUsed": 1.33,
+          "memoryBefore": {
+            "processRss": {
+              "metric": "process_rss",
+              "method": "psutil memory_info().rss",
+              "status": "measured",
+              "bytes": 3449810944,
+              "mb": 3290.0
+            },
+            "processUss": {
+              "metric": "process_uss",
+              "method": "psutil memory_full_info().uss",
+              "status": "measured",
+              "bytes": 3230982144,
+              "mb": 3081.3
+            }
+          },
+          "memoryAfter": {
+            "processRss": {
+              "metric": "process_rss",
+              "method": "psutil memory_info().rss",
+              "status": "measured",
+              "bytes": 3464749056,
+              "mb": 3304.24
+            },
+            "processUss": {
+              "metric": "process_uss",
+              "method": "psutil memory_full_info().uss",
+              "status": "measured",
+              "bytes": 3245608960,
+              "mb": 3095.25
+            }
+          },
+          "memoryIncrease": {
+            "processRss": {
+              "status": "measured",
+              "bytes": 14938112,
+              "mb": 14.25
+            },
+            "processUss": {
+              "status": "measured",
+              "bytes": 14626816,
+              "mb": 13.95
+            }
+          },
+          "peakRamDuringRun": {
+            "metric": "process_rss_peak",
+            "status": "measured",
+            "bytes": 3487416320,
+            "mb": 3325.86,
+            "method": "maximum RSS sampled every 20 ms"
+          },
+          "vramPeakDuringRun": {
+            "status": "measured",
+            "allocatedBytes": 1938223104,
+            "allocatedMB": 1848.43,
+            "reservedBytes": 2109734912,
+            "reservedMB": 2012.0,
+            "peakAllocatedBytes": 2002031616,
+            "peakAllocatedMB": 1909.29,
+            "peakReservedBytes": 2109734912,
+            "peakReservedMB": 2012.0,
+            "deviceFreeBytes": 3263168512,
+            "deviceFreeMB": 3112.0,
+            "deviceTotalBytes": 6441926656,
+            "deviceTotalMB": 6143.5,
+            "nvml": {
+              "deviceUsedBytes": 2374529024,
+              "deviceUsedMB": 2264.53,
+              "deviceTotalBytes": 6442450944,
+              "deviceTotalMB": 6144.0
+            }
+          }
+        },
+        {
+          "run": 4,
+          "audioSource": "microphone",
+          "audioSec": 24.908,
+          "captureSampleRate": 16000,
+          "resampledTo16k": false,
+          "referenceText": "Actually, I was thinking about building a system that can identify different types of environmental sounds along with human speech. For example, imagine someone speaking in a room where a television is playing in the background, a dog is barking outside, and a ceiling fan is running continuously. The system should be able to distinguish these sounds without affecting the transcription accuracy.",
+          "hypothesisText": "Actually, I was thinking about building a system that can identify different types of environmental sounds along with human speech. For example, imagine someone speaking in a room where a television is playing in the background, a dog is working outside and a ceiling pan is running continuously. The system should be able to distinguish these sounds without affecting the transcription accuracy.",
+          "outcome": "transcribed",
+          "accuracyMetrics": {
+            "normalized": {
+              "reference": "actually i was thinking about building a system that can identify different types of environmental sounds along with human speech for example imagine someone speaking in a room where a television is playing in the background a dog is barking outside and a ceiling fan is running continuously the system should be able to distinguish these sounds without affecting the transcription accuracy",
+              "hypothesis": "actually i was thinking about building a system that can identify different types of environmental sounds along with human speech for example imagine someone speaking in a room where a television is playing in the background a dog is working outside and a ceiling pan is running continuously the system should be able to distinguish these sounds without affecting the transcription accuracy",
+              "exactMatch": false,
+              "wer": 0.032258,
+              "werPct": 3.23,
+              "cer": 0.007692,
+              "cerPct": 0.77,
+              "wordAccuracy": 0.967742,
+              "wordAccuracyPct": 96.77,
+              "charAccuracy": 0.992308,
+              "charAccuracyPct": 99.23,
+              "wordEdits": {
+                "hits": 60,
+                "substitutions": 2,
+                "deletions": 0,
+                "insertions": 0,
+                "refWords": 62,
+                "hypWords": 62
+              },
+              "charEdits": {
+                "hits": 387,
+                "substitutions": 3,
+                "deletions": 0,
+                "insertions": 0,
+                "refChars": 390,
+                "hypChars": 390
+              }
+            },
+            "raw": {
+              "reference": "Actually, I was thinking about building a system that can identify different types of environmental sounds along with human speech. For example, imagine someone speaking in a room where a television is playing in the background, a dog is barking outside, and a ceiling fan is running continuously. The system should be able to distinguish these sounds without affecting the transcription accuracy.",
+              "hypothesis": "Actually, I was thinking about building a system that can identify different types of environmental sounds along with human speech. For example, imagine someone speaking in a room where a television is playing in the background, a dog is working outside and a ceiling pan is running continuously. The system should be able to distinguish these sounds without affecting the transcription accuracy.",
+              "exactMatch": false,
+              "wer": 0.048387,
+              "werPct": 4.84,
+              "cer": 0.010076,
+              "cerPct": 1.01,
+              "wordAccuracy": 0.951613,
+              "wordAccuracyPct": 95.16,
+              "charAccuracy": 0.989924,
+              "charAccuracyPct": 98.99,
+              "wordEdits": {
+                "hits": 59,
+                "substitutions": 3,
+                "deletions": 0,
+                "insertions": 0,
+                "refWords": 62,
+                "hypWords": 62
+              },
+              "charEdits": {
+                "hits": 393,
+                "substitutions": 3,
+                "deletions": 1,
+                "insertions": 0,
+                "refChars": 397,
+                "hypChars": 396
+              }
+            }
+          },
+          "latency": {
+            "inferenceMs": 1375.91,
+            "inferenceSec": 1.3759,
+            "preprocessMs": 11.33,
+            "encoderMs": 759.34,
+            "decoderMs": 603.57,
+            "generateMs": 1362.91,
+            "postprocessMs": 0.2
+          },
+          "rtf": 0.0552,
+          "rtfx": 18.1,
+          "throughput": {
+            "audioSecPerSec": 18.1,
+            "generatedTokens": 107,
+            "maxNewTokens": 299,
+            "tokensPerSec": 77.77,
+            "decodeTokensPerSec": 78.51,
+            "wordsPerSec": 45.06,
+            "charsPerSec": 283.45
+          },
+          "cpuTimeMs": 1750.0,
+          "cpuCoresUsed": 1.27,
+          "memoryBefore": {
+            "processRss": {
+              "metric": "process_rss",
+              "method": "psutil memory_info().rss",
+              "status": "measured",
+              "bytes": 3465129984,
+              "mb": 3304.61
+            },
+            "processUss": {
+              "metric": "process_uss",
+              "method": "psutil memory_full_info().uss",
+              "status": "measured",
+              "bytes": 3245981696,
+              "mb": 3095.61
+            }
+          },
+          "memoryAfter": {
+            "processRss": {
+              "metric": "process_rss",
+              "method": "psutil memory_info().rss",
+              "status": "measured",
+              "bytes": 3480363008,
+              "mb": 3319.13
+            },
+            "processUss": {
+              "metric": "process_uss",
+              "method": "psutil memory_full_info().uss",
+              "status": "measured",
+              "bytes": 3261054976,
+              "mb": 3109.98
+            }
+          },
+          "memoryIncrease": {
+            "processRss": {
+              "status": "measured",
+              "bytes": 15233024,
+              "mb": 14.53
+            },
+            "processUss": {
+              "status": "measured",
+              "bytes": 15073280,
+              "mb": 14.38
+            }
+          },
+          "peakRamDuringRun": {
+            "metric": "process_rss_peak",
+            "status": "measured",
+            "bytes": 3504230400,
+            "mb": 3341.89,
+            "method": "maximum RSS sampled every 20 ms"
+          },
+          "vramPeakDuringRun": {
+            "status": "measured",
+            "allocatedBytes": 1938223104,
+            "allocatedMB": 1848.43,
+            "reservedBytes": 2195718144,
+            "reservedMB": 2094.0,
+            "peakAllocatedBytes": 2020526080,
+            "peakAllocatedMB": 1926.92,
+            "peakReservedBytes": 2195718144,
+            "peakReservedMB": 2094.0,
+            "deviceFreeBytes": 3177185280,
+            "deviceFreeMB": 3030.0,
+            "deviceTotalBytes": 6441926656,
+            "deviceTotalMB": 6143.5,
+            "nvml": {
+              "deviceUsedBytes": 2460512256,
+              "deviceUsedMB": 2346.53,
+              "deviceTotalBytes": 6442450944,
+              "deviceTotalMB": 6144.0
+            }
+          }
+        },
+        {
+          "run": 5,
+          "audioSource": "microphone",
+          "audioSec": 32.526,
+          "captureSampleRate": 16000,
+          "resampledTo16k": false,
+          "referenceText": "One of the biggest challenges in developing a real-time speech recognition application is maintaining consistent performance under different environmental conditions. When a person speaks close to the microphone, the audio quality is usually quite good. However, when the same person moves farther away, the signal becomes weaker, and background sounds become more prominent. This can introduce errors in the transcription, especially when the speaker uses unfamiliar words, technical terminology, or a regional accent. Therefore, evaluating a speech recognition model using only clean audio recordings is not sufficient.",
+          "hypothesisText": "One of the biggest challenges in developing a real-time speech recognition application is maintaining consistent performance under different environmental conditions. When a person speaks close to the microphone, the audio quality is usually quite good. However, when the same person moves farther away, the signal becomes weaker and background tones become more prominent. This can introduce errors in the transcription, especially when the speaker uses unfamiliar, unclear terminology or regional accent. Therefore, evaluating a speech recognition model using only clean audio recordings is not sufficient.",
+          "outcome": "transcribed",
+          "accuracyMetrics": {
+            "normalized": {
+              "reference": "one of the biggest challenges in developing a real time speech recognition application is maintaining consistent performance under different environmental conditions when a person speaks close to the microphone the audio quality is usually quite good however when the same person moves farther away the signal becomes weaker and background sounds become more prominent this can introduce errors in the transcription especially when the speaker uses unfamiliar words technical terminology or a regional accent therefore evaluating a speech recognition model using only clean audio recordings is not sufficient",
+              "hypothesis": "one of the biggest challenges in developing a real time speech recognition application is maintaining consistent performance under different environmental conditions when a person speaks close to the microphone the audio quality is usually quite good however when the same person moves farther away the signal becomes weaker and background tones become more prominent this can introduce errors in the transcription especially when the speaker uses unfamiliar unclear terminology or regional accent therefore evaluating a speech recognition model using only clean audio recordings is not sufficient",
+              "exactMatch": false,
+              "wer": 0.045455,
+              "werPct": 4.55,
+              "cer": 0.029605,
+              "cerPct": 2.96,
+              "wordAccuracy": 0.954545,
+              "wordAccuracyPct": 95.45,
+              "charAccuracy": 0.970395,
+              "charAccuracyPct": 97.04,
+              "wordEdits": {
+                "hits": 84,
+                "substitutions": 2,
+                "deletions": 2,
+                "insertions": 0,
+                "refWords": 88,
+                "hypWords": 86
+              },
+              "charEdits": {
+                "hits": 590,
+                "substitutions": 7,
+                "deletions": 11,
+                "insertions": 0,
+                "refChars": 608,
+                "hypChars": 597
+              }
+            },
+            "raw": {
+              "reference": "One of the biggest challenges in developing a real-time speech recognition application is maintaining consistent performance under different environmental conditions. When a person speaks close to the microphone, the audio quality is usually quite good. However, when the same person moves farther away, the signal becomes weaker, and background sounds become more prominent. This can introduce errors in the transcription, especially when the speaker uses unfamiliar words, technical terminology, or a regional accent. Therefore, evaluating a speech recognition model using only clean audio recordings is not sufficient.",
+              "hypothesis": "One of the biggest challenges in developing a real-time speech recognition application is maintaining consistent performance under different environmental conditions. When a person speaks close to the microphone, the audio quality is usually quite good. However, when the same person moves farther away, the signal becomes weaker and background tones become more prominent. This can introduce errors in the transcription, especially when the speaker uses unfamiliar, unclear terminology or regional accent. Therefore, evaluating a speech recognition model using only clean audio recordings is not sufficient.",
+              "exactMatch": false,
+              "wer": 0.08046,
+              "werPct": 8.05,
+              "cer": 0.032206,
+              "cerPct": 3.22,
+              "wordAccuracy": 0.91954,
+              "wordAccuracyPct": 91.95,
+              "charAccuracy": 0.967794,
+              "charAccuracyPct": 96.78,
+              "wordEdits": {
+                "hits": 80,
+                "substitutions": 5,
+                "deletions": 2,
+                "insertions": 0,
+                "refWords": 87,
+                "hypWords": 85
+              },
+              "charEdits": {
+                "hits": 601,
+                "substitutions": 7,
+                "deletions": 13,
+                "insertions": 0,
+                "refChars": 621,
+                "hypChars": 608
+              }
+            }
+          },
+          "latency": {
+            "inferenceMs": 1811.59,
+            "inferenceSec": 1.8116,
+            "preprocessMs": 13.93,
+            "encoderMs": 692.66,
+            "decoderMs": 1102.85,
+            "generateMs": 1795.52,
+            "postprocessMs": 0.19
+          },
+          "rtf": 0.0557,
+          "rtfx": 17.95,
+          "throughput": {
+            "audioSecPerSec": 17.95,
+            "generatedTokens": 174,
+            "maxNewTokens": 391,
+            "tokensPerSec": 96.05,
+            "decodeTokensPerSec": 96.91,
+            "wordsPerSec": 47.47,
+            "charsPerSec": 329.54
+          },
+          "cpuTimeMs": 2000.0,
+          "cpuCoresUsed": 1.1,
+          "memoryBefore": {
+            "processRss": {
+              "metric": "process_rss",
+              "method": "psutil memory_info().rss",
+              "status": "measured",
+              "bytes": 3480875008,
+              "mb": 3319.62
+            },
+            "processUss": {
+              "metric": "process_uss",
+              "method": "psutil memory_full_info().uss",
+              "status": "measured",
+              "bytes": 3261558784,
+              "mb": 3110.46
+            }
+          },
+          "memoryAfter": {
+            "processRss": {
+              "metric": "process_rss",
+              "method": "psutil memory_info().rss",
+              "status": "measured",
+              "bytes": 3493838848,
+              "mb": 3331.98
+            },
+            "processUss": {
+              "metric": "process_uss",
+              "method": "psutil memory_full_info().uss",
+              "status": "measured",
+              "bytes": 3274518528,
+              "mb": 3122.82
+            }
+          },
+          "memoryIncrease": {
+            "processRss": {
+              "status": "measured",
+              "bytes": 12963840,
+              "mb": 12.36
+            },
+            "processUss": {
+              "status": "measured",
+              "bytes": 12959744,
+              "mb": 12.36
+            }
+          },
+          "peakRamDuringRun": {
+            "metric": "process_rss_peak",
+            "status": "measured",
+            "bytes": 3526709248,
+            "mb": 3363.33,
+            "method": "maximum RSS sampled every 20 ms"
+          },
+          "vramPeakDuringRun": {
+            "status": "measured",
+            "allocatedBytes": 1938223104,
+            "allocatedMB": 1848.43,
+            "reservedBytes": 2311061504,
+            "reservedMB": 2204.0,
+            "peakAllocatedBytes": 2045691904,
+            "peakAllocatedMB": 1950.92,
+            "peakReservedBytes": 2311061504,
+            "peakReservedMB": 2204.0,
+            "deviceFreeBytes": 3061841920,
+            "deviceFreeMB": 2920.0,
+            "deviceTotalBytes": 6441926656,
+            "deviceTotalMB": 6143.5,
+            "nvml": {
+              "deviceUsedBytes": 2575855616,
+              "deviceUsedMB": 2456.53,
+              "deviceTotalBytes": 6442450944,
+              "deviceTotalMB": 6144.0
+            }
+          }
+        },
+        {
+          "run": 6,
+          "audioSource": "microphone",
+          "audioSec": 93.418,
+          "captureSampleRate": 16000,
+          "resampledTo16k": false,
+          "referenceText": "Recently, I started exploring different speech recognition models because I wanted to understand how accurately they could transcribe English spoken with different accents. Initially, I experimented with OpenAI Whisper, and the results were quite impressive when I used standard American and British English recordings. However, I noticed that the accuracy was not always consistent when I spoke naturally in my Indian English accent. Sometimes, the model replaced certain words with completely different words, while in other cases, it skipped smaller connecting words or incorrectly interpreted numbers.",
+          "hypothesisText": "Recently I started exploring different speech recognition models because I wanted to understand how accurately they could transcribe English spoken with a different accent. Initially I experimented with open air whisper and the results were quite impressive. When I used standard American and British English recording, however I noticed that the accuracy was not always consistent. When I spoke naturally in my Indian English accent, sometimes the model replaced certain words with completely different words, while in other cases it kept the smaller connecting words or computational requirements on locally available hardware.",
+          "outcome": "transcribed",
+          "accuracyMetrics": {
+            "normalized": {
+              "reference": "recently i started exploring different speech recognition models because i wanted to understand how accurately they could transcribe english spoken with different accents initially i experimented with openai whisper and the results were quite impressive when i used standard american and british english recordings however i noticed that the accuracy was not always consistent when i spoke naturally in my indian english accent sometimes the model replaced certain words with completely different words while in other cases it skipped smaller connecting words or incorrectly interpreted numbers",
+              "hypothesis": "recently i started exploring different speech recognition models because i wanted to understand how accurately they could transcribe english spoken with a different accent initially i experimented with open air whisper and the results were quite impressive when i used standard american and british english recording however i noticed that the accuracy was not always consistent when i spoke naturally in my indian english accent sometimes the model replaced certain words with completely different words while in other cases it kept the smaller connecting words or computational requirements on locally available hardware",
+              "exactMatch": false,
+              "wer": 0.151163,
+              "werPct": 15.12,
+              "cer": 0.099327,
+              "cerPct": 9.93,
+              "wordAccuracy": 0.848837,
+              "wordAccuracyPct": 84.88,
+              "charAccuracy": 0.900673,
+              "charAccuracyPct": 90.07,
+              "wordEdits": {
+                "hits": 79,
+                "substitutions": 7,
+                "deletions": 0,
+                "insertions": 6,
+                "refWords": 86,
+                "hypWords": 92
+              },
+              "charEdits": {
+                "hits": 568,
+                "substitutions": 21,
+                "deletions": 5,
+                "insertions": 33,
+                "refChars": 594,
+                "hypChars": 622
+              }
+            },
+            "raw": {
+              "reference": "Recently, I started exploring different speech recognition models because I wanted to understand how accurately they could transcribe English spoken with different accents. Initially, I experimented with OpenAI Whisper, and the results were quite impressive when I used standard American and British English recordings. However, I noticed that the accuracy was not always consistent when I spoke naturally in my Indian English accent. Sometimes, the model replaced certain words with completely different words, while in other cases, it skipped smaller connecting words or incorrectly interpreted numbers.",
+              "hypothesis": "Recently I started exploring different speech recognition models because I wanted to understand how accurately they could transcribe English spoken with a different accent. Initially I experimented with open air whisper and the results were quite impressive. When I used standard American and British English recording, however I noticed that the accuracy was not always consistent. When I spoke naturally in my Indian English accent, sometimes the model replaced certain words with completely different words, while in other cases it kept the smaller connecting words or computational requirements on locally available hardware.",
+              "exactMatch": false,
+              "wer": 0.27907,
+              "werPct": 27.91,
+              "cer": 0.127273,
+              "cerPct": 12.73,
+              "wordAccuracy": 0.72093,
+              "wordAccuracyPct": 72.09,
+              "charAccuracy": 0.872727,
+              "charAccuracyPct": 87.27,
+              "wordEdits": {
+                "hits": 68,
+                "substitutions": 18,
+                "deletions": 0,
+                "insertions": 6,
+                "refWords": 86,
+                "hypWords": 92
+              },
+              "charEdits": {
+                "hits": 563,
+                "substitutions": 31,
+                "deletions": 11,
+                "insertions": 35,
+                "refChars": 605,
+                "hypChars": 629
+              }
+            }
+          },
+          "latency": {
+            "inferenceMs": 1648.68,
+            "inferenceSec": 1.6487,
+            "preprocessMs": 47.07,
+            "encoderMs": 697.85,
+            "decoderMs": 901.69,
+            "generateMs": 1599.53,
+            "postprocessMs": 0.18
+          },
+          "rtf": 0.0176,
+          "rtfx": 56.66,
+          "throughput": {
+            "audioSecPerSec": 56.66,
+            "generatedTokens": 164,
+            "maxNewTokens": 1122,
+            "tokensPerSec": 99.47,
+            "decodeTokensPerSec": 102.53,
+            "wordsPerSec": 55.8,
+            "charsPerSec": 377.27
+          },
+          "cpuTimeMs": 2250.0,
+          "cpuCoresUsed": 1.36,
+          "memoryBefore": {
+            "processRss": {
+              "metric": "process_rss",
+              "method": "psutil memory_info().rss",
+              "status": "measured",
+              "bytes": 3497803776,
+              "mb": 3335.77
+            },
+            "processUss": {
+              "metric": "process_uss",
+              "method": "psutil memory_full_info().uss",
+              "status": "measured",
+              "bytes": 3278360576,
+              "mb": 3126.49
+            }
+          },
+          "memoryAfter": {
+            "processRss": {
+              "metric": "process_rss",
+              "method": "psutil memory_info().rss",
+              "status": "measured",
+              "bytes": 3553525760,
+              "mb": 3388.91
+            },
+            "processUss": {
+              "metric": "process_uss",
+              "method": "psutil memory_full_info().uss",
+              "status": "measured",
+              "bytes": 3334152192,
+              "mb": 3179.7
+            }
+          },
+          "memoryIncrease": {
+            "processRss": {
+              "status": "measured",
+              "bytes": 55721984,
+              "mb": 53.14
+            },
+            "processUss": {
+              "status": "measured",
+              "bytes": 55791616,
+              "mb": 53.21
+            }
+          },
+          "peakRamDuringRun": {
+            "metric": "process_rss_peak",
+            "status": "measured",
+            "bytes": 3586002944,
+            "mb": 3419.88,
+            "method": "maximum RSS sampled every 20 ms"
+          },
+          "vramPeakDuringRun": {
+            "status": "measured",
+            "allocatedBytes": 1938223104,
+            "allocatedMB": 1848.43,
+            "reservedBytes": 2617245696,
+            "reservedMB": 2496.0,
+            "peakAllocatedBytes": 2246816768,
+            "peakAllocatedMB": 2142.73,
+            "peakReservedBytes": 2617245696,
+            "peakReservedMB": 2496.0,
+            "deviceFreeBytes": 2755657728,
+            "deviceFreeMB": 2628.0,
+            "deviceTotalBytes": 6441926656,
+            "deviceTotalMB": 6143.5,
+            "nvml": {
+              "deviceUsedBytes": 2882039808,
+              "deviceUsedMB": 2748.53,
+              "deviceTotalBytes": 6442450944,
+              "deviceTotalMB": 6144.0
+            }
+          }
+        }
+      ],
+      "storage": {
+        "onDiskModelStore": {
+          "status": "measured",
+          "totalBytes": 3918366863,
+          "totalMB": 3736.85,
+          "totalGB": 3.6493,
+          "bytesByCategory": {
+            "tokenizer_config": 2193047,
+            "model_weights": 3916173816
+          },
+          "files": [
+            {
+              "file": "chat_template.jinja",
+              "category": "tokenizer_config",
+              "bytes": 534,
+              "mb": 0.0,
+              "fetchMs": 0.0,
+              "downloadedThisRun": false
+            },
+            {
+              "file": "config.json",
+              "category": "tokenizer_config",
+              "bytes": 1591,
+              "mb": 0.0,
+              "fetchMs": 0.0,
+              "downloadedThisRun": false
+            },
+            {
+              "file": "generation_config.json",
+              "category": "tokenizer_config",
+              "bytes": 252,
+              "mb": 0.0,
+              "fetchMs": 0.0,
+              "downloadedThisRun": false
+            },
+            {
+              "file": "processor_config.json",
+              "category": "tokenizer_config",
+              "bytes": 362,
+              "mb": 0.0,
+              "fetchMs": 0.0,
+              "downloadedThisRun": false
+            },
+            {
+              "file": "tokenizer.json",
+              "category": "tokenizer_config",
+              "bytes": 2189980,
+              "mb": 2.09,
+              "fetchMs": 0.0,
+              "downloadedThisRun": false
+            },
+            {
+              "file": "tokenizer_config.json",
+              "category": "tokenizer_config",
+              "bytes": 328,
+              "mb": 0.0,
+              "fetchMs": 0.0,
+              "downloadedThisRun": false
+            },
+            {
+              "file": "model.safetensors",
+              "category": "model_weights",
+              "bytes": 3916173816,
+              "mb": 3734.75,
+              "fetchMs": 0.0,
+              "downloadedThisRun": false
+            }
+          ],
+          "method": "os.path.getsize of each file in the local model directory"
+        },
+        "inMemoryParameters": {
+          "status": "measured",
+          "count": 962155520,
+          "parameterBytes": 1924311040,
+          "bufferBytes": 4327680,
+          "totalBytes": 1928638720,
+          "totalMB": 1839.29,
+          "method": "sum of numel * element_size over model.parameters() and model.buffers()"
+        },
+        "transferred": {
+          "status": "estimated",
+          "bytes": 0,
+          "mb": 0.0,
+          "method": "sum of on-disk sizes of files downloaded in this run; 0 when already cached"
+        }
+      },
+      "summary": {
+        "runsCompleted": 6,
+        "transcribedRuns": 6,
+        "emptyRuns": 0,
+        "accuracy": {
+          "normalized": {
+            "corpusWer": 0.106383,
+            "corpusWerPct": 10.64,
+            "corpusCer": 0.056492,
+            "corpusCerPct": 5.65,
+            "corpusWordAccuracy": 0.893617,
+            "corpusWordAccuracyPct": 89.36,
+            "corpusCharAccuracy": 0.943508,
+            "corpusCharAccuracyPct": 94.35,
+            "meanRunWerPct": 10.91,
+            "meanRunCerPct": 5.3,
+            "meanRunWordAccuracyPct": 89.09,
+            "meanRunCharAccuracyPct": 94.7,
+            "exactMatches": 1,
+            "totalRuns": 6,
+            "exactMatchRatePct": 16.67
+          },
+          "raw": {
+            "corpusWer": 0.171779,
+            "corpusWerPct": 17.18,
+            "corpusCer": 0.068212,
+            "corpusCerPct": 6.82,
+            "corpusWordAccuracy": 0.828221,
+            "corpusWordAccuracyPct": 82.82,
+            "corpusCharAccuracy": 0.931788,
+            "corpusCharAccuracyPct": 93.18,
+            "meanRunWerPct": 18.4,
+            "meanRunCerPct": 6.62,
+            "meanRunWordAccuracyPct": 81.6,
+            "meanRunCharAccuracyPct": 93.38,
+            "exactMatches": 0,
+            "totalRuns": 6,
+            "exactMatchRatePct": 0.0
+          }
+        },
+        "latencyMs": {
+          "avg": 1478.3,
+          "min": 1038.67,
+          "max": 1811.59,
+          "totalMs": 8869.77,
+          "preprocessAvg": 28.16,
+          "encoderAvg": 796.06,
+          "decoderAvg": 652.52,
+          "generateAvg": 1448.58,
+          "postprocessAvg": 0.4
+        },
+        "rtf": {
+          "avg": 0.0763,
+          "min": 0.0176,
+          "max": 0.18,
+          "overall": 0.0461
+        },
+        "throughput": {
+          "avgAudioSecPerSec": 20.87,
+          "overallAudioSecPerSec": 21.68,
+          "avgTokensPerSec": 72.77,
+          "overallTokensPerSec": 73.06,
+          "avgWordsPerSec": 37.67,
+          "overallWordsPerSec": 38.11,
+          "avgCharsPerSec": 244.25,
+          "overallCharsPerSec": 249.5
+        },
+        "modelLoadingTime": {
+          "assetRetrievalMs": 382.1,
+          "modelWeightRetrievalMs": 0.2,
+          "runtimeInitializationMs": 14457.5,
+          "modelLoadingMs": 7690.2,
+          "pipelineConstructionMs": 363.8,
+          "modelLoadIntoMemoryMs": 8054.0,
+          "totalInitializationMs": 22893.8,
+          "warmupMs": 4385.0
+        },
+        "peakRamUsage": {
+          "status": "measured",
+          "bytes": 3586002944,
+          "mb": 3419.88,
+          "method": "maximum sampled process RSS across load, warmup, and all runs"
+        },
+        "peakVramUsage": {
+          "status": "measured",
+          "gpuName": "NVIDIA GeForce RTX 3050 6GB Laptop GPU",
+          "deviceTotalBytes": 6441926656,
+          "deviceTotalMB": 6143.5,
+          "peakAllocatedBytes": 2246816768,
+          "peakAllocatedMB": 2142.73,
+          "peakReservedBytes": 2617245696,
+          "peakReservedMB": 2496.0,
+          "method": "maximum PyTorch CUDA max_memory_allocated / max_memory_reserved across load, warmup, and all runs"
+        },
+        "modelDiskSpace": {
+          "bytes": 3918366863,
+          "mb": 3736.85,
+          "gb": 3.6493,
+          "bytesByCategory": {
+            "tokenizer_config": 2193047,
+            "model_weights": 3916173816
+          },
+          "transferredThisRunBytes": 0
+        },
+        "modelRuntimeSpace": {
+          "inMemoryParameterCount": 962155520,
+          "inMemoryParametersAndBuffersBytes": 1928638720,
+          "inMemoryParametersAndBuffersMB": 1839.29,
+          "ramIncreaseAfterLoadAndWarmupBytes": 3610865664,
+          "ramIncreaseAfterLoadAndWarmupMB": 3443.59,
+          "vramAllocatedAfterLoadAndWarmupBytes": 1938223104,
+          "vramAllocatedAfterLoadAndWarmupMB": 1848.43,
+          "vramReservedAfterLoadAndWarmupBytes": 1948254208,
+          "vramReservedAfterLoadAndWarmupMB": 1858.0,
+          "combinedActiveRuntimeSpaceMB": 5301.59
+        },
+        "memoryIncreaseFromBaseline": {
+          "after_asset_retrieval": {
+            "processRss": {
+              "status": "measured",
+              "bytes": 13725696,
+              "mb": 13.09
+            },
+            "processUss": {
+              "status": "measured",
+              "bytes": 11710464,
+              "mb": 11.17
+            }
+          },
+          "after_weight_retrieval": {
+            "processRss": {
+              "status": "measured",
+              "bytes": 13860864,
+              "mb": 13.22
+            },
+            "processUss": {
+              "status": "measured",
+              "bytes": 11710464,
+              "mb": 11.17
+            }
+          },
+          "after_runtime_init": {
+            "processRss": {
+              "status": "measured",
+              "bytes": 794005504,
+              "mb": 757.22
+            },
+            "processUss": {
+              "status": "measured",
+              "bytes": 642297856,
+              "mb": 612.54
+            }
+          },
+          "after_model_loading": {
+            "processRss": {
+              "status": "measured",
+              "bytes": 2782605312,
+              "mb": 2653.7
+            },
+            "processUss": {
+              "status": "measured",
+              "bytes": 2633682944,
+              "mb": 2511.68
+            }
+          },
+          "after_pipeline_ready": {
+            "processRss": {
+              "status": "measured",
+              "bytes": 2804056064,
+              "mb": 2674.16
+            },
+            "processUss": {
+              "status": "measured",
+              "bytes": 2653863936,
+              "mb": 2530.92
+            }
+          },
+          "after_warmup": {
+            "processRss": {
+              "status": "measured",
+              "bytes": 3610865664,
+              "mb": 3443.59
+            },
+            "processUss": {
+              "status": "measured",
+              "bytes": 3411746816,
+              "mb": 3253.7
+            }
+          },
+          "after_run_1": {
+            "processRss": {
+              "status": "measured",
+              "bytes": 3396538368,
+              "mb": 3239.19
+            },
+            "processUss": {
+              "status": "measured",
+              "bytes": 3192451072,
+              "mb": 3044.56
+            }
+          },
+          "after_run_2": {
+            "processRss": {
+              "status": "measured",
+              "bytes": 3409969152,
+              "mb": 3252.0
+            },
+            "processUss": {
+              "status": "measured",
+              "bytes": 3205529600,
+              "mb": 3057.03
+            }
+          },
+          "after_run_3": {
+            "processRss": {
+              "status": "measured",
+              "bytes": 3426344960,
+              "mb": 3267.62
+            },
+            "processUss": {
+              "status": "measured",
+              "bytes": 3221569536,
+              "mb": 3072.33
+            }
+          },
+          "after_run_4": {
+            "processRss": {
+              "status": "measured",
+              "bytes": 3441958912,
+              "mb": 3282.51
+            },
+            "processUss": {
+              "status": "measured",
+              "bytes": 3237015552,
+              "mb": 3087.06
+            }
+          },
+          "after_run_5": {
+            "processRss": {
+              "status": "measured",
+              "bytes": 3455434752,
+              "mb": 3295.36
+            },
+            "processUss": {
+              "status": "measured",
+              "bytes": 3250479104,
+              "mb": 3099.9
+            }
+          },
+          "after_run_6": {
+            "processRss": {
+              "status": "measured",
+              "bytes": 3515121664,
+              "mb": 3352.28
+            },
+            "processUss": {
+              "status": "measured",
+              "bytes": 3310112768,
+              "mb": 3156.77
+            }
+          },
+          "after_all_tests": {
+            "processRss": {
+              "status": "measured",
+              "bytes": 3509329920,
+              "mb": 3346.76
+            },
+            "processUss": {
+              "status": "measured",
+              "bytes": 3304136704,
+              "mb": 3151.07
+            }
+          }
+        },
+        "cpuCoresUsedAvg": 1.21
+      }
+    }
+  ]
+}

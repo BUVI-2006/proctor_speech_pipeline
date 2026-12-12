@@ -1,0 +1,6 @@
+numpy
+psutil
+huggingface_hub
+transformers>=4.48
+torch
+sounddevice

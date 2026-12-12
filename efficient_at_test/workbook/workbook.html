@@ -1,0 +1,2110 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>JEE Main 2026 - Quadratic Equations &amp; Complex Numbers</title>
+<link rel="stylesheet" href="styles.css">
+<link rel="stylesheet" href="../katex/katex.min.css">
+<script defer src="../katex/katex.min.js"></script>
+<script defer src="../katex/contrib/auto-render.min.js"></script>
+</head>
+<body>
+<!-- ============================ 01 COVER ============================ -->
+<section class="page cover" data-folio="00">
+  <div class="bigmark">&alpha;&beta;</div>
+  <div class="cover-inner">
+    <div class="topline"><span>JEE Main Mathematics &middot; Concept &rarr; Question &rarr; Correction</span><span>2026 Edition</span></div>
+
+    <h1>QUADRATIC<br>EQUATIONS<br><span class="amp">&amp;</span> COMPLEX<br>NUMBERS</h1>
+
+    <div class="subtitle">The expanded concept-to-question workbook: formula compression, eight-year PYQ pattern mapping, three-level practice with fastest-route solutions, and a 2021&ndash;2025 question vault.</div>
+
+    <div class="rule"></div>
+    <div class="edition">Built from the 16-page Concept-to-Question Workbook &middot; 36 pages &middot; 18 model questions &middot; 24 reconstructed PYQs</div>
+
+    <ul>
+      <li><b>Every testable result</b> for JEE Main 2018&ndash;2026, compressed into condition-first tables.</li>
+      <li><b>Top five recurring themes</b> per chapter, with the recognition cue and the 30-second route.</li>
+      <li><b>Levels 1&ndash;3:</b> nine model questions per chapter, answers with the quickest method &mdash; not the longest.</li>
+      <li><b>PYQ Vault 2021&ndash;2025:</b> twelve year-tagged questions per chapter with one-line solutions.</li>
+      <li><b>Mixed checkpoint + error-control system</b> for the last week before the exam.</li>
+    </ul>
+
+    <div class="bottom">
+      <span>A focused revision system for JEE Main &middot; Mathematics</span>
+      <span>Updated 28 November 2026</span>
+    </div>
+  </div>
+</section>
+
+<!-- ============================ 02 HOW TO USE ============================ -->
+<section class="page" data-folio="00">
+  <div class="ph"><span>JEE Main Mathematics &middot; Quadratic Equations + Complex Numbers</span><span class="r">How to use this workbook</span></div>
+
+  <div class="kicker">The method</div>
+  <h2>Read less. Retrieve more.</h2>
+  <p class="lead">A formula sheet is useful only if you can reproduce it under pressure. This workbook is built around <b>retrieval</b>, not re-reading. Every page ends with something you should be able to say without looking.</p>
+
+  <table class="tight">
+    <thead><tr><th style="width:8mm">#</th><th style="width:30mm">Step</th><th style="width:16mm">Time</th><th>What you actually do</th><th style="width:42mm">Output</th></tr></thead>
+    <tbody>
+      <tr><td class="c"><b>1</b></td><td class="leadcol">Read the compression</td><td>8 min</td><td>Read one formula page. Cover the right column and state each condition aloud: <i>&ldquo;D &ge; 0, f(k) &gt; 0, vertex right of k.&rdquo;</i></td><td>You can rebuild the table on blank paper.</td></tr>
+      <tr><td class="c"><b>2</b></td><td class="leadcol">Blind attempt</td><td>20 min</td><td>Attempt the level questions with no formula sheet. Mark each question <b>G</b> (got it), <b>S</b> (slow) or <b>X</b> (stuck).</td><td>An honest map of what is missing.</td></tr>
+      <tr><td class="c"><b>3</b></td><td class="leadcol">Compare routes</td><td>10 min</td><td>Read the solution. If your route was longer, rewrite only the <b>first line</b> of the faster route.</td><td>One &ldquo;route card&rdquo; per question.</td></tr>
+      <tr><td class="c"><b>4</b></td><td class="leadcol">Log and retest</td><td>5 min</td><td>Classify the error: concept / missing condition / algebra / misread. Retest the same question after 48 hours.</td><td>Error log on page 16 or 28.</td></tr>
+    </tbody>
+  </table>
+
+  <h3>What is new in this expanded edition</h3>
+  <div class="grid2">
+    <div>
+      <div class="box">
+        <div class="bt">Retained from the 16-page edition</div>
+        <ul class="small" style="margin-bottom:0">
+          <li>The condition-first formula tables and the &ldquo;translate, don&rsquo;t memorise&rdquo; approach.</li>
+          <li>Original model questions on roots, transformations, loci and cube roots.</li>
+          <li>Worked examples that show the shortest legal route.</li>
+          <li>The 12-question mixed checkpoint format.</li>
+        </ul>
+      </div>
+    </div>
+    <div>
+      <div class="box">
+        <div class="bt">Added in this edition</div>
+        <ul class="small" style="margin-bottom:0">
+          <li>Location-of-roots master table, graph-sign map and range methods.</li>
+          <li>Argument, rotation, equilateral-triangle and roots-of-unity results.</li>
+          <li><b>24 year-tagged PYQ-style questions</b> (2021&ndash;2025) with key.</li>
+          <li>Separate Level 1, 2 and 3 sets, each with fastest-route solutions.</li>
+          <li>Error-control pages and a one-page final recall sheet.</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
+  <h3>Notation used throughout</h3>
+  <table class="tight plain">
+    <tbody>
+      <tr><td style="width:23mm">\(\alpha,\beta\)</td><td>roots of \(ax^2+bx+c=0\)</td><td style="width:23mm">\(S=\alpha+\beta\)</td><td>sum \(=-b/a\)</td><td style="width:23mm">\(P=\alpha\beta\)</td><td>product \(=c/a\)</td></tr>
+      <tr><td>\(D\)</td><td>discriminant \(b^2-4ac\)</td><td>\(f(k)\)</td><td>value of the quadratic at \(x=k\)</td><td>\(\omega\)</td><td>non-real cube root of unity</td></tr>
+      <tr><td>\(z=x+iy\)</td><td>complex number; \(i^2=-1\)</td><td>\(\bar z\)</td><td>conjugate \(x-iy\)</td><td>\(|z|\)</td><td>modulus \(\sqrt{x^2+y^2}\)</td></tr>
+      <tr><td>\(\arg z\)</td><td>principal argument \((-\pi,\pi]\)</td><td>\(r(\cos\theta+i\sin\theta)\)</td><td>polar form \(=re^{i\theta}\)</td><td>\(z_0,r\)</td><td>circle centre \(z_0\), radius \(r\)</td></tr>
+    </tbody>
+  </table>
+
+  <h3>Authenticity note &mdash; read this once</h3>
+  <div class="trap">
+    <div class="bt">About the &ldquo;PYQ&rdquo; labels</div>
+    <p style="margin-bottom:0">The 24 vault questions are <b>reconstructed models</b> of questions reported from JEE Main 2021&ndash;2025 sessions. The concept, answer and typical numbers are faithful to the paper pattern; the wording is adapted for this workbook. They are <b>not</b> claimed as verbatim NTA reproductions. Use them to train recognition, then verify any disputed item against the official answer key. The formula tables and theme mapping are based on the official syllabus and public paper analysis.</p>
+  </div>
+
+  <div class="footer-note">A useful mastery test is not &ldquo;I understood the solution&rdquo;. It is: <b>can you state the condition that makes the solution one line long?</b></div>
+
+  <div class="pf"><span><b>00</b> &middot; Orientation</span><span class="pn"></span></div>
+</section>
+
+<!-- ============================ 03 PAPER DECODED ============================ -->
+<section class="page" data-folio="00">
+  <div class="ph"><span>JEE Main Mathematics &middot; Quadratic Equations + Complex Numbers</span><span class="r">The paper, decoded</span></div>
+
+  <div class="kicker">Exam intelligence</div>
+  <h2>Two chapters. Two to four marks. Zero excuses.</h2>
+
+  <div class="grid2-tight">
+    <div>
+      <h3 style="margin-top:0">Expected pattern (same as 2025)</h3>
+      <table class="tight">
+        <tbody>
+          <tr><td class="leadcol">Mathematics</td><td>25 questions: 20 MCQ + 5 numerical</td></tr>
+          <tr><td class="leadcol">Marking</td><td>+4 correct; &minus;1 wrong (MCQ); +4 / 0 (numerical)</td></tr>
+          <tr><td class="leadcol">Total paper</td><td>75 questions, 300 marks, 180 minutes</td></tr>
+          <tr><td class="leadcol">Share of these chapters</td><td>Typically 2&ndash;4 questions, 8&ndash;16 marks</td></tr>
+          <tr><td class="leadcol">Time budget</td><td>3&ndash;4 minutes per question; 90 seconds for a formula hit</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div>
+      <h3 style="margin-top:0">What the last eight years reward</h3>
+      <ul class="small">
+        <li><b>Recognition over derivation.</b> Most questions collapse once you identify \(D\), \(S,P\), \(f(k)\) or a locus.</li>
+        <li><b>Condition discipline.</b> The wrong option is usually the answer you get by forgetting \(D\ge0\), \(a\ne0\), or the domain of a substitution.</li>
+        <li><b>One hidden idea.</b> Papers rarely combine three chapters; they hide one rotation, one reciprocal transformation, or one \(a+b+c=0\).</li>
+        <li><b>Numerical answers are exact.</b> No approximation, no decimals unless stated.</li>
+      </ul>
+    </div>
+  </div>
+
+  <h3>Eight-year frequency scan <span class="muted" style="font-weight:400;text-transform:none;letter-spacing:0">(editorial rating from paper analysis, not an official count)</span></h3>
+  <table class="tight">
+    <thead><tr><th style="width:44mm">Quadratic Equations</th><th class="c" style="width:19mm">2018&ndash;21</th><th class="c" style="width:19mm">2022&ndash;24</th><th class="c" style="width:19mm">2025&ndash;26</th><th style="width:44mm">Complex Numbers</th><th class="c" style="width:19mm">2018&ndash;21</th><th class="c" style="width:19mm">2022&ndash;24</th><th class="c" style="width:19mm">2025&ndash;26</th></tr></thead>
+    <tbody>
+      <tr><td class="leadcol">Nature of roots / discriminant</td><td class="c">Very high</td><td class="c">Very high</td><td class="c">Very high</td><td class="leadcol">Modulus &amp; conjugate algebra</td><td class="c">Very high</td><td class="c">Very high</td><td class="c">Very high</td></tr>
+      <tr><td class="leadcol">Symmetric functions \(S,P\)</td><td class="c">Very high</td><td class="c">High</td><td class="c">High</td><td class="leadcol">Argument / polar form</td><td class="c">High</td><td class="c">High</td><td class="c">High</td></tr>
+      <tr><td class="leadcol">Location of roots \(f(k)\)</td><td class="c">High</td><td class="c">Very high</td><td class="c">Very high</td><td class="leadcol">De Moivre / powers</td><td class="c">High</td><td class="c">High</td><td class="c">High</td></tr>
+      <tr><td class="leadcol">Common roots</td><td class="c">High</td><td class="c">Medium</td><td class="c">High</td><td class="leadcol">Loci &amp; circle geometry</td><td class="c">Very high</td><td class="c">Very high</td><td class="c">Very high</td></tr>
+      <tr><td class="leadcol">Transformed equations</td><td class="c">High</td><td class="c">High</td><td class="c">Medium</td><td class="leadcol">Cube roots of unity</td><td class="c">High</td><td class="c">Very high</td><td class="c">High</td></tr>
+      <tr><td class="leadcol">Inequalities / modulus</td><td class="c">Medium</td><td class="c">High</td><td class="c">High</td><td class="leadcol">Rotation / equilateral triangle</td><td class="c">Medium</td><td class="c">High</td><td class="c">High</td></tr>
+      <tr><td class="leadcol">Reducible equations</td><td class="c">Medium</td><td class="c">Medium</td><td class="c">High</td><td class="leadcol">Complex quadratic roots</td><td class="c">High</td><td class="c">High</td><td class="c">High</td></tr>
+      <tr><td class="leadcol">Graph / range / max-min</td><td class="c">Medium</td><td class="c">High</td><td class="c">Medium</td><td class="leadcol">Max-min of \(|z|\)</td><td class="c">High</td><td class="c">High</td><td class="c">High</td></tr>
+      <tr><td class="leadcol">Rational-root / Descartes</td><td class="c">Low</td><td class="c">Low</td><td class="c">Medium</td><td class="leadcol">Square root of \(a+ib\)</td><td class="c">Medium</td><td class="c">Medium</td><td class="c">Medium</td></tr>
+    </tbody>
+  </table>
+
+  <div class="grid2">
+    <div>
+      <h3>Where marks actually leak</h3>
+      <ul class="small">
+        <li><b>Forgetting \(a\ne0\)</b> in a parameter question &mdash; the &ldquo;quadratic&rdquo; becomes linear.</li>
+        <li><b>Using \(D>0\) for &ldquo;two roots on opposite sides&rdquo;</b> when \(a\cdot f(k)&lt;0\) is the correct one-line test.</li>
+        <li><b>Trusting \(S>0,\ P>0\)</b> for &ldquo;both roots positive&rdquo; without \(D\ge0\).</li>
+        <li><b>Squaring</b> a modulus or radical equation and keeping the extra roots.</li>
+        <li><b>Losing the quadrant</b> when writing \(\arg z\), or using degrees inside a radian formula.</li>
+      </ul>
+    </div>
+    <div>
+      <h3>Official syllabus boundary</h3>
+      <div class="box" style="margin-top:0">
+        <p class="small" style="margin-bottom:1.2mm">The NTA unit <b>&ldquo;Complex Numbers and Quadratic Equations&rdquo;</b> names: the need for \(\sqrt{-1}\), algebraic properties, the Argand plane, the Fundamental Theorem of Algebra, solving quadratics over \(\mathbb{C}\), and square roots of a complex number.</p>
+        <p class="small" style="margin-bottom:0">Modulus, argument, cube roots of unity and rotation are not always listed as separate bullets, but they are standard tools inside the named topics &mdash; and paper questions use them. Learn them; do not treat the list as a ceiling.</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="pf"><span><b>00</b> &middot; Exam intelligence</span><span class="pn"></span></div>
+</section>
+
+<!-- ============================ 04 CONTENTS + PLAN ============================ -->
+<section class="page" data-folio="00">
+  <div class="ph"><span>JEE Main Mathematics &middot; Quadratic Equations + Complex Numbers</span><span class="r">Contents &amp; four-session plan</span></div>
+
+  <div class="kicker">Navigation</div>
+  <h2>Your route through the workbook</h2>
+
+  <div class="grid2">
+    <div>
+      <h3 style="margin-top:0">Front matter</h3>
+      <table class="tight plain toc">
+        <tbody>
+          <tr><td>01</td><td>Cover</td></tr>
+          <tr><td>02</td><td>How to use / what is new</td></tr>
+          <tr><td>03</td><td>Paper decoded / frequency scan</td></tr>
+          <tr><td>04</td><td>Contents &amp; four-session plan</td></tr>
+        </tbody>
+      </table>
+      <h3>Part A &mdash; Quadratic Equations</h3>
+      <table class="tight plain toc">
+        <tbody>
+          <tr><td>05</td><td>Part A divider / roadmap</td></tr>
+          <tr><td>06</td><td>A1.1 Roots, nature, symmetric functions</td></tr>
+          <tr><td>07</td><td>A1.2 Transformations, special coefficients</td></tr>
+          <tr><td>08</td><td>A1.3 Location of roots, sign, range</td></tr>
+          <tr><td>09</td><td>A1.4 Common roots, reducibles, inequalities</td></tr>
+          <tr><td>10</td><td>A2 Top five PYQ themes</td></tr>
+          <tr><td>11</td><td>A2 Shortcuts, traps, 60-second checks</td></tr>
+          <tr><td>12</td><td>A3&ndash;A4 Level 1, 2, 3 with solutions</td></tr>
+          <tr><td>13</td><td>A4 Level 3 with solutions</td></tr>
+          <tr><td>14</td><td>A5 PYQ Vault 2021&ndash;2025</td></tr>
+          <tr><td>15</td><td>A5 Vault key + short solutions</td></tr>
+          <tr><td>16</td><td>A6 Error control &amp; self-test</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div>
+      <h3 style="margin-top:0">Part B &mdash; Complex Numbers</h3>
+      <table class="tight plain toc">
+        <tbody>
+          <tr><td>17</td><td>Part B divider / roadmap</td></tr>
+          <tr><td>18</td><td>B1.1 Algebra, conjugate, modulus</td></tr>
+          <tr><td>19</td><td>B1.2 Argument, polar, De Moivre</td></tr>
+          <tr><td>20</td><td>B1.3 Geometry, loci, rotation</td></tr>
+          <tr><td>21</td><td>B1.4 Roots of unity, max-min, special results</td></tr>
+          <tr><td>22</td><td>B2 Top five PYQ themes</td></tr>
+          <tr><td>23</td><td>B2 Shortcuts, traps, 60-second checks</td></tr>
+          <tr><td>24</td><td>B3 Level 1 + Level 2 with solutions</td></tr>
+          <tr><td>25</td><td>B4 Level 3 with solutions</td></tr>
+          <tr><td>26</td><td>B5 PYQ Vault 2021&ndash;2025</td></tr>
+          <tr><td>27</td><td>B5 Vault key + short solutions</td></tr>
+          <tr><td>28</td><td>B6 Error control &amp; self-test</td></tr>
+        </tbody>
+      </table>
+      <h3>Part C &amp; D &mdash; Checkpoint and recall</h3>
+      <table class="tight plain toc">
+        <tbody>
+          <tr><td>29</td><td>Mixed checkpoint: 12 questions</td></tr>
+          <tr><td>30</td><td>Mixed checkpoint key</td></tr>
+          <tr><td>31</td><td>One-page final recall</td></tr>
+          <tr><td>32</td><td>Exam-day strategy &amp; ten traps</td></tr>
+          <tr><td>33</td><td>Sources, scope, what next</td></tr>
+          <tr><td>34</td><td>Score log &amp; error record</td></tr>
+          <tr><td>35</td><td>Notes and retest space</td></tr>
+          <tr><td>36</td><td>Back cover / final instruction</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <h3>The four-session sprint (repeat in the last ten days)</h3>
+  <table class="tight">
+    <thead><tr><th style="width:12mm">Session</th><th style="width:58mm">Focus</th><th style="width:24mm">Pages</th><th>Pass criterion</th></tr></thead>
+    <tbody>
+      <tr><td class="c"><b>1</b></td><td class="leadcol">Quadratic compression + Level 1</td><td>06&ndash;13</td><td>All Level 1 correct without notes; can state the four \(f(k)\) conditions from memory.</td></tr>
+      <tr><td class="c"><b>2</b></td><td class="leadcol">Complex compression + Level 1&ndash;2</td><td>18&ndash;25</td><td>Argand loci translated in under 30 seconds; no sign errors in \(\arg z\).</td></tr>
+      <tr><td class="c"><b>3</b></td><td class="leadcol">Level 3 + PYQ vaults</td><td>12&ndash;15, 24&ndash;27</td><td>At least 8/12 in each vault; every miss classified in the error log.</td></tr>
+      <tr><td class="c"><b>4</b></td><td class="leadcol">Mixed checkpoint + recall sheet</td><td>29&ndash;31</td><td>10/12 in 30 minutes; reproduce page 31 on a blank sheet.</td></tr>
+    </tbody>
+  </table>
+
+  <div class="box">
+    <div class="bt">How to mark your work</div>
+    <p style="margin-bottom:0"><b>G</b> = correct and under 90 seconds &middot; <b>S</b> = correct but slow &middot; <b>X</b> = wrong or stuck. Only <b>G</b> counts as mastered. For every <b>S</b>, write the one line that would have saved the time. For every <b>X</b>, write the missing condition, not the whole solution.</p>
+  </div>
+
+  <div class="pf"><span><b>00</b> &middot; Navigation</span><span class="pn"></span></div>
+</section>
+
+
+
+<!-- ============================ 05 PART A DIVIDER ============================ -->
+<section class="page divider" data-folio="A">
+  <div class="divider-inner">
+    <div class="partno">Part A &middot; Pages 05&ndash;16</div>
+    <h1>Quadratic<br>Equations</h1>
+    <div class="tagline">Every question in this chapter is about one of three things: the discriminant \(D\), the pair \((S,P)\), or the value \(f(k)\) at a boundary. Identify which one, and the algebra collapses.</div>
+    <div class="bigrule"></div>
+
+    <table class="route">
+      <tbody>
+        <tr><td>A1.1</td><td>Roots, discriminant, nature, symmetric functions, power sums</td><td>p. 06</td></tr>
+        <tr><td>A1.2</td><td>Transformations, special coefficients, graph, range</td><td>p. 07</td></tr>
+        <tr><td>A1.3</td><td>Location of roots, sign scheme, inequalities</td><td>p. 08</td></tr>
+        <tr><td>A1.4</td><td>Common roots, reducible equations, radicals, modulus</td><td>p. 09</td></tr>
+        <tr><td>A2</td><td>Top five PYQ themes; shortcuts and traps</td><td>p. 10</td></tr>
+        <tr><td>A3&ndash;A4</td><td>Levels 1, 2 and 3 with fastest-route solutions</td><td>p. 12</td></tr>
+        <tr><td>A5</td><td>PYQ Vault 2021&ndash;2025 (12 questions)</td><td>p. 14</td></tr>
+        <tr><td>A6</td><td>Error control, self-test, final checks</td><td>p. 16</td></tr>
+      </tbody>
+    </table>
+
+    <div class="grid3" style="margin-top:9mm">
+      <div><div class="kicker" style="margin-bottom:.5mm">Coverage</div><div style="font-size:15pt;font-weight:700">14</div><div class="tiny muted">testable result groups</div></div>
+      <div><div class="kicker" style="margin-bottom:.5mm">Practice</div><div style="font-size:15pt;font-weight:700">9 + 12</div><div class="tiny muted">model + vault questions</div></div>
+      <div><div class="kicker" style="margin-bottom:.5mm">Target</div><div style="font-size:15pt;font-weight:700">90 sec</div><div class="tiny muted">per standard question</div></div>
+    </div>
+
+    <div class="bottom">
+      <b>The one-line big idea:</b> a quadratic is completely controlled by its vertex and its two roots. \(D\) tells you whether the roots are real; \(f(k)\) tells you where they sit relative to \(k\).
+    </div>
+  </div>
+</section>
+
+<!-- ============================ 06 A1.1 ============================ -->
+<section class="page" data-folio="A1.1">
+  <div class="ph"><span>Part A &middot; Quadratic Equations</span><span class="r">A1.1 &middot; Roots, nature, symmetric functions</span></div>
+
+  <div class="kicker">A1 &middot; Concept compression</div>
+  <h2><span class="num">A1.1</span>Roots, nature and symmetric functions</h2>
+  <p class="small" style="margin-bottom:2mm">Assume \(a,b,c\in\mathbb{R}\), \(a\ne0\), unless stated. The four quantities \(D,\ S,\ P,\ f(k)\) cover almost every JEE Main item here.</p>
+
+  <h3>1 &middot; The formula you must never re-derive</h3>
+  <table class="tight">
+    <thead><tr><th style="width:36mm">Object</th><th>Result</th><th style="width:55mm">Use it when</th></tr></thead>
+    <tbody>
+      <tr><td class="leadcol">Standard form</td><td>\(ax^2+bx+c=0,\ a\ne0\)</td><td>Check the leading coefficient first &mdash; always.</td></tr>
+      <tr><td class="leadcol">Roots</td><td>\(\displaystyle \alpha,\beta=\frac{-b\pm\sqrt{D}}{2a},\quad D=b^2-4ac\)</td><td>Only when factorisation is not obvious.</td></tr>
+      <tr><td class="leadcol">Sum and product</td><td>\(\displaystyle S=\alpha+\beta=-\frac ba,\qquad P=\alpha\beta=\frac ca\)</td><td>Any symmetric expression; avoids finding roots.</td></tr>
+      <tr><td class="leadcol">Forming an equation</td><td>\(x^2-Sx+P=0\); non-monic: \(a(x^2-Sx+P)=0\)</td><td>&ldquo;Find the equation whose roots are&hellip;&rdquo;</td></tr>
+      <tr><td class="leadcol">Root difference</td><td>\(\displaystyle |\alpha-\beta|=\frac{\sqrt{D}}{|a|}\)</td><td>&ldquo;Roots differ by&hellip;&rdquo;, distance between roots.</td></tr>
+      <tr><td class="leadcol">Vertex / axis</td><td>\(\displaystyle \left(-\frac{b}{2a},\ -\frac{D}{4a}\right),\quad x=-\frac{b}{2a}\)</td><td>Max-min, range, location, graph questions.</td></tr>
+      <tr><td class="leadcol">Factor form</td><td>\(f(x)=a(x-\alpha)(x-\beta)\), \(f(0)=c\)</td><td>Sign charts and quick evaluations.</td></tr>
+    </tbody>
+  </table>
+
+  <h3>2 &middot; Nature of roots &mdash; say the condition, not the story</h3>
+  <table class="tight">
+    <thead><tr><th style="width:27mm">Discriminant</th><th style="width:40mm">Roots (real coefficients)</th><th>Graph of \(y=ax^2+bx+c\)</th><th style="width:38mm">Exam phrasing</th></tr></thead>
+    <tbody>
+      <tr><td class="leadcol">\(D\gt0\)</td><td>Two distinct real roots</td><td>Cuts the \(x\)-axis at two points.</td><td>&ldquo;real and distinct&rdquo;</td></tr>
+      <tr><td class="leadcol">\(D=0\)</td><td>Two equal real roots \(=-b/2a\)</td><td>Touches the \(x\)-axis at the vertex.</td><td>&ldquo;equal roots&rdquo;, &ldquo;perfect square&rdquo;</td></tr>
+      <tr><td class="leadcol">\(D\lt0\)</td><td>Non-real conjugate pair \(p\pm iq\)</td><td>Never meets the \(x\)-axis; sign of \(a\) throughout.</td><td>&ldquo;no real roots&rdquo;, &ldquo;imaginary roots&rdquo;</td></tr>
+      <tr><td class="leadcol">Extra</td><td colspan="3">If \(a,b,c\in\mathbb{Q}\) and \(D\) is a perfect square, both roots are rational. If one root is \(p+\sqrt q\) (with \(p,q\in\mathbb{Q}\), \(q\) not a square), the other is \(p-\sqrt q\). A non-real root forces its conjugate to be a root &mdash; <b>only when coefficients are real</b>.</td></tr>
+    </tbody>
+  </table>
+
+  <div class="box">
+    <div class="bt">The assumption that decides the answer</div>
+    <p style="margin-bottom:0">&ldquo;Real coefficients&rdquo; is not decoration. For \(x^2+ix+1=0\), the roots do <b>not</b> come in conjugate pairs. If a question gives complex coefficients, abandon the conjugate-root theorem and solve directly.</p>
+  </div>
+
+  <h3>3 &middot; Symmetric functions &mdash; the 15-second table</h3>
+  <table class="tight">
+    <thead><tr><th>Expression</th><th>In terms of \(S=\alpha+\beta,\ P=\alpha\beta\)</th><th>Expression</th><th>In terms of \(S,P\)</th></tr></thead>
+    <tbody>
+      <tr><td>\(\alpha^2+\beta^2\)</td><td>\(S^2-2P\)</td><td>\(\alpha^3+\beta^3\)</td><td>\(S^3-3PS\)</td></tr>
+      <tr><td>\(\alpha^4+\beta^4\)</td><td>\((S^2-2P)^2-2P^2\)</td><td>\(\alpha^2\beta+\alpha\beta^2\)</td><td>\(PS\)</td></tr>
+      <tr><td>\(\dfrac1\alpha+\dfrac1\beta\)</td><td>\(\dfrac SP\)</td><td>\(\dfrac{\alpha}{\beta}+\dfrac{\beta}{\alpha}\)</td><td>\(\dfrac{S^2-2P}{P}\)</td></tr>
+      <tr><td>\(\dfrac1{\alpha^2}+\dfrac1{\beta^2}\)</td><td>\(\dfrac{S^2-2P}{P^2}\)</td><td>\((\alpha+1)(\beta+1)\)</td><td>\(P+S+1\)</td></tr>
+      <tr><td>\(\alpha^3\beta+\alpha\beta^3\)</td><td>\(P(S^2-2P)\)</td><td>\((\alpha-\beta)^2\)</td><td>\(S^2-4P=\dfrac{D}{a^2}\)</td></tr>
+      <tr><td>\(\alpha^2+\beta^2+\alpha\beta\)</td><td>\(S^2-P\)</td><td>\(\alpha^3\beta^2+\alpha^2\beta^3\)</td><td>\(P^2S\)</td></tr>
+    </tbody>
+  </table>
+
+  <h3>4 &middot; Power sums without expanding</h3>
+  <div class="grid2" style="align-items:start">
+    <div>
+      <p class="small">For \(S_n=\alpha^n+\beta^n\), each root satisfies \(x^2=Sx-P\). Hence</p>
+      \[S_n=S\,S_{n-1}-P\,S_{n-2},\qquad S_0=2,\quad S_1=S.\]
+      <p class="small" style="margin-bottom:0">This is faster than computing \(\alpha^n,\beta^n\) and safer than expanding.</p>
+    </div>
+    <div class="box" style="margin-top:0">
+      <div class="bt">Micro-example &mdash; \(x^2-3x+2=0\)</div>
+      <p class="small" style="margin-bottom:0">\(S=3,\ P=2\), so \(S_2=5,\ S_3=9,\ S_4=17,\ S_5=33\). Roots \(1,2\) confirm it.</p>
+    </div>
+  </div>
+
+  <div class="trap">
+    <div class="bt">Trap &mdash; \(\alpha^2+\beta^2\ne(\alpha+\beta)^2\)</div>
+    <p style="margin-bottom:0">The missing term is \(-2\alpha\beta\): write \(S^2-2P\) before touching numbers. Likewise \(\alpha^3+\beta^3=(S^3-3PS)\), not \(S^3\).</p>
+  </div>
+
+  <div class="pf"><span><b>A1.1</b> &middot; Concept compression</span><span class="pn"></span></div>
+</section>
+
+<!-- ============================ 07 A1.2 ============================ -->
+<section class="page" data-folio="A1.2">
+  <div class="ph"><span>Part A &middot; Quadratic Equations</span><span class="r">A1.2 &middot; Transformations, special coefficients, graph</span></div>
+
+  <div class="kicker">A1 &middot; Concept compression</div>
+  <h2><span class="num">A1.2</span>Transformations, special coefficients, graph</h2>
+
+  <h3>1 &middot; New roots &rarr; new equation</h3>
+  <table class="tight">
+    <thead><tr><th style="width:38mm">If roots become</th><th>Equation (from \(ax^2+bx+c=0\))</th><th style="width:46mm">Fast way to remember</th></tr></thead>
+    <tbody>
+      <tr><td class="leadcol">\(-\alpha,\ -\beta\)</td><td>\(ax^2-bx+c=0\)</td><td>Replace \(x\) by \(-x\).</td></tr>
+      <tr><td class="leadcol">\(k\alpha,\ k\beta\)</td><td>\(ax^2+kbx+k^2c=0\)</td><td>Sum \(\times k\), product \(\times k^2\).</td></tr>
+      <tr><td class="leadcol">\(\dfrac1\alpha,\ \dfrac1\beta\)</td><td>\(cx^2+bx+a=0\)</td><td>Reverse the coefficients (\(c\ne0\)).</td></tr>
+      <tr><td class="leadcol">\(\alpha^2,\ \beta^2\)</td><td>\(a^2x^2-(b^2-2ac)x+c^2=0\)</td><td>Sum \(S^2-2P\), product \(P^2\).</td></tr>
+      <tr><td class="leadcol">\(\alpha^3,\ \beta^3\)</td><td>\(a^3x^2+(b^3-3abc)x+c^3=0\)</td><td>Sum \(S^3-3PS\), product \(P^3\).</td></tr>
+      <tr><td class="leadcol">\(\alpha+1,\ \beta+1\)</td><td>\(x^2-(S+2)x+(P+S+1)=0\)</td><td>Replace \(x\) by \(x-1\).</td></tr>
+    </tbody>
+  </table>
+
+  <div class="box">
+    <div class="bt">Universal method &mdash; substitution, not memory</div>
+    <p style="margin-bottom:0">To obtain the equation whose roots are \(g(\alpha),g(\beta)\), put \(y=g(x)\), eliminate \(x\) using \(f(x)=0\), and simplify. For linear \(g\), substitute \(x=g^{-1}(y)\). This one idea generates every row above and survives if the exam invents a new transformation.</p>
+  </div>
+
+  <h3>2 &middot; Special coefficient conditions &mdash; look before you solve</h3>
+  <table class="tight">
+    <thead><tr><th style="width:58mm">Condition on coefficients</th><th>Immediate conclusion</th><th style="width:52mm">Typical question</th></tr></thead>
+    <tbody>
+      <tr><td>\(a+b+c=0\)</td><td>\(x=1\) is a root; other root \(=c/a\)</td><td>&ldquo;One root is \(1\), find&hellip;&rdquo;</td></tr>
+      <tr><td>\(a-b+c=0\)</td><td>\(x=-1\) is a root; other root \(=-c/a\)</td><td>Roots differ by \(2\), find coefficients.</td></tr>
+      <tr><td>\(b=0\)</td><td>Roots are \(\pm\sqrt{-c/a}\) (real iff \(ac\lt0\))</td><td>Roots equal in magnitude, opposite sign.</td></tr>
+      <tr><td>\(c=0\)</td><td>Roots \(0\) and \(-b/a\)</td><td>One root zero; factor out \(x\).</td></tr>
+      <tr><td>\(a=c\)</td><td>Product \(=1\): roots are reciprocals</td><td>&ldquo;Roots reciprocal to each other&rdquo;.</td></tr>
+      <tr><td>\(b^2=4ac\)</td><td>Equal roots \(=-b/2a\)</td><td>Tangency / perfect square.</td></tr>
+      <tr><td>Roots in ratio \(m:n\)</td><td>\(mn\,b^2=(m+n)^2ac\)</td><td>&ldquo;Roots are in the ratio \(2:3\)&rdquo;.</td></tr>
+      <tr><td>Roots differ by \(d\)</td><td>\(D=a^2d^2\)</td><td>&ldquo;Roots differ by \(1/2\)&rdquo;.</td></tr>
+      <tr><td>Roots are \(k\) and \(1/k\)</td><td>\(a=c\) (product \(1\))</td><td>Reciprocal roots, parameter hunt.</td></tr>
+    </tbody>
+  </table>
+
+  <div class="trap">
+    <div class="bt">Parameter discipline &mdash; the most common silent error</div>
+    <p style="margin-bottom:0">If the coefficient of \(x^2\) contains a parameter, <b>split the problem</b>: (i) coefficient \(=0\) gives a linear equation; (ii) coefficient \(\ne0\) gives a quadratic. Only in case (ii) may you use \(D\). Questions that say &ldquo;the equation has two roots&rdquo; usually intend \(a\ne0\), but verify.</p>
+  </div>
+
+  <h3>3 &middot; Graph, vertex and range</h3>
+  <div class="grid2" style="align-items:start">
+    <div>
+      <table class="tight plain" style="margin-top:0">
+        <tbody>
+          <tr><td class="leadcol" style="width:30mm">Shape</td><td>Parabola; opens up if \(a\gt0\), down if \(a\lt0\).</td></tr>
+          <tr><td class="leadcol">Vertex</td><td>\(\left(-\dfrac{b}{2a},\ -\dfrac{D}{4a}\right)\)</td></tr>
+          <tr><td class="leadcol">Axis</td><td>\(x=-b/2a\)</td></tr>
+          <tr><td class="leadcol">Extremum</td><td>Minimum \(=-D/4a\) if \(a\gt0\); maximum if \(a\lt0\).</td></tr>
+          <tr><td class="leadcol">Range</td><td>\(a\gt0:\ \left[-\frac{D}{4a},\infty\right)\); \(a\lt0:\ \left(-\infty,-\frac{D}{4a}\right]\)</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div>
+      <div class="box" style="margin-top:0">
+        <div class="bt">Max/min on a closed interval \([p,q]\)</div>
+        <p class="small" style="margin-bottom:1mm">Do <b>not</b> automatically use the vertex. Check whether \(x_v=-b/2a\) lies in \([p,q]\).</p>
+        <ul class="small" style="margin-bottom:0">
+          <li>If \(x_v\in[p,q]\): compare \(f(x_v),f(p),f(q)\).</li>
+          <li>If \(x_v\notin[p,q]\): the extremum is at an endpoint (monotone on the interval).</li>
+          <li>For \(a\gt0\), maximum is at the endpoint farther from the vertex; minimum may be the vertex.</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
+  <h3>4 &middot; Range of a rational quadratic &mdash; the discriminant trick</h3>
+  <p class="small">For \(y=\dfrac{ax^2+bx+c}{px^2+qx+r}\), cross-multiply and treat the result as a quadratic in \(x\):</p>
+  \[(a-py)x^2+(b-qy)x+(c-ry)=0.\]
+  <p class="small">For real \(x\), its discriminant must be \(\ge0\). Solve the resulting inequality in \(y\). Also check values of \(y\) that make the leading coefficient \(a-py=0\) separately (the horizontal asymptote may or may not be attained). This is usually faster than calculus and is a recurring JEE Main shortcut.</p>
+
+  <div class="pf"><span><b>A1.2</b> &middot; Concept compression</span><span class="pn"></span></div>
+</section>
+
+<!-- ============================ 08 A1.3 ============================ -->
+<section class="page" data-folio="A1.3">
+  <div class="ph"><span>Part A &middot; Quadratic Equations</span><span class="r">A1.3 &middot; Location of roots, sign, inequalities</span></div>
+
+  <div class="kicker">A1 &middot; Concept compression</div>
+  <h2><span class="num">A1.3</span>Location of roots, sign and inequalities</h2>
+
+  <div class="grid2" style="align-items:center;margin-bottom:1mm">
+    <div>
+      <p class="small" style="margin-bottom:0">For \(a\gt0\), the graph is a cup. It is <b>positive outside</b> the roots and <b>negative between</b> them. Every location condition is a statement about the vertex, the value \(f(k)\), and the discriminant.</p>
+    </div>
+    <div>
+      <svg viewBox="0 0 300 106" width="100%" style="display:block" xmlns="http://www.w3.org/2000/svg">
+        <line x1="20" y1="82" x2="284" y2="82" stroke="#111" stroke-width="1"/>
+        <polygon points="284,82 278,79 278,85" fill="#111"/>
+        <path d="M58 16 Q150 158 242 16" fill="none" stroke="#17233c" stroke-width="1.7"/>
+        <circle cx="100" cy="82" r="2.6" fill="#111"/><circle cx="200" cy="82" r="2.6" fill="#111"/>
+        <text x="93" y="95" font-size="8" font-family="Georgia">&#945;</text>
+        <text x="193" y="95" font-size="8" font-family="Georgia">&#946;</text>
+        <text x="55" y="72" font-size="8" font-family="Georgia">+</text>
+        <text x="145" y="72" font-size="8" font-family="Georgia">&#8722;</text>
+        <text x="235" y="72" font-size="8" font-family="Georgia">+</text>
+        <text x="250" y="76" font-size="7" font-family="Segoe UI" fill="#555">x</text>
+        <text x="60" y="30" font-size="7" font-family="Segoe UI" fill="#555">y = f(x), a &gt; 0</text>
+      </svg>
+    </div>
+  </div>
+
+  <h3>1 &middot; Master table &mdash; assume \(a\gt0\) (if \(a\lt0\), multiply by \(-1\))</h3>
+  <table class="tight">
+    <thead><tr><th style="width:51mm">Requirement</th><th>Necessary and sufficient conditions</th><th style="width:44mm">Memory hook</th></tr></thead>
+    <tbody>
+      <tr><td class="leadcol">Both roots real</td><td>\(D\ge0\)</td><td>Start here for &ldquo;both&rdquo; statements.</td></tr>
+      <tr><td class="leadcol">Both roots \(\gt k\)</td><td>\(D\ge0,\quad f(k)\gt0,\quad -\dfrac{b}{2a}\gt k\)</td><td>Real, same side, vertex right.</td></tr>
+      <tr><td class="leadcol">Both roots \(\lt k\)</td><td>\(D\ge0,\quad f(k)\gt0,\quad -\dfrac{b}{2a}\lt k\)</td><td>Real, same side, vertex left.</td></tr>
+      <tr><td class="leadcol">\(k\) lies between the roots</td><td>\(a\,f(k)\lt0\)</td><td><b>One-line test.</b> No \(D\) needed; it is automatic.</td></tr>
+      <tr><td class="leadcol">Both roots in \((p,q)\)</td><td>\(D\ge0,\ f(p)\gt0,\ f(q)\gt0,\ p\lt-\dfrac{b}{2a}\lt q\)</td><td>Real, above both walls, vertex inside.</td></tr>
+      <tr><td class="leadcol">Exactly one root in \((p,q)\)</td><td>\(f(p)\,f(q)\lt0\)</td><td>Sign change across the interval.</td></tr>
+      <tr><td class="leadcol">One root \(\lt p\), other \(\gt q\)</td><td>\(f(p)\lt0\) and \(f(q)\lt0\)</td><td>Both walls are crossed.</td></tr>
+      <tr><td class="leadcol">Both roots positive</td><td>\(D\ge0,\quad S\gt0,\quad P\gt0\)</td><td>Real, sum positive, product positive.</td></tr>
+      <tr><td class="leadcol">Both roots negative</td><td>\(D\ge0,\quad S\lt0,\quad P\gt0\)</td><td>Real, sum negative, product positive.</td></tr>
+      <tr><td class="leadcol">Roots of opposite sign</td><td>\(P\lt0\) &nbsp;(equivalently \(ac\lt0\))</td><td>Product negative; \(D\gt0\) automatic.</td></tr>
+      <tr><td class="leadcol">Equal magnitude, opposite sign</td><td>\(b=0\) and \(ac\lt0\)</td><td>Sum zero, but need distinct real roots.</td></tr>
+    </tbody>
+  </table>
+
+  <div class="trap">
+    <div class="bt">Three location traps that cost marks every year</div>
+    <ul class="small" style="margin-bottom:0">
+      <li><b>\(f(k)\gt0\) alone does not put both roots on one side of \(k\).</b> Both roots could be on the other side. The vertex condition decides.</li>
+      <li><b>For &ldquo;\(k\) between the roots&rdquo;, do not add \(D\ge0\).</b> If \(a f(k)\lt0\), the graph crosses the axis on both sides of \(k\); \(D\gt0\) follows.</li>
+      <li><b>For &ldquo;exactly one root in \((p,q)\)&rdquo;, strict \(f(p)f(q)\lt0\) is enough.</b> If a root equals an endpoint, count it separately; do not mix open and closed intervals.</li>
+    </ul>
+  </div>
+
+  <h3>2 &middot; Sign of a quadratic &amp; inequality solution sets</h3>
+  <table class="tight">
+    <thead><tr><th style="width:20mm">Case</th><th style="width:36mm">Sign of \(f(x)\)</th><th>Solution of \(f(x)\gt0\)</th><th>Solution of \(f(x)\lt0\)</th></tr></thead>
+    <tbody>
+      <tr><td class="leadcol">\(a\gt0,\ D\lt0\)</td><td>Positive for all \(x\)</td><td>All real \(x\)</td><td>No real solution</td></tr>
+      <tr><td class="leadcol">\(a\gt0,\ D=0\)</td><td>Positive except \(0\) at vertex</td><td>\(\mathbb{R}\setminus\{-b/2a\}\)</td><td>No real solution</td></tr>
+      <tr><td class="leadcol">\(a\gt0,\ D\gt0\)</td><td>\(+\), \(-\), \(+\)</td><td>\(x\lt\alpha\) or \(x\gt\beta\)</td><td>\(\alpha\lt x\lt\beta\)</td></tr>
+      <tr><td class="leadcol">\(a\lt0\)</td><td>Reverse every sign</td><td>Between the roots (if real)</td><td>Outside the roots (if real)</td></tr>
+    </tbody>
+  </table>
+
+  <h3>3 &middot; Wavy curve in five lines</h3>
+  <ol class="small numberlist" style="margin-bottom:2mm">
+    <li>Bring everything to one side; factor numerator and denominator completely.</li>
+    <li>Mark all real zeros of numerator (solid) and denominator (open) on a number line.</li>
+    <li>Start from the right with the sign of the leading coefficient; alternate at each <b>simple</b> root.</li>
+    <li>At a repeated factor with even multiplicity, the sign does <b>not</b> change; with odd multiplicity, it does.</li>
+    <li>Read the intervals matching the inequality; exclude denominator zeros and any domain restrictions.</li>
+  </ol>
+
+  <div class="box">
+    <div class="bt">The 20-second inequality check</div>
+    <p style="margin-bottom:0">\(ax^2+bx+c\gt0\) for all \(x\) \(\iff a\gt0,\ D\lt0\). For \(\ge0\): \(a\gt0,\ D\le0\). If \(a\) is a parameter, test \(a=0\) separately.</p>
+  </div>
+
+  <div class="pf"><span><b>A1.3</b> &middot; Concept compression</span><span class="pn"></span></div>
+</section>
+
+<!-- ============================ 09 A1.4 ============================ -->
+<section class="page" data-folio="A1.4">
+  <div class="ph"><span>Part A &middot; Quadratic Equations</span><span class="r">A1.4 &middot; Common roots, reducibles, radicals</span></div>
+
+  <div class="kicker">A1 &middot; Concept compression</div>
+  <h2><span class="num">A1.4</span>Common roots, reducibles and equations in disguise</h2>
+
+  <h3>1 &middot; Common roots</h3>
+  <div class="grid2" style="align-items:start">
+    <div>
+      <table class="tight plain" style="margin-top:0">
+        <tbody>
+          <tr><td class="leadcol" style="width:30mm">One common root</td><td>For \(a_1x^2+b_1x+c_1=0\) and \(a_2x^2+b_2x+c_2=0\):<br>\(\dfrac{x}{a_1c_2-a_2c_1}=\dfrac{1}{a_1b_2-a_2b_1}\)<br>plus the consistency condition<br>\((a_1c_2-a_2c_1)^2=(a_1b_2-a_2b_1)(b_1c_2-b_2c_1)\).</td></tr>
+          <tr><td class="leadcol">Both roots common</td><td>\(\dfrac{a_1}{a_2}=\dfrac{b_1}{b_2}=\dfrac{c_1}{c_2}\) &nbsp;(same equation up to a constant).</td></tr>
+          <tr><td class="leadcol">Fast elimination</td><td>Subtract the equations first. The \(x^2\) terms cancel whenever the leading coefficients are equal &mdash; the common root then comes from a linear equation.</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="box" style="margin-top:0">
+      <div class="bt">The symmetric pair &mdash; a JEE Main favourite</div>
+      <p class="small" style="margin-bottom:0">For \(x^2+ax+b=0\) and \(x^2+bx+a=0\) with \(a\ne b\): subtract to get \((a-b)(x-1)=0\), so \(x=1\). Then \(1+a+b=0\), hence \(a+b=-1\). If \(a=b\), the equations are identical and every root is common &mdash; the condition \(a\ne b\) is what makes the answer unique.</p>
+    </div>
+  </div>
+
+  <h3>2 &middot; Equations reducible to quadratics</h3>
+  <table class="tight">
+    <thead><tr><th style="width:44mm">Form</th><th style="width:30mm">Substitution</th><th>What you must check after solving</th></tr></thead>
+    <tbody>
+      <tr><td class="leadcol">\(x^4+px^2+q=0\)</td><td>\(t=x^2\)</td><td>\(t\ge0\); each positive \(t\) gives \(\pm\sqrt t\).</td></tr>
+      <tr><td class="leadcol">\(a\,f(x)^2+b\,f(x)+c=0\)</td><td>\(t=f(x)\)</td><td>Range of \(f\); reject \(t\) outside it.</td></tr>
+      <tr><td class="leadcol">Terms in \(|x|\)</td><td>\(t=|x|\ge0\)</td><td>Each \(t\gt0\) gives \(x=\pm t\); \(t=0\) gives one solution.</td></tr>
+      <tr><td class="leadcol">Terms in \(\sqrt{x}\)</td><td>\(t=\sqrt{x}\ge0\)</td><td>\(x=t^2\); reject negative \(t\).</td></tr>
+      <tr><td class="leadcol">\(e^{2x}+pe^x+q=0\)</td><td>\(t=e^x\gt0\)</td><td>Only positive \(t\) gives a real \(x\).</td></tr>
+      <tr><td class="leadcol">\((\log x)^2+p\log x+q=0\)</td><td>\(t=\log x\)</td><td>Domain \(x\gt0\); check the base.</td></tr>
+      <tr><td class="leadcol">\(a\sin^2x+b\sin x+c=0\)</td><td>\(t=\sin x\)</td><td>\(-1\le t\le1\); then solve all branches.</td></tr>
+      <tr><td class="leadcol">\(x+\dfrac1x=t\)</td><td>\(t\)</td><td>\(|t|\ge2\) for real \(x\); divide by \(x\) only after \(x\ne0\).</td></tr>
+      <tr><td class="leadcol">Palindromic quartic</td><td>divide by \(x^2\), \(t=x+1/x\)</td><td>Symmetry \(a\leftrightarrow\) constant, \(b\leftrightarrow x^3\) coefficient.</td></tr>
+    </tbody>
+  </table>
+
+  <h3>3 &middot; Radical and modulus equations &mdash; equivalence, not squaring</h3>
+  <table class="tight">
+    <thead><tr><th style="width:44mm">Equation</th><th>Equivalent system</th><th style="width:40mm">Why</th></tr></thead>
+    <tbody>
+      <tr><td>\(\sqrt{A}=B\)</td><td>\(B\ge0\) and \(A=B^2\)</td><td>A square root is non-negative.</td></tr>
+      <tr><td>\(\sqrt{A}\lt B\)</td><td>\(A\ge0,\ B\gt0,\ A\lt B^2\)</td><td>Both sides non-negative.</td></tr>
+      <tr><td>\(\sqrt{A}\gt B\)</td><td>\(A\ge0\) and either \(B\lt0\) or \(A\gt B^2\)</td><td>If \(B\lt0\), automatically true.</td></tr>
+      <tr><td>\(|A|=B\)</td><td>\(B\ge0\) and \(A=\pm B\)</td><td>Modulus cannot equal a negative.</td></tr>
+      <tr><td>\(|A|\lt B\)</td><td>\(-B\lt A\lt B\) &nbsp;(with \(B\gt0\))</td><td>Distance from \(0\) less than \(B\).</td></tr>
+      <tr><td>\(|A|\gt B\)</td><td>\(A\gt B\) or \(A\lt-B\)</td><td>Distance greater than \(B\).</td></tr>
+    </tbody>
+  </table>
+
+  <div class="grid2">
+    <div>
+      <h3>4 &middot; Rational-root theorem</h3>
+      <p class="small">If \(a_nx^n+\cdots+a_0=0\) has integer coefficients and a rational root \(p/q\) in lowest terms, then \(p\mid a_0\) and \(q\mid a_n\). For a monic integer polynomial, every rational root is an integer dividing the constant term. Use this to test candidates quickly &mdash; it is a search tool, not a proof of existence.</p>
+      <h3>5 &middot; Descartes&rsquo; rule of signs</h3>
+      <p class="small" style="margin-bottom:0">The number of positive real roots is at most the number of sign changes in \(f(x)\), and differs from it by an even number. For negative roots, apply the rule to \(f(-x)\). Useful for &ldquo;number of positive roots&rdquo; questions and for eliminating options.</p>
+    </div>
+    <div>
+      <h3>6 &middot; Identity vs equation</h3>
+      <p class="small" style="margin-bottom:0">If \(ax^2+bx+c=0\) for <b>all</b> \(x\), then \(a=b=c=0\). If two quadratics agree at three distinct points, their coefficients are equal. Do not confuse this with an equation having two roots &mdash; an identity has infinitely many.</p>
+      <div class="trap" style="margin-top:2mm">
+        <div class="bt">Never do this</div>
+        <p class="small" style="margin-bottom:0">Do not cancel \(x\) or \((x-k)\) from both sides without recording the lost root; do not square without checking \(B\ge0\); do not assume \(x=0\) is in the domain of a substituted expression.</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="pf"><span><b>A1.4</b> &middot; Concept compression</span><span class="pn"></span></div>
+</section>
+
+
+
+<!-- ============================ 10 A2 THEMES ============================ -->
+<section class="page" data-folio="A2">
+  <div class="ph"><span>Part A &middot; Quadratic Equations</span><span class="r">A2 &middot; Top five PYQ themes</span></div>
+
+  <div class="kicker">A2 &middot; Pattern mapping</div>
+  <h2><span class="num">A2</span>The five themes that repeat</h2>
+  <p class="small" style="margin-bottom:2mm">Read the middle column first. In the exam you do not get a chapter label &mdash; you get a sentence. The recognition cue is what turns that sentence into a 30-second route.</p>
+
+  <table class="tight">
+    <thead><tr><th style="width:7mm">#</th><th style="width:38mm">Theme</th><th style="width:47mm">How the paper phrases it</th><th>Recognition cue &rarr; fastest route</th><th class="c" style="width:22mm">Repeat</th></tr></thead>
+    <tbody>
+      <tr>
+        <td class="c"><b>1</b></td>
+        <td class="leadcol">Nature of roots with a parameter</td>
+        <td>&ldquo;Find the number of integral values of \(k\) for which the roots are real / rational / non-real.&rdquo;</td>
+        <td><b>Cue:</b> the question asks <i>what kind</i> of roots, not what they are.<br><b>Route:</b> compute \(D(k)\), solve \(D\ge0\) (or \(D\lt0\)); for &ldquo;rational&rdquo; with integer coefficients, force \(D\) to be a perfect square. Count integers on the number line.</td>
+        <td class="c">Very high<br><span class="tiny muted">every year</span></td>
+      </tr>
+      <tr>
+        <td class="c"><b>2</b></td>
+        <td class="leadcol">Location of roots</td>
+        <td>&ldquo;Both roots are greater than 2&rdquo;; &ldquo;exactly one root lies in \((0,1)\)&rdquo;; &ldquo;roots have opposite signs.&rdquo;</td>
+        <td><b>Cue:</b> a number \(k\) or an interval appears.<br><b>Route:</b> draw the cup. Between roots: \(a f(k)\lt0\). Same side: \(D\ge0,\ f(k)\gt0\), vertex on the correct side. Opposite signs: \(P\lt0\). Never start by solving for the roots.</td>
+        <td class="c">Very high<br><span class="tiny muted">2022&ndash;25 surge</span></td>
+      </tr>
+      <tr>
+        <td class="c"><b>3</b></td>
+        <td class="leadcol">Symmetric functions &amp; transformed equations</td>
+        <td>&ldquo;If \(\alpha,\beta\) are roots, find \(\alpha^3+\beta^3\) / the equation whose roots are \(\alpha^2,\beta^2\) / \(\alpha+1,\beta+1\).&rdquo;</td>
+        <td><b>Cue:</b> the expression is unchanged when \(\alpha\leftrightarrow\beta\).<br><b>Route:</b> write \(S=-b/a,\ P=c/a\); use the table on page 06. For a new equation, compute new sum and product; do not find \(\alpha,\beta\).</td>
+        <td class="c">High<br><span class="tiny muted">2018&ndash;25</span></td>
+      </tr>
+      <tr>
+        <td class="c"><b>4</b></td>
+        <td class="leadcol">Common roots &amp; coefficient conditions</td>
+        <td>&ldquo;The equations have a common root&rdquo;; &ldquo;both roots are common&rdquo;; coefficients symmetric in \(a,b,c\).</td>
+        <td><b>Cue:</b> two quadratics, or a condition such as \(a+b+c=0\).<br><b>Route:</b> subtract the equations to kill \(x^2\); test \(x=1\) and \(x=-1\) first. For both roots common, compare \(a_1/a_2=b_1/b_2=c_1/c_2\).</td>
+        <td class="c">High<br><span class="tiny muted">2021, 2023, 2025</span></td>
+      </tr>
+      <tr>
+        <td class="c"><b>5</b></td>
+        <td class="leadcol">Inequalities, modulus, radicals, reducibles</td>
+        <td>&ldquo;Solve \(x^2-5|x|+6=0\)&rdquo;; &ldquo;\(\sqrt{x+5}=x-1\)&rdquo;; &ldquo;\(x^2+2x+k\gt0\) for all \(x\).&rdquo;</td>
+        <td><b>Cue:</b> \(|x|\), a square root, \(x^4\), \(e^x\), or the phrase &ldquo;for all real \(x\)&rdquo;.<br><b>Route:</b> substitute \(t=|x|,\sqrt x,e^x,\ldots\); solve the quadratic in \(t\); enforce the range of \(t\); for &ldquo;for all \(x\)&rdquo; use \(a\gt0,\ D\lt0\).</td>
+        <td class="c">High<br><span class="tiny muted">2019&ndash;25</span></td>
+      </tr>
+    </tbody>
+  </table>
+
+  <h3>Where each theme is practised in this workbook</h3>
+  <table class="tight">
+    <thead><tr><th style="width:46mm">Theme</th><th>Level 1 / 2</th><th>Level 3</th><th>Vault (2021&ndash;25)</th><th style="width:40mm">If you miss it, revise</th></tr></thead>
+    <tbody>
+      <tr><td class="leadcol">Nature / parameter</td><td>Q3, Q6</td><td>Q7</td><td>Q5, Q6, Q12</td><td>p. 06 table 2; p. 08 &sect;1</td></tr>
+      <tr><td class="leadcol">Location of roots</td><td>Q6</td><td>Q7</td><td>Q9</td><td>p. 08 master table</td></tr>
+      <tr><td class="leadcol">Symmetric / transformed</td><td>Q1, Q2, Q4</td><td>Q8</td><td>Q1, Q4, Q7, Q10, Q11</td><td>p. 06 &sect;3&ndash;4; p. 07 &sect;1</td></tr>
+      <tr><td class="leadcol">Common roots / coefficients</td><td>Q5</td><td>Q9</td><td>Q2</td><td>p. 09 &sect;1</td></tr>
+      <tr><td class="leadcol">Inequalities / reducibles</td><td>&mdash;</td><td>&mdash;</td><td>Q3</td><td>p. 08 &sect;2&ndash;3; p. 09 &sect;2&ndash;3</td></tr>
+    </tbody>
+  </table>
+
+  <div class="box">
+    <div class="bt">The pattern in one sentence</div>
+    <p style="margin-bottom:0">JEE Main rarely asks you to <i>solve</i> a quadratic. It asks you to <b>classify</b> its roots, <b>locate</b> them, or <b>combine</b> them. Solving for \(\alpha,\beta\) is usually the slowest option on the page.</p>
+  </div>
+
+  <div class="grid2">
+    <div>
+      <h3>Three numbers to memorise</h3>
+      <ul class="small">
+        <li>\(D\gt0\): two distinct real roots.</li>
+        <li>\(D=0\): one repeated real root (counted twice).</li>
+        <li>\(D\lt0\): no real roots; a conjugate pair over \(\mathbb{C}\).</li>
+      </ul>
+    </div>
+    <div>
+      <h3>Three phrases to translate</h3>
+      <ul class="small">
+        <li>&ldquo;Real roots&rdquo; &rarr; \(D\ge0\) (equal allowed).</li>
+        <li>&ldquo;Distinct real roots&rdquo; &rarr; \(D\gt0\).</li>
+        <li>&ldquo;At least one root in \((p,q)\)&rdquo; &rarr; union of cases; start with \(f(p)f(q)\le0\) and inspect endpoints.</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="pf"><span><b>A2</b> &middot; Pattern mapping</span><span class="pn"></span></div>
+</section>
+
+<!-- ============================ 11 SHORTCUTS + TRAPS ============================ -->
+<section class="page" data-folio="A2">
+  <div class="ph"><span>Part A &middot; Quadratic Equations</span><span class="r">A2 &middot; Shortcuts, traps, checks</span></div>
+
+  <div class="kicker">A2 &middot; Speed layer</div>
+  <h2><span class="num">A2</span>Shortcuts, traps and 60-second checks</h2>
+
+  <div class="grid2">
+    <div>
+      <h3 style="margin-top:0">Twelve shortcuts worth automatic recall</h3>
+      <ol class="small numberlist">
+        <li><b>\(a+b+c=0\) &rArr; root \(1\).</b> Other root \(c/a\). Symmetrically, \(a-b+c=0\) &rArr; root \(-1\).</li>
+        <li><b>Use \(S,P\) before roots.</b> \(\alpha^2+\beta^2=S^2-2P\), \(\alpha^3+\beta^3=S^3-3PS\).</li>
+        <li><b>Reciprocal roots &rArr; \(a=c\).</b> Reverse coefficients for the reciprocal equation.</li>
+        <li><b>Roots differ by \(d\) &rArr; \(D=a^2d^2\).</b> No need to find the roots.</li>
+        <li><b>Roots in ratio \(m:n\) &rArr; \(mn\,b^2=(m+n)^2ac\).</b> For \(1:2\), \(2b^2=9ac\).</li>
+        <li><b>One root twice the other:</b> use the same ratio result with \(m=1,n=2\).</li>
+        <li><b>Both positive:</b> \(D\ge0,\ S\gt0,\ P\gt0\). Both negative: \(D\ge0,\ S\lt0,\ P\gt0\).</li>
+        <li><b>Opposite signs:</b> \(P\lt0\). Do not waste time on \(D\).</li>
+        <li><b>\(k\) between roots:</b> \(a f(k)\lt0\) is the whole test.</li>
+        <li><b>Transformations:</b> compute the new sum and product; only use substitution if the transformation is non-linear and unfamiliar.</li>
+        <li><b>Range of a rational quadratic:</b> cross-multiply, set discriminant \(\ge0\), solve in \(y\).</li>
+        <li><b>Inequality &ldquo;for all \(x\)&rdquo;:</b> \(a\gt0\) and \(D\lt0\) for strict; \(D\le0\) for \(\ge0\).</li>
+      </ol>
+    </div>
+    <div>
+      <h3 style="margin-top:0">Nine traps that produce the wrong option</h3>
+      <ol class="small numberlist">
+        <li><b>\(D\ge0\) vs \(D\gt0\).</b> &ldquo;Real roots&rdquo; includes the repeated case; &ldquo;distinct&rdquo; does not.</li>
+        <li><b>Ignoring \(a=0\).</b> A parameter multiplying \(x^2\) can destroy the quadratic. Split cases.</li>
+        <li><b>\(S\gt0,P\gt0\) without \(D\ge0\).</b> You can have a positive sum and product with non-real roots.</li>
+        <li><b>\(f(k)\gt0\) means &ldquo;same side&rdquo;, not &ldquo;greater&rdquo;.</b> Check the vertex.</li>
+        <li><b>Adding \(D\ge0\) to \(f(k)\lt0\).</b> Harmless but wastes time; \(f(k)\lt0\) already guarantees two real roots.</li>
+        <li><b>Cancelling a variable factor.</b> You lose the root that made the factor zero.</li>
+        <li><b>Squaring a radical.</b> Always impose \(B\ge0\) in \(\sqrt A=B\), then verify.</li>
+        <li><b>Counting solutions after substitution.</b> \(t=|x|=2\) gives two \(x\)'s; \(t=0\) gives one.</li>
+        <li><b>Using conjugate roots with complex coefficients.</b> The theorem needs real coefficients.</li>
+      </ol>
+    </div>
+  </div>
+
+  <h3>60-second pre-submit checklist</h3>
+  <div class="grid2">
+    <ul class="checklist small" style="margin-bottom:1mm">
+      <li>Did I confirm the equation is actually quadratic (\(a\ne0\))?</li>
+      <li>Did I use \(D\ge0\) when the question says &ldquo;real roots&rdquo;?</li>
+      <li>For location, did I check the vertex as well as \(f(k)\)?</li>
+      <li>Did I verify that a substituted \(t\) lies in its allowed range?</li>
+    </ul>
+    <ul class="checklist small" style="margin-bottom:1mm">
+      <li>Did I keep the domain of log / square-root / denominator terms?</li>
+      <li>Does the answer satisfy the original equation (not just the squared one)?</li>
+      <li>Is the final answer in the required form (range, count, sum)?</li>
+      <li>For a numerical answer, is it exact &mdash; no premature decimal?</li>
+    </ul>
+  </div>
+
+  <div class="note">
+    <b>Answer-shape heuristic.</b> If a question asks for &ldquo;the number of integral values&rdquo;, the answer is a small non-negative integer. If it asks for a range, expect an interval or a union &mdash; not a single number. If your result does not match the shape, re-read the last line of the question before re-doing the algebra.
+  </div>
+
+  <div class="trap">
+    <div class="bt">The 10-second decision tree</div>
+    <p style="margin-bottom:0"><b>Does a parameter appear?</b> &rarr; split \(a=0/a\ne0\), then use \(D\). <b>Does a boundary \(k\) appear?</b> &rarr; location table. <b>Does the question ask for an expression in \(\alpha,\beta\)?</b> &rarr; \(S,P\). <b>Two equations?</b> &rarr; subtract. <b>\(|x|\) or \(\sqrt{x}\)?</b> &rarr; substitute and check range. Everything else is algebra.</p>
+  </div>
+
+  <div class="footer-note">Speed is not typing faster. It is choosing the first line correctly. In this chapter, the first line is almost always \(D\), \(S/P\), or \(f(k)\).</div>
+
+  <div class="pf"><span><b>A2</b> &middot; Speed layer</span><span class="pn"></span></div>
+</section>
+
+
+
+<!-- ============================ 12 L1 + L2 WITH SOLUTIONS ============================ -->
+<section class="page" data-folio="A3">
+  <div class="ph"><span>Part A &middot; Quadratic Equations</span><span class="r">A3 &middot; Level 1 + Level 2</span></div>
+
+  <div class="lvl"><span class="badge">Level 1</span><h2>Foundations</h2><span class="sub">Direct formula &middot; board-to-Mains &middot; cover the grey strip and attempt first</span></div>
+
+  <div class="q"><span class="qn">Q1</span><span class="tag">Numerical</span> <span class="stem">If \(\alpha,\beta\) are the roots of \(2x^2-7x+3=0\), find \(\dfrac1\alpha+\dfrac1\beta\) and \(\alpha^2+\beta^2\).</span></div>
+  <div class="sol"><span class="lab">Answer &middot;</span> <span class="ans">\(\dfrac73\) and \(\dfrac{37}{4}\).</span> \(S=\frac72,\ P=\frac32\). Then \(\frac1\alpha+\frac1\beta=\frac SP=\frac73\), and \(\alpha^2+\beta^2=S^2-2P=\frac{49}{4}-3=\frac{37}{4}\). <span class="trick"><b class="t">Route:</b> both answers come from \(S,P\); never find the roots.</span></div>
+
+  <div class="q"><span class="qn">Q2</span><span class="tag">Numerical</span> <span class="stem">Form the monic quadratic equation whose roots are \(2+\sqrt3\) and \(2-\sqrt3\). Hence find its value at \(x=1\).</span></div>
+  <div class="sol"><span class="lab">Answer &middot;</span> <span class="ans">\(x^2-4x+1=0;\ f(1)=-2\).</span> Sum \(=4\), product \(=(2+\sqrt3)(2-\sqrt3)=1\). So \(f(x)=x^2-4x+1\), and \(f(1)=1-4+1=-2\). <span class="trick"><b class="t">Route:</b> \((a+b)(a-b)=a^2-b^2\) removes the surd in one line.</span></div>
+
+  <div class="q"><span class="qn">Q3</span><span class="tag">MCQ</span> <span class="stem">The values of \(k\) for which \(x^2-(k+2)x+4=0\) has equal roots are</span>
+    <div class="opts">(a) \(2,-6\) &nbsp;&nbsp; (b) \(-2,6\) &nbsp;&nbsp; (c) \(2,6\) &nbsp;&nbsp; (d) \(-2,-6\)</div>
+  </div>
+  <div class="sol"><span class="lab">Answer &middot;</span> <span class="ans">(a).</span> Equal roots \(\iff D=0\): \((k+2)^2-16=0\Rightarrow k+2=\pm4\Rightarrow k=2\) or \(-6\). <span class="trick"><b class="t">Route:</b> write \(D\) as a difference of squares; do not expand into a quadratic in \(k\).</span></div>
+
+  <div class="lvl" style="margin-top:4.5mm"><span class="badge">Level 2</span><h2>Two-step models</h2><span class="sub">Standard Mains mix &middot; moderate calculation</span></div>
+
+  <div class="q"><span class="qn">Q4</span><span class="tag">Numerical</span> <span class="stem">If \(\alpha,\beta\) are the roots of \(x^2-6x+4=0\), find \(\alpha^3+\beta^3+\alpha^4+\beta^4\).</span></div>
+  <div class="sol"><span class="lab">Answer &middot;</span> <span class="ans">\(896\).</span> \(S=6,\ P=4\). Then \(\alpha^2+\beta^2=36-8=28\); \(\alpha^3+\beta^3=216-3(4)(6)=144\); \(\alpha^4+\beta^4=28^2-2(16)=752\). Sum \(=896\). <span class="trick"><b class="t">Route:</b> compute \(\alpha^2+\beta^2\) once and reuse it for the fourth power.</span></div>
+
+  <div class="q"><span class="qn">Q5</span><span class="tag">Numerical</span> <span class="stem">One root of \(x^2-kx+8=0\) is twice the other. Find all possible values of \(k\).</span></div>
+  <div class="sol"><span class="lab">Answer &middot;</span> <span class="ans">\(k=\pm6\).</span> Let the roots be \(t,2t\). Product \(2t^2=8\Rightarrow t=\pm2\). Sum \(3t=k\Rightarrow k=\pm6\). Both signs survive because the product uses \(t^2\). <span class="trick"><b class="t">Route:</b> use product first; it determines \(t\). The sum then gives \(k\).</span></div>
+
+  <div class="q"><span class="qn">Q6</span><span class="tag">Numerical</span> <span class="stem">Find the set of values of \(m\) for which \(x^2-2(m+1)x+m^2+5=0\) has real, positive roots. Hence state the smallest integer \(m\).</span></div>
+  <div class="sol"><span class="lab">Answer &middot;</span> <span class="ans">\(m\ge2\); smallest integer \(=2\).</span> \(D=4(m+1)^2-4(m^2+5)=8(m-2)\ge0\Rightarrow m\ge2\). Also \(S=2(m+1)\gt0\) and \(P=m^2+5\gt0\) for all \(m\), so every \(m\ge2\) works. At \(m=2\), the roots are equal to \(3\), still positive. <span class="trick"><b class="t">Route:</b> check \(D\ge0,\ S\gt0,\ P\gt0\) independently, then intersect.</span></div>
+
+  <div class="pf"><span><b>A3</b> &middot; Level 1 + 2</span><span class="pn"></span></div>
+</section>
+
+<!-- ============================ 13 LEVEL 3 WITH SOLUTIONS ============================ -->
+<section class="page" data-folio="A4">
+  <div class="ph"><span>Part A &middot; Quadratic Equations</span><span class="r">A4 &middot; Level 3</span></div>
+
+  <div class="lvl"><span class="badge">Level 3</span><h2>JEE-style synthesis</h2><span class="sub">Multi-condition &middot; trick structure &middot; attempt before reading the strip</span></div>
+
+  <div class="q" style="margin-top:3mm"><span class="qn">Q7</span><span class="tag">Numerical</span> <span class="stem">Find the set of all real \(a\) for which both roots of \(x^2-2ax+(a^2-1)=0\) lie in the interval \((-2,3)\).</span></div>
+  <div class="sol"><span class="lab">Answer &middot;</span> <span class="ans">\(a\in(-1,2)\).</span> The left side is a perfect square in disguise: \(x^2-2ax+a^2-1=(x-a)^2-1\). Hence the roots are \(a-1\) and \(a+1\). Both lie in \((-2,3)\) exactly when \(-2\lt a-1\) and \(a+1\lt3\) (the other two inequalities are automatic), i.e. \(a\gt-1\) and \(a\lt2\). <span class="trick"><b class="t">Route:</b> factor the constant as \(-1\); do not compute \(D\) or test \(f(-2),f(3)\).</span></div>
+
+  <div class="q"><span class="qn">Q8</span><span class="tag">Numerical</span> <span class="stem">If \(\alpha,\beta\) are the roots of \(x^2-6x+4=0\), find the quadratic equation whose roots are \(\alpha^2+\beta\) and \(\beta^2+\alpha\).</span></div>
+  <div class="sol"><span class="lab">Answer &middot;</span> <span class="ans">\(x^2-34x+164=0\).</span> \(S=6,\ P=4\). New sum \(=(\alpha^2+\beta^2)+(\alpha+\beta)=28+6=34\). New product \(=\alpha^2\beta^2+\alpha^3+\beta^3+\alpha\beta=16+144+4=164\). <span class="trick"><b class="t">Route:</b> group the product as \(P^2+(\alpha^3+\beta^3)+P\); no individual roots needed.</span></div>
+
+  <div class="q"><span class="qn">Q9</span><span class="tag">MCQ</span> <span class="stem">The equations \(x^2+ax+b=0\) and \(x^2+bx+a=0\), where \(a\ne b\), have a common root. Then</span>
+    <div class="opts">(a) \(a+b=1\), common root \(1\) &nbsp;&nbsp; (b) \(a+b=-1\), common root \(1\) &nbsp;&nbsp; (c) \(a+b=-1\), common root \(-1\) &nbsp;&nbsp; (d) \(a+b=0\), common root \(0\)</div>
+  </div>
+  <div class="sol"><span class="lab">Answer &middot;</span> <span class="ans">(b).</span> Subtract: \((a-b)x+(b-a)=0\Rightarrow(a-b)(x-1)=0\). Since \(a\ne b\), the common root must be \(x=1\). Substituting gives \(1+a+b=0\), so \(a+b=-1\). <span class="trick"><b class="t">Route:</b> subtraction forces the common root before any coefficient condition is used.</span></div>
+
+  <h3 style="margin-top:4mm">What these three questions teach</h3>
+  <table class="tight">
+    <tbody>
+      <tr><td class="leadcol" style="width:20mm">Q7</td><td>Recognise a perfect-square constant: \(x^2-2ax+a^2=(x-a)^2\). Location becomes trivial once the roots are visible.</td></tr>
+      <tr><td class="leadcol">Q8</td><td>New roots &rArr; new sum and product. Regroup the product using known symmetric pieces instead of expanding blindly.</td></tr>
+      <tr><td class="leadcol">Q9</td><td>Two equations with a common root &rArr; subtract. The difference is linear, so the common root is immediate.</td></tr>
+    </tbody>
+  </table>
+
+  <div class="trap">
+    <div class="bt">Why the condition \(a\ne b\) matters</div>
+    <p style="margin-bottom:0">If \(a=b\), the two equations are identical and <b>every</b> root is common. Then \(a+b=-1\) is only one possibility among infinitely many, and the question would be ill-posed. In an exam, note which condition makes the answer unique; that is often the hidden mark.</p>
+  </div>
+
+  <div class="box">
+    <div class="bt">Level 3 route card</div>
+    <p style="margin-bottom:0"><b>Factor the constant before using the discriminant.</b> &nbsp;If the constant is \(a^2-1\), \((a+1)(a-1)\), or \(a^2\), check for a perfect square. &nbsp;If the expression is symmetric, use \(S,P\). &nbsp;If two quadratics share a root, subtract. These three moves cover most &ldquo;hard&rdquo; quadratic questions in JEE Main.</p>
+  </div>
+
+  <div class="pf"><span><b>A4</b> &middot; Level 3</span><span class="pn"></span></div>
+</section>
+
+
+
+<!-- ============================ 14 PYQ VAULT QUESTIONS ============================ -->
+<section class="page" data-folio="A5">
+  <div class="ph"><span>Part A &middot; Quadratic Equations</span><span class="r">A5 &middot; PYQ Vault 2021&ndash;2025</span></div>
+
+  <div class="kicker">A5 &middot; Previous-year vault</div>
+  <h2><span class="num">A5</span>Twelve questions from 2021&ndash;2025</h2>
+  <p class="small" style="margin-bottom:2mm"><b>Reconstructed models</b> from reported JEE Main papers: the concept and answer are faithful, the wording is adapted. Attempt in <b>24 minutes</b> without a formula sheet. Key and one-line routes on page 15.</p>
+
+  <div class="q"><span class="qn">Q1</span><span class="tag">2021</span><span class="tag">Numerical</span> <span class="stem">Let \(\alpha\gt\beta\) be the roots of \(x^2-6x-2=0\), and define \(a_n=\alpha^n-\beta^n\) for \(n\ge1\). Find \(\dfrac{a_{10}-2a_8}{2a_9}\).</span></div>
+
+  <div class="q"><span class="qn">Q2</span><span class="tag">2021</span><span class="tag">Numerical</span> <span class="stem">One root of \(x^2+px+8=0\) is \(4\). If the equation \(x^2+px+q=0\) has equal roots, find \(q\).</span></div>
+
+  <div class="q"><span class="qn">Q3</span><span class="tag">2022</span><span class="tag">Numerical</span> <span class="stem">Find the number of real roots of \(x^2-5|x|+6=0\).</span></div>
+
+  <div class="q"><span class="qn">Q4</span><span class="tag">2022</span><span class="tag">Numerical</span> <span class="stem">If \(\alpha,\beta\) are the roots of \(x^2-7x+1=0\), find \(\dfrac1{\alpha^2}+\dfrac1{\beta^2}\).</span></div>
+
+  <div class="q"><span class="qn">Q5</span><span class="tag">2022</span><span class="tag">Numerical</span> <span class="stem">The roots of \(x^2-6x+\lambda=0\) are in the ratio \(2:3\). Find \(25\lambda\).</span></div>
+
+  <div class="q"><span class="qn">Q6</span><span class="tag">2023</span><span class="tag">Numerical</span> <span class="stem">Find the number of integral values of \(m\) for which \(x^2-(m-2)x+m^2+3m+5=0\) has real roots.</span></div>
+
+  <div class="q"><span class="qn">Q7</span><span class="tag">2023</span><span class="tag">Numerical</span> <span class="stem">If \(\alpha,\beta\) are the roots of \(x^2-2x+3=0\), find \(\alpha^3+\beta^3\).</span></div>
+
+  <div class="q"><span class="qn">Q8</span><span class="tag">2024</span><span class="tag">Numerical</span> <span class="stem">Let \(a\lt b\lt c\lt d\) be four numbers in geometric progression. If \(a,b\) are the roots of \(x^2-3x+p=0\) and \(c,d\) are the roots of \(x^2-12x+q=0\), find \(p+q\).</span></div>
+
+  <div class="q"><span class="qn">Q9</span><span class="tag">2024</span><span class="tag">Numerical</span> <span class="stem">Find the set of all \(k\) for which both roots of \(x^2-2kx+k^2-k+2=0\) are greater than \(2\).</span></div>
+
+  <div class="q"><span class="qn">Q10</span><span class="tag">2025</span><span class="tag">Numerical</span> <span class="stem">If \(\alpha,\beta\) are the roots of \(x^2-x-1=0\), find \(\alpha^5+\beta^5\).</span></div>
+
+  <div class="q"><span class="qn">Q11</span><span class="tag">2025</span><span class="tag">Numerical</span> <span class="stem">If \(\alpha,\beta\) are the roots of \(x^2-3x+1=0\), find \(\alpha^3+\beta^3+\dfrac1{\alpha^3}+\dfrac1{\beta^3}\).</span></div>
+
+  <div class="q"><span class="qn">Q12</span><span class="tag">2025</span><span class="tag">MCQ</span> <span class="stem">The roots of \(x^2-8x+\lambda=0\) differ by \(2\). Then \(\lambda\) equals</span>
+    <div class="opts">(a) \(12\) &nbsp;&nbsp; (b) \(15\) &nbsp;&nbsp; (c) \(16\) &nbsp;&nbsp; (d) \(18\)</div>
+  </div>
+
+  <div class="note" style="margin-top:2.5mm">
+    <b>Time check.</b> Under 24 minutes is exam pace; under 18 is strong. If Q8 or Q9 took more than four minutes, the missing idea is structural: GP terms share a ratio; location needs the vertex. Both are one-line observations, not longer algebra.
+  </div>
+
+  <div class="pf"><span><b>A5</b> &middot; Vault</span><span class="pn"></span></div>
+</section>
+
+<!-- ============================ 15 PYQ VAULT KEY ============================ -->
+<section class="page" data-folio="A5">
+  <div class="ph"><span>Part A &middot; Quadratic Equations</span><span class="r">A5 &middot; Vault key</span></div>
+
+  <div class="kicker">A5 &middot; Answers</div>
+  <h2><span class="num">A5</span>Key &mdash; answer plus the first line</h2>
+
+  <table class="tight">
+    <thead><tr><th style="width:8mm">Q</th><th style="width:22mm">Answer</th><th>Short solution / route</th></tr></thead>
+    <tbody>
+      <tr><td class="c"><b>1</b></td><td class="leadcol">\(3\)</td><td>Roots satisfy \(x^2=6x+2\), so \(a_n=6a_{n-1}+2a_{n-2}\). Thus \(a_{10}=6a_9+2a_8\), and the ratio is \(6a_9/(2a_9)=3\).</td></tr>
+      <tr><td class="c"><b>2</b></td><td class="leadcol">\(9\)</td><td>\(x=4\) in the first equation: \(16+4p+8=0\Rightarrow p=-6\). Equal roots in the second: \(p^2=4q\Rightarrow36=4q\Rightarrow q=9\).</td></tr>
+      <tr><td class="c"><b>3</b></td><td class="leadcol">\(4\)</td><td>Put \(t=|x|\ge0\): \(t^2-5t+6=0\Rightarrow t=2,3\). Each gives two \(x\)-values, so \(x=\pm2,\pm3\): four roots.</td></tr>
+      <tr><td class="c"><b>4</b></td><td class="leadcol">\(47\)</td><td>\(S=7,\ P=1\). Then \(\frac1{\alpha^2}+\frac1{\beta^2}=\frac{S^2-2P}{P^2}=49-2=47\).</td></tr>
+      <tr><td class="c"><b>5</b></td><td class="leadcol">\(216\)</td><td>Roots \(2t,3t\): sum \(5t=6\Rightarrow t=6/5\); product \(6t^2=\lambda=216/25\). Hence \(25\lambda=216\).</td></tr>
+      <tr><td class="c"><b>6</b></td><td class="leadcol">\(3\)</td><td>\(D=-3m^2-16m-16\ge0\Rightarrow 3m^2+16m+16\le0\Rightarrow -4\le m\le-4/3\). Integers: \(-4,-3,-2\).</td></tr>
+      <tr><td class="c"><b>7</b></td><td class="leadcol">\(-10\)</td><td>\(S=2,\ P=3\). \(\alpha^3+\beta^3=S^3-3PS=8-18=-10\).</td></tr>
+      <tr><td class="c"><b>8</b></td><td class="leadcol">\(34\)</td><td>GP: \(A,Ar,Ar^2,Ar^3\). Then \(A(1+r)=3\), \(Ar^2(1+r)=12\Rightarrow r^2=4\). Increasing \(\Rightarrow r=2,\ A=1\). So \(p=ab=2\), \(q=cd=32\); \(p+q=34\).</td></tr>
+      <tr><td class="c"><b>9</b></td><td class="leadcol">\(k\gt3\)</td><td>\(D=4(k-2)\ge0\Rightarrow k\ge2\). \(f(2)=k^2-5k+6=(k-2)(k-3)\gt0\), and vertex \(k\gt2\). Hence \(k\gt3\).</td></tr>
+      <tr><td class="c"><b>10</b></td><td class="leadcol">\(11\)</td><td>\(S=1,\ P=-1\). Power sums: \(2,1,3,4,7,11\). Or use \(S_n=S_{n-1}+S_{n-2}\).</td></tr>
+      <tr><td class="c"><b>11</b></td><td class="leadcol">\(36\)</td><td>\(\alpha^3+\beta^3=27-9=18\). Also \(\alpha^{-3}+\beta^{-3}=(\alpha^3+\beta^3)/(\alpha\beta)^3=18\). Total \(36\).</td></tr>
+      <tr><td class="c"><b>12</b></td><td class="leadcol">(b) \(15\)</td><td>\(|\alpha-\beta|=\sqrt{64-4\lambda}=2\Rightarrow64-4\lambda=4\Rightarrow\lambda=15\).</td></tr>
+    </tbody>
+  </table>
+
+  <div class="grid2">
+    <div>
+      <h3 style="margin-top:1mm">Scoring</h3>
+      <table class="tight plain" style="margin-top:0">
+        <tbody>
+          <tr><td class="leadcol" style="width:22mm">10&ndash;12</td><td>Exam-ready. Move to the mixed checkpoint.</td></tr>
+          <tr><td class="leadcol">7&ndash;9</td><td>Rework the missed themes on pages 06&ndash;09, then retry.</td></tr>
+          <tr><td class="leadcol">4&ndash;6</td><td>Rebuild the \(S,P\) and location tables from memory first.</td></tr>
+          <tr><td class="leadcol">0&ndash;3</td><td>Return to Level 1. Do not attempt timed sets yet.</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div>
+      <h3 style="margin-top:1mm">Three patterns worth naming</h3>
+      <ul class="small" style="margin-bottom:0">
+        <li><b>Power sums</b> (Q1, Q7, Q10, Q11): use the recurrence or \(S^3-3PS\); never find complex roots.</li>
+        <li><b>GP coefficients</b> (Q8): write the four terms with one ratio; the two sums determine \(r^2\).</li>
+        <li><b>Location</b> (Q9): \(D\ge0\), \(f(k)\gt0\), vertex \(>k\) &mdash; all three, every time.</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="trap">
+    <div class="bt">Most common miss</div>
+    <p style="margin-bottom:0"><b>Q8:</b> forgetting that &ldquo;increasing&rdquo; forces \(r\gt1\). Without it, \(r=-2\) also satisfies the two sum equations but destroys the ordering. <b>Q9:</b> stopping at \(D\ge0\) and \(f(2)\gt0\) without the vertex condition; at \(k=3\), a root sits exactly at \(2\), which is not greater than \(2\).</p>
+  </div>
+
+  <div class="pf"><span><b>A5</b> &middot; Vault key</span><span class="pn"></span></div>
+</section>
+
+<!-- ============================ 16 ERROR CONTROL ============================ -->
+<section class="page" data-folio="A6">
+  <div class="ph"><span>Part A &middot; Quadratic Equations</span><span class="r">A6 &middot; Error control and self-test</span></div>
+
+  <div class="kicker">A6 &middot; Correction</div>
+  <h2><span class="num">A6</span>Error control &mdash; the last 10%</h2>
+
+  <p class="small">Most lost marks here are not conceptual. They are a missing condition, a lost root, or an answer in the wrong shape. Use this page after every practice set.</p>
+
+  <table class="tight">
+    <thead><tr><th style="width:7mm">#</th><th style="width:52mm">Error</th><th style="width:56mm">What it looks like</th><th>Permanent fix</th></tr></thead>
+    <tbody>
+      <tr><td class="c">1</td><td class="leadcol">Using \(D\gt0\) for &ldquo;real roots&rdquo;</td><td>Excluding the equal-root case when the question allows it.</td><td>Real \(\to D\ge0\); distinct \(\to D\gt0\). Underline the word.</td></tr>
+      <tr><td class="c">2</td><td class="leadcol">Forgetting \(a\ne0\)</td><td>A parameter makes the &ldquo;quadratic&rdquo; linear; the linear case is missed.</td><td>Before any \(D\), write \(a\ne0\). Handle \(a=0\) separately.</td></tr>
+      <tr><td class="c">3</td><td class="leadcol">Sign error in \(S,P\)</td><td>Using \(S=b/a\) or \(P=-c/a\).</td><td>Write \(S=-b/a,\ P=c/a\) first, then substitute.</td></tr>
+      <tr><td class="c">4</td><td class="leadcol">No vertex check</td><td>Both roots assumed on one side because \(f(k)\gt0\).</td><td>Same side \(\Rightarrow\) add \(-b/2a\gt k\) (or \(\lt k\)).</td></tr>
+      <tr><td class="c">5</td><td class="leadcol">Squaring without equivalence</td><td>\(\sqrt A=B\) solved with no \(B\ge0\); extraneous root kept.</td><td>Write the full system first, then solve.</td></tr>
+      <tr><td class="c">6</td><td class="leadcol">Counting \(t\) as \(x\)</td><td>\(t=|x|=2\) counted as one solution instead of two.</td><td>Back-substitute and count actual \(x\)-values.</td></tr>
+      <tr><td class="c">7</td><td class="leadcol">Cancelling a factor</td><td>Dividing by \(x\) or \((x-k)\) and losing a root.</td><td>Factor, never cancel. Set each factor to zero.</td></tr>
+      <tr><td class="c">8</td><td class="leadcol">Finding roots unnecessarily</td><td>Long square roots, arithmetic slips, wasted minutes.</td><td>Ask: &ldquo;does the question need \(\alpha,\beta\) individually?&rdquo;</td></tr>
+    </tbody>
+  </table>
+
+  <h3>Five-question self-test (8 minutes)</h3>
+  <table class="tight">
+    <thead><tr><th style="width:8mm">#</th><th>Question</th><th style="width:30mm">Answer</th></tr></thead>
+    <tbody>
+      <tr><td class="c">1</td><td>Number of real \(x\) satisfying \(x^2-3|x|+2=0\).</td><td class="leadcol">\(4\)</td></tr>
+      <tr><td class="c">2</td><td>All \(k\) for which both roots of \(x^2-2x+k=0\) are greater than \(1\).</td><td class="leadcol">No real \(k\)</td></tr>
+      <tr><td class="c">3</td><td>If \(\alpha,\beta\) are roots of \(x^2+4x+1=0\), find \(\alpha^2+\beta^2\).</td><td class="leadcol">\(14\)</td></tr>
+      <tr><td class="c">4</td><td>Solve \(x^2+2x+5\gt0\) over \(\mathbb{R}\).</td><td class="leadcol">All real \(x\)</td></tr>
+      <tr><td class="c">5</td><td>Number of \(k\) for which \(x^2-kx+9=0\) has equal roots.</td><td class="leadcol">\(2\) &nbsp;(\(k=\pm6\))</td></tr>
+    </tbody>
+  </table>
+
+  <div class="grid2">
+    <div class="trap" style="margin-top:0">
+      <div class="bt">Self-test 2 explained</div>
+      <p class="small" style="margin-bottom:0">Roots are \(1\pm\sqrt{1-k}\). One root is always \(\le1\), so both cannot exceed \(1\). If you wrote \(D\ge0,\ f(1)\gt0,\ \text{vertex}\gt1\), note that the vertex equals \(1\), not greater. The geometry gives the answer instantly.</p>
+    </div>
+    <div class="box" style="margin-top:0">
+      <div class="bt">Your 48-hour retest</div>
+      <ul class="small" style="margin-bottom:0">
+        <li>Re-solve only questions marked <b>X</b> or <b>S</b>, from a blank page.</li>
+        <li>State the governing condition aloud before writing.</li>
+        <li>If you repeat the same error twice, put it on a sticky note &mdash; not in a long notebook.</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="note">
+    <b>Quadratic chapter &mdash; final recall test.</b> On a blank sheet, write: (1) the three discriminant cases; (2) the six location conditions; (3) the transformations table; (4) the two special coefficient shortcuts. If this takes more than four minutes, revisit pages 06&ndash;08 before moving on.
+  </div>
+
+  <div class="pf"><span><b>A6</b> &middot; Error control</span><span class="pn"></span></div>
+</section>
+
+
+
+<!-- ============================ 17 PART B DIVIDER ============================ -->
+<section class="page divider" data-folio="B">
+  <div class="divider-inner">
+    <div class="partno">Part B &middot; Pages 17&ndash;28</div>
+    <h1>Complex<br>Numbers</h1>
+    <div class="tagline">A complex number is a point and an arrow. The modulus is distance, the argument is direction, and multiplication is rotation plus scaling. Almost every JEE Main question is one of those three sentences.</div>
+    <div class="bigrule"></div>
+
+    <table class="route">
+      <tbody>
+        <tr><td>B1.1</td><td>Algebra, conjugate, modulus, square root, complex quadratics</td><td>p. 18</td></tr>
+        <tr><td>B1.2</td><td>Argument, polar form, De Moivre, powers and roots</td><td>p. 19</td></tr>
+        <tr><td>B1.3</td><td>Argand geometry, loci, rotation, triangles</td><td>p. 20</td></tr>
+        <tr><td>B1.4</td><td>Roots of unity, special powers, max-min, standard results</td><td>p. 21</td></tr>
+        <tr><td>B2</td><td>Top five PYQ themes; shortcuts and traps</td><td>p. 22</td></tr>
+        <tr><td>B3&ndash;B4</td><td>Levels 1, 2 and 3 with fastest-route solutions</td><td>p. 24</td></tr>
+        <tr><td>B5</td><td>PYQ Vault 2021&ndash;2025 (12 questions)</td><td>p. 26</td></tr>
+        <tr><td>B6</td><td>Error control, self-test, final checks</td><td>p. 28</td></tr>
+      </tbody>
+    </table>
+
+    <div class="grid3" style="margin-top:9mm">
+      <div><div class="kicker" style="margin-bottom:.5mm">Coverage</div><div style="font-size:15pt;font-weight:700">16</div><div class="tiny muted">result groups</div></div>
+      <div><div class="kicker" style="margin-bottom:.5mm">Practice</div><div style="font-size:15pt;font-weight:700">9 + 12</div><div class="tiny muted">model + vault questions</div></div>
+      <div><div class="kicker" style="margin-bottom:.5mm">Target</div><div style="font-size:15pt;font-weight:700">45 sec</div><div class="tiny muted">to translate a locus</div></div>
+    </div>
+
+    <div class="bottom">
+      <b>The one-line big idea:</b> \(z=x+iy\leftrightarrow(x,y)\). Distance is \(|z_1-z_2|\); angle is \(\arg\frac{z_2-z_1}{z_3-z_1}\); rotation is multiplication by \(e^{i\theta}\).
+    </div>
+  </div>
+</section>
+
+<!-- ============================ 18 B1.1 ============================ -->
+<section class="page" data-folio="B1.1">
+  <div class="ph"><span>Part B &middot; Complex Numbers</span><span class="r">B1.1 &middot; Algebra, conjugate, modulus</span></div>
+
+  <div class="kicker">B1 &middot; Concept compression</div>
+  <h2><span class="num">B1.1</span>Algebra, conjugate and modulus</h2>
+
+  <h3>1 &middot; The object and its arithmetic</h3>
+  <table class="tight">
+    <thead><tr><th style="width:37mm">Object</th><th>Result</th><th style="width:47mm">Immediate use</th></tr></thead>
+    <tbody>
+      <tr><td class="leadcol">Form</td><td>\(z=x+iy,\ x,y\in\mathbb{R},\ i^2=-1\)</td><td>\(\operatorname{Re}z=x,\ \operatorname{Im}z=y\) (both real).</td></tr>
+      <tr><td class="leadcol">Equality</td><td>\(x_1+iy_1=x_2+iy_2\iff x_1=x_2,\ y_1=y_2\)</td><td>One complex equation = two real equations.</td></tr>
+      <tr><td class="leadcol">Powers of \(i\)</td><td>\(i^2=-1,\ i^3=-i,\ i^4=1;\quad i^{4k+r}=i^r\)</td><td>Reduce the exponent mod 4 immediately.</td></tr>
+      <tr><td class="leadcol">Product</td><td>\((x_1+iy_1)(x_2+iy_2)=(x_1x_2-y_1y_2)+i(x_1y_2+x_2y_1)\)</td><td>Ordinary expansion with \(i^2=-1\).</td></tr>
+      <tr><td class="leadcol">Division</td><td>\(\dfrac{z_1}{z_2}=\dfrac{z_1\overline{z_2}}{|z_2|^2}\quad(z_2\ne0)\)</td><td>Realise the denominator; never divide by \(i\) blindly.</td></tr>
+      <tr><td class="leadcol">Useful quotients</td><td>\(\dfrac{1+i}{1-i}=i,\quad \dfrac{1-i}{1+i}=-i,\quad \dfrac{1}{i}=-i\)</td><td>Convert powers to powers of \(i\).</td></tr>
+    </tbody>
+  </table>
+
+  <h3>2 &middot; Conjugate &mdash; reflection in the real axis</h3>
+  <div class="grid2" style="align-items:start">
+    <div>
+      <table class="tight plain" style="margin-top:0">
+        <tbody>
+          <tr><td class="leadcol" style="width:34mm">\(\bar z\)</td><td>\(x-iy\)</td></tr>
+          <tr><td class="leadcol">Sum / difference</td><td>\(z+\bar z=2x=2\operatorname{Re}z\)<br>\(z-\bar z=2iy=2i\operatorname{Im}z\)</td></tr>
+          <tr><td class="leadcol">Product</td><td>\(z\bar z=x^2+y^2=|z|^2\)</td></tr>
+          <tr><td class="leadcol">Operations</td><td>\(\overline{z_1\pm z_2}=\bar z_1\pm\bar z_2\), \(\overline{z_1z_2}=\bar z_1\bar z_2\), \(\overline{(z_1/z_2)}=\bar z_1/\bar z_2\)</td></tr>
+          <tr><td class="leadcol">Reality tests</td><td>\(z=\bar z\iff z\in\mathbb{R}\)<br>\(z=-\bar z\iff z\) is purely imaginary (or \(0\))</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="box" style="margin-top:0">
+      <div class="bt">The two-line proof habit</div>
+      <p class="small" style="margin-bottom:0">To prove a number is real, show it equals its conjugate. To prove it is purely imaginary, show \(z+\bar z=0\). This avoids writing \(x+iy\) and is usually the intended route.</p>
+    </div>
+  </div>
+
+  <h3>3 &middot; Modulus &mdash; distance from the origin</h3>
+  <table class="tight">
+    <thead><tr><th style="width:46mm">Identity</th><th>Form</th><th style="width:46mm">Equality / note</th></tr></thead>
+    <tbody>
+      <tr><td class="leadcol">Definition</td><td>\(|z|=\sqrt{x^2+y^2},\quad |z|^2=z\bar z\)</td><td>Use \(|z|^2\), not \(|z|\), to avoid roots.</td></tr>
+      <tr><td class="leadcol">Multiplicative</td><td>\(|z_1z_2|=|z_1||z_2|,\quad |z_1/z_2|=|z_1|/|z_2|\)</td><td>\(|z^n|=|z|^n\).</td></tr>
+      <tr><td class="leadcol">Triangle inequality</td><td>\(|z_1+z_2|\le|z_1|+|z_2|\)</td><td>Equality \(\iff z_1,z_2\) same direction, i.e. \(z_1/z_2\ge0\) real.</td></tr>
+      <tr><td class="leadcol">Reverse inequality</td><td>\(|z_1-z_2|\ge\bigl||z_1|-|z_2|\bigr|\)</td><td>Equality when same direction; also \(|z_1+z_2|\ge\bigl||z_1|-|z_2|\bigr|\).</td></tr>
+      <tr><td class="leadcol">Parallelogram</td><td>\(|z_1+z_2|^2+|z_1-z_2|^2=2(|z_1|^2+|z_2|^2)\)</td><td>Sum of squares of diagonals.</td></tr>
+      <tr><td class="leadcol">Expansion</td><td>\(|z_1+z_2|^2=|z_1|^2+|z_2|^2+2\operatorname{Re}(z_1\bar z_2)\)</td><td>Equality in triangle inequality when cross term is \(2|z_1||z_2|\).</td></tr>
+    </tbody>
+  </table>
+
+  <div class="grid2" style="align-items:start">
+    <div>
+      <h3>4 &middot; Square root of \(a+ib\)</h3>
+      <p class="small">For \(b\ne0\),</p>
+      \[\sqrt{a+ib}=\pm\left(\sqrt{\frac{|z|+a}{2}}+i\,\operatorname{sgn}(b)\sqrt{\frac{|z|-a}{2}}\right)\]
+      <p class="small" style="margin-bottom:0">where \(|z|=\sqrt{a^2+b^2}\). If \(b=0\) and \(a\lt0\), the roots are \(\pm i\sqrt{|a|}\); if \(a\ge0\), they are \(\pm\sqrt a\).</p>
+    </div>
+    <div>
+      <h3>5 &middot; Complex quadratic</h3>
+      <p class="small">For \(az^2+bz+c=0\) with \(a\ne0\) (coefficients may be complex), the roots are still</p>
+      \[z=\frac{-b\pm\sqrt{b^2-4ac}}{2a},\]
+      <p class="small" style="margin-bottom:0">and \(S=-b/a,\ P=c/a\) still hold. But the <b>conjugate-root theorem needs real coefficients</b>.</p>
+    </div>
+  </div>
+
+  <div class="trap">
+    <div class="bt">Trap &mdash; \(|z|^2\ne z^2\)</div>
+    <p style="margin-bottom:0">\(|z|^2=z\bar z\) is real and non-negative; \(z^2\) is complex. For \(z=1+i\), \(|z|^2=2\) but \(z^2=2i\). Also \(\sqrt{z^2}=|z|\) is false in general; \(\sqrt{z\bar z}=|z|\) is true.</p>
+  </div>
+
+  <div class="pf"><span><b>B1.1</b> &middot; Concept compression</span><span class="pn"></span></div>
+</section>
+
+<!-- ============================ 19 B1.2 ============================ -->
+<section class="page" data-folio="B1.2">
+  <div class="ph"><span>Part B &middot; Complex Numbers</span><span class="r">B1.2 &middot; Argument, polar, De Moivre</span></div>
+
+  <div class="kicker">B1 &middot; Concept compression</div>
+  <h2><span class="num">B1.2</span>Argument, polar form and De Moivre</h2>
+
+  <h3>1 &middot; Argument &mdash; direction, with a quadrant check</h3>
+  <table class="tight">
+    <thead><tr><th style="width:40mm">Location of \(z=x+iy\)</th><th>Principal argument \(\theta\in(-\pi,\pi]\)</th><th style="width:38mm">Example</th></tr></thead>
+    <tbody>
+      <tr><td class="leadcol">\(x\gt0\) (Q I / IV)</td><td>\(\theta=\tan^{-1}(y/x)\)</td><td>\(1-i:\ -\pi/4\)</td></tr>
+      <tr><td class="leadcol">\(x\lt0,\ y\ge0\) (Q II)</td><td>\(\theta=\pi-\tan^{-1}\bigl(|y/x|\bigr)\)</td><td>\(-1+i:\ 3\pi/4\)</td></tr>
+      <tr><td class="leadcol">\(x\lt0,\ y\lt0\) (Q III)</td><td>\(\theta=-\pi+\tan^{-1}\bigl(|y/x|\bigr)\)</td><td>\(-1-i:\ -3\pi/4\)</td></tr>
+      <tr><td class="leadcol">\(x=0,\ y\gt0\)</td><td>\(\pi/2\)</td><td>\(i:\ \pi/2\)</td></tr>
+      <tr><td class="leadcol">\(x=0,\ y\lt0\)</td><td>\(-\pi/2\)</td><td>\(-i:\ -\pi/2\)</td></tr>
+      <tr><td class="leadcol">Negative real axis</td><td>\(\pi\) (principal value, not \(-\pi\))</td><td>\(-1:\ \pi\)</td></tr>
+    </tbody>
+  </table>
+
+  <div class="grid2" style="align-items:start">
+    <div>
+      <h3>2 &middot; Argument identities</h3>
+      <table class="tight plain" style="margin-top:0">
+        <tbody>
+          <tr><td class="leadcol" style="width:36mm">Product</td><td>\(\arg(z_1z_2)=\arg z_1+\arg z_2\pmod{2\pi}\)</td></tr>
+          <tr><td class="leadcol">Quotient</td><td>\(\arg(z_1/z_2)=\arg z_1-\arg z_2\pmod{2\pi}\)</td></tr>
+          <tr><td class="leadcol">Conjugate</td><td>\(\arg\bar z=-\arg z\)</td></tr>
+          <tr><td class="leadcol">Negative</td><td>\(\arg(-z)=\arg z\pm\pi\)</td></tr>
+          <tr><td class="leadcol">Power</td><td>\(\arg(z^n)=n\arg z\pmod{2\pi}\)</td></tr>
+          <tr><td class="leadcol">Inverse</td><td>\(\arg(1/z)=-\arg z\)</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div>
+      <h3>3 &middot; Polar and Euler form</h3>
+      <p class="small">\(z=r(\cos\theta+i\sin\theta)=re^{i\theta}\), where \(r=|z|\) and \(\theta=\arg z\). Multiplication multiplies moduli and adds arguments; division divides moduli and subtracts arguments. Multiplication by \(e^{i\alpha}\) rotates \(z\) counter-clockwise through \(\alpha\) about the origin.</p>
+      <p class="small" style="margin-bottom:0">Euler: \(e^{i\theta}=\cos\theta+i\sin\theta\), \(e^{i\pi}=-1\), \(e^{2\pi i}=1\).</p>
+    </div>
+  </div>
+
+  <h3>4 &middot; De Moivre, powers and roots</h3>
+  <div class="grid2" style="align-items:start">
+    <div>
+      <p class="small">For integer \(n\),</p>
+      \[(\cos\theta+i\sin\theta)^n=\cos n\theta+i\sin n\theta.\]
+      <p class="small">For a rational power, take the principal value first, then list the branches. For \(z^n=\alpha=re^{i\theta}\), the \(n\) roots are</p>
+      \[z_k=r^{1/n}\exp\!\left(i\,\frac{\theta+2k\pi}{n}\right),\quad k=0,1,\dots,n-1.\]
+      <p class="small" style="margin-bottom:0">They are equally spaced on the circle \(|z|=r^{1/n}\), forming a regular \(n\)-gon.</p>
+    </div>
+    <div class="box" style="margin-top:0">
+      <div class="bt">Values worth recognising instantly</div>
+      <table class="tight plain" style="margin:0;font-size:7.3pt">
+        <tbody>
+          <tr><td>\(1+i\)</td><td>\(\sqrt2\,e^{i\pi/4}\)</td><td>\(-1+i\sqrt3\)</td><td>\(2e^{2\pi i/3}\)</td></tr>
+          <tr><td>\(1-i\)</td><td>\(\sqrt2\,e^{-i\pi/4}\)</td><td>\(1+i\sqrt3\)</td><td>\(2e^{i\pi/3}\)</td></tr>
+          <tr><td>\(-1+i\)</td><td>\(\sqrt2\,e^{3\pi i/4}\)</td><td>\(-1-i\sqrt3\)</td><td>\(2e^{-2\pi i/3}\)</td></tr>
+          <tr><td>\(i\)</td><td>\(e^{i\pi/2}\)</td><td>\(-i\)</td><td>\(e^{-i\pi/2}\)</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <h3>5 &middot; Powers that recur</h3>
+  <table class="tight">
+    <thead><tr><th style="width:42mm">Base</th><th>Closed form</th><th style="width:48mm">Use</th></tr></thead>
+    <tbody>
+      <tr><td class="leadcol">\((1+i)^n\)</td><td>\(2^{n/2}\bigl(\cos\frac{n\pi}{4}+i\sin\frac{n\pi}{4}\bigr)\)</td><td>\((1+i)^2=2i,\ (1+i)^4=-4,\ (1+i)^8=16\).</td></tr>
+      <tr><td class="leadcol">\((1-i)^n\)</td><td>\(2^{n/2}\bigl(\cos\frac{n\pi}{4}-i\sin\frac{n\pi}{4}\bigr)\)</td><td>Conjugate of the previous row.</td></tr>
+      <tr><td class="leadcol">\((\sqrt3+i)^n\)</td><td>\(2^n e^{in\pi/6}\)</td><td>Real when \(n\) is a multiple of \(6\).</td></tr>
+      <tr><td class="leadcol">\((1+i\sqrt3)^n\)</td><td>\(2^n e^{in\pi/3}\)</td><td>Real when \(n\) is a multiple of \(3\).</td></tr>
+      <tr><td class="leadcol">\(\left(\frac{1+i}{1-i}\right)^n\)</td><td>\(i^n\)</td><td>Reduce \(n\bmod4\).</td></tr>
+    </tbody>
+  </table>
+
+  <div class="trap">
+    <div class="bt">Trap &mdash; arguments are modulo \(2\pi\)</div>
+    <p style="margin-bottom:0">\(\arg(z_1z_2)=\arg z_1+\arg z_2\) is an equality modulo \(2\pi\), not necessarily as principal values. If the sum leaves \((-\pi,\pi]\), subtract or add \(2\pi\). A wrong branch changes the answer by a full turn, which is invisible in \(\tan^{-1}\) but visible in the option.</p>
+  </div>
+
+  <div class="pf"><span><b>B1.2</b> &middot; Concept compression</span><span class="pn"></span></div>
+</section>
+
+<!-- ============================ 20 B1.3 ============================ -->
+<section class="page" data-folio="B1.3">
+  <div class="ph"><span>Part B &middot; Complex Numbers</span><span class="r">B1.3 &middot; Argand geometry and loci</span></div>
+
+  <div class="kicker">B1 &middot; Concept compression</div>
+  <h2><span class="num">B1.3</span>Argand geometry, loci and rotation</h2>
+
+  <h3>1 &middot; Translate the equation before solving it</h3>
+  <table class="tight">
+    <thead><tr><th style="width:60mm">Complex condition</th><th>Cartesian locus</th><th style="width:38mm">Name</th></tr></thead>
+    <tbody>
+      <tr><td>\(|z-z_0|=r\)</td><td>\((x-x_0)^2+(y-y_0)^2=r^2\)</td><td>Circle, centre \(z_0\)</td></tr>
+      <tr><td>\(|z-z_0|\le r\) / \(\lt r\)</td><td>Inside / on the circle</td><td>Disk</td></tr>
+      <tr><td>\(|z-z_1|=|z-z_2|\)</td><td>Perpendicular bisector of \(z_1z_2\)</td><td>Line</td></tr>
+      <tr><td>\(|z-z_0|=k|z-z_1|,\ k\ne1\)</td><td>Circle (Apollonius)</td><td>Apollonius circle</td></tr>
+      <tr><td>\(|z-z_1|+|z-z_2|=2a\)</td><td>Ellipse if \(2a\gt|z_1-z_2|\)</td><td>Ellipse</td></tr>
+      <tr><td>\(\bigl||z-z_1|-|z-z_2|\bigr|=2a\)</td><td>Hyperbola if \(0\lt2a\lt|z_1-z_2|\)</td><td>Hyperbola</td></tr>
+      <tr><td>\(\operatorname{Re}z=a\) / \(\operatorname{Im}z=b\)</td><td>\(x=a\) / \(y=b\)</td><td>Vertical / horizontal line</td></tr>
+      <tr><td>\(\arg(z-z_0)=\theta\)</td><td>Ray from \(z_0\) at angle \(\theta\)</td><td>Half-line</td></tr>
+      <tr><td>\(\arg\dfrac{z-z_1}{z-z_2}=\theta\)</td><td>Arc of a circle through \(z_1,z_2\)</td><td>Circle arc</td></tr>
+      <tr><td>\(\arg\dfrac{z-z_1}{z-z_2}=\dfrac\pi2\)</td><td>Circle with diameter \(z_1z_2\)</td><td>Thales circle</td></tr>
+    </tbody>
+  </table>
+
+  <div class="box">
+    <div class="bt">The 30-second locus routine</div>
+    <p style="margin-bottom:0"><b>1.</b> Modulus difference? &rarr; distance / bisector. <b>2.</b> Argument? &rarr; angle; a quotient gives a circle through two fixed points. <b>3.</b> Sum of distances &rarr; ellipse; difference &rarr; hyperbola. <b>4.</b> \(\operatorname{Re}/\operatorname{Im}\) &rarr; line. Write \(z=x+iy\) only if the geometry is unclear.</p>
+  </div>
+
+  <h3>2 &middot; Rotation &mdash; the most useful geometric operation</h3>
+  <div class="grid2" style="align-items:start">
+    <div>
+      <p class="small">Rotating the vector \(z_1-z_0\) about \(z_0\) through angle \(\theta\) gives</p>
+      \[z_2-z_0=(z_1-z_0)e^{i\theta}.\]
+      <p class="small" style="margin-bottom:0">Special cases: \(\theta=\pi/2\) multiplies by \(i\); \(\theta=\pi\) multiplies by \(-1\); \(\theta=-\pi/2\) multiplies by \(-i\). For a point \(z\) rotated about the origin, the image is \(ze^{i\theta}\).</p>
+    </div>
+    <div>
+      <h3 style="margin-top:0">3 &middot; Angle, collinearity, perpendicularity</h3>
+      <p class="small">The directed angle from \(z_1z_2\) to \(z_1z_3\) is</p>
+      \[\arg\frac{z_3-z_1}{z_2-z_1}.\]
+      <p class="small" style="margin-bottom:0">Collinear: the quotient is real. Perpendicular: the quotient is purely imaginary. Parallel: the quotient is real and positive.</p>
+    </div>
+  </div>
+
+  <h3>4 &middot; Triangles and area</h3>
+  <table class="tight">
+    <thead><tr><th style="width:47mm">Quantity</th><th>Complex formula</th><th style="width:46mm">Check</th></tr></thead>
+    <tbody>
+      <tr><td class="leadcol">Area of \(\triangle z_1z_2z_3\)</td><td>\(\dfrac12\bigl|\operatorname{Im}\bigl((z_2-z_1)\overline{(z_3-z_1)}\bigr)\bigr|\)</td><td>Zero area \(\iff\) collinear.</td></tr>
+      <tr><td class="leadcol">Centroid</td><td>\(\dfrac{z_1+z_2+z_3}{3}\)</td><td>Average of the vertices.</td></tr>
+      <tr><td class="leadcol">Equilateral</td><td>\(z_1^2+z_2^2+z_3^2=z_1z_2+z_2z_3+z_3z_1\)</td><td>Equivalent to \(z_1+\omega z_2+\omega^2z_3=0\) for one orientation.</td></tr>
+      <tr><td class="leadcol">Third vertex</td><td>\(z_3=z_1+(z_2-z_1)e^{\pm i\pi/3}\)</td><td>Two orientations; two answers.</td></tr>
+    </tbody>
+  </table>
+
+  <h3>5 &middot; Reflections and standard circles</h3>
+  <div class="grid2">
+    <div>
+      <table class="tight plain" style="margin-top:0">
+        <tbody>
+          <tr><td class="leadcol" style="width:38mm">Reflect in real axis</td><td>\(\bar z\)</td></tr>
+          <tr><td class="leadcol">Reflect in imaginary axis</td><td>\(-\bar z\)</td></tr>
+          <tr><td class="leadcol">Reflect in \(y=x\)</td><td>\(i\bar z\)</td></tr>
+          <tr><td class="leadcol">Reflect in \(y=-x\)</td><td>\(-i\bar z\)</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div>
+      <p class="small" style="margin-bottom:0">General circle: \(z\bar z+\bar a z+a\bar z+b=0\) with \(b\in\mathbb{R}\): centre \(-a\), radius \(\sqrt{|a|^2-b}\). Completing the square is faster than memorising it.</p>
+    </div>
+  </div>
+
+  <div class="trap">
+    <div class="bt">Trap &mdash; squaring a locus can add points</div>
+    <p style="margin-bottom:0">\(|z-z_1|=|z-z_2|\) is a line, but squaring and simplifying can introduce the whole plane if you divide by a quantity that may be zero. Keep the geometric meaning in view: a locus is a set, not just an equation.</p>
+  </div>
+
+  <div class="pf"><span><b>B1.3</b> &middot; Concept compression</span><span class="pn"></span></div>
+</section>
+
+<!-- ============================ 21 B1.4 ============================ -->
+<section class="page" data-folio="B1.4">
+  <div class="ph"><span>Part B &middot; Complex Numbers</span><span class="r">B1.4 &middot; Roots of unity, max-min, special results</span></div>
+
+  <div class="kicker">B1 &middot; Concept compression</div>
+  <h2><span class="num">B1.4</span>Roots of unity, max-min and special results</h2>
+
+  <h3>1 &middot; Cube roots of unity</h3>
+  <div class="grid2" style="align-items:start">
+    <div>
+      <p class="small">The roots of \(z^3=1\) are \(1,\omega,\omega^2\), where</p>
+      \[\omega=\frac{-1+i\sqrt3}{2}=e^{2\pi i/3},\qquad \omega^2=\bar\omega=\frac1\omega.\]
+      <table class="tight plain" style="margin-top:1mm">
+        <tbody>
+          <tr><td class="leadcol" style="width:36mm">Basic</td><td>\(\omega^3=1,\ 1+\omega+\omega^2=0\)</td></tr>
+          <tr><td class="leadcol">Powers</td><td>\(\omega^{3k}=1,\ \omega^{3k+1}=\omega,\ \omega^{3k+2}=\omega^2\)</td></tr>
+          <tr><td class="leadcol">Conjugate</td><td>\(\bar\omega=\omega^2,\ 1/\omega=\omega^2\)</td></tr>
+          <tr><td class="leadcol">Symmetric sums</td><td>\(\omega+\omega^2=-1,\ \omega^3+\omega^6=2\)</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="box" style="margin-top:0">
+      <div class="bt">The linear-independence result</div>
+      <p class="small" style="margin-bottom:0">If \(a,b,c\in\mathbb{R}\) and \(a+b\omega+c\omega^2=0\), then \(a=b=c\). Reason: \(1,\omega\) are linearly independent over \(\mathbb{R}\), since \(\omega^2=-1-\omega\) gives \((a-c)+(b-c)\omega=0\). This is a frequent &ldquo;find \(a+b+c\)&rdquo; shortcut.</p>
+    </div>
+  </div>
+
+  <h3>2 &middot; \(n\)-th roots of unity</h3>
+  <table class="tight">
+    <thead><tr><th style="width:45mm">Fact</th><th>Result</th><th style="width:45mm">Use</th></tr></thead>
+    <tbody>
+      <tr><td class="leadcol">Roots of \(z^n=1\)</td><td>\(\zeta_k=e^{2k\pi i/n},\ k=0,1,\dots,n-1\)</td><td>Regular \(n\)-gon on \(|z|=1\).</td></tr>
+      <tr><td class="leadcol">Sum</td><td>\(1+\zeta+\zeta^2+\cdots+\zeta^{n-1}=0\) for \(\zeta\ne1\)</td><td>Sum of all \(n\) roots is \(0\).</td></tr>
+      <tr><td class="leadcol">Product</td><td>\(\prod_{k=0}^{n-1}\zeta_k=(-1)^{n-1}\)</td><td>For odd \(n\), product \(1\); even \(n\), \(-1\).</td></tr>
+      <tr><td class="leadcol">Factorisation</td><td>\(z^n-1=(z-1)(1+z+\cdots+z^{n-1})\)</td><td>Cancel the root \(1\) when needed.</td></tr>
+      <tr><td class="leadcol">Roots of \(z^n=\alpha\)</td><td>Multiply one root by all \(n\)-th roots of unity</td><td>Same modulus, rotated arguments.</td></tr>
+    </tbody>
+  </table>
+
+  <h3>3 &middot; The \(z+1/z\) family</h3>
+  <div class="grid2" style="align-items:start">
+    <div>
+      <p class="small">If \(z=e^{i\theta}\), then</p>
+      \[z+\frac1z=2\cos\theta,\qquad z^n+\frac1{z^n}=2\cos n\theta.\]
+      <p class="small" style="margin-bottom:0">Conversely, \(z+1/z=k\) with \(|k|\le2\) gives \(z=e^{\pm i\theta}\), \(\cos\theta=k/2\). If \(|k|\gt2\), \(z\) is real and the equation \(z^2-kz+1=0\) has two real roots whose product is \(1\).</p>
+    </div>
+    <div>
+      <table class="tight plain" style="margin-top:0">
+        <tbody>
+          <tr><td class="leadcol" style="width:39mm">\(z+1/z=1\)</td><td>\(z=e^{\pm i\pi/3}\), so \(z^3=-1\)</td></tr>
+          <tr><td class="leadcol">\(z+1/z=-1\)</td><td>\(z=e^{\pm 2\pi i/3}=\omega,\omega^2\)</td></tr>
+          <tr><td class="leadcol">\(z+1/z=0\)</td><td>\(z=\pm i\)</td></tr>
+          <tr><td class="leadcol">\(z+1/z=2\)</td><td>\(z=1\) (double)</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <h3>4 &middot; Maximum and minimum of \(|z|\)</h3>
+  <table class="tight">
+    <thead><tr><th style="width:58mm">Given</th><th>Maximum</th><th>Minimum</th></tr></thead>
+    <tbody>
+      <tr><td>\(|z-z_0|=r\)</td><td>\(|z_0|+r\)</td><td>\(\bigl||z_0|-r\bigr|\)</td></tr>
+      <tr><td>\(|z-z_0|\le r\)</td><td>\(|z_0|+r\)</td><td>\(\max(0,|z_0|-r)\)</td></tr>
+      <tr><td>\(|z-z_0|=r\), maximise \(|z-a|\)</td><td>\(|a-z_0|+r\)</td><td>\(\bigl||a-z_0|-r\bigr|\)</td></tr>
+      <tr><td>\(|z|=1\), maximise \(|z-a|\)</td><td>\(|a|+1\)</td><td>\(\bigl||a|-1\bigr|\)</td></tr>
+    </tbody>
+  </table>
+  <p class="small">All four are the triangle inequality in disguise: the farthest point on a circle is along the line through the centre; the nearest is on the same line, on the other side if the origin is outside.</p>
+
+  <h3>5 &middot; Unimodular shortcuts (\(|z|=1\))</h3>
+  <div class="grid2">
+    <ul class="small" style="margin-bottom:0">
+      <li>\(|z|=1\iff \bar z=1/z\).</li>
+      <li>\(z=e^{i\theta}\); \(z^n+z^{-n}=2\cos n\theta\).</li>
+      <li>\((z-1)/(z+1)\) is purely imaginary for \(z\ne-1\).</li>
+    </ul>
+    <ul class="small" style="margin-bottom:0">
+      <li>\(|z_1z_2|=1\) if both are unimodular.</li>
+      <li>\(1/z=\bar z\) turns division into reflection.</li>
+      <li>\(|z-a|=|z-b|\) with \(|z|=1\) gives a chord relation.</li>
+    </ul>
+  </div>
+
+  <div class="trap">
+    <div class="bt">Trap &mdash; \(\omega\) is not \(1\)</div>
+    <p style="margin-bottom:0">Every identity above assumes \(\omega\ne1\). Also \(1+\omega^n+\omega^{2n}=3\) if \(3\mid n\), and \(0\) otherwise. Do not write \(1+\omega+\omega^2=1\); the sum is \(0\).</p>
+  </div>
+
+  <div class="pf"><span><b>B1.4</b> &middot; Concept compression</span><span class="pn"></span></div>
+</section>
+
+
+
+<!-- ============================ 22 B2 THEMES ============================ -->
+<section class="page" data-folio="B2">
+  <div class="ph"><span>Part B &middot; Complex Numbers</span><span class="r">B2 &middot; Top five PYQ themes</span></div>
+
+  <div class="kicker">B2 &middot; Pattern mapping</div>
+  <h2><span class="num">B2</span>The five themes that repeat</h2>
+  <p class="small" style="margin-bottom:2mm">Complex-number questions look varied because the same three objects &mdash; modulus, argument and conjugate &mdash; are dressed in different notation. Learn the translation, not the disguise.</p>
+
+  <table class="tight">
+    <thead><tr><th style="width:7mm">#</th><th style="width:38mm">Theme</th><th style="width:47mm">How the paper phrases it</th><th>Recognition cue &rarr; fastest route</th><th class="c" style="width:22mm">Repeat</th></tr></thead>
+    <tbody>
+      <tr>
+        <td class="c"><b>1</b></td>
+        <td class="leadcol">Modulus, conjugate and inequalities</td>
+        <td>&ldquo;If \(|z|=1\), find the maximum of \(|z-3+4i|\)&rdquo;; &ldquo;find \(|z_1+z_2|\)&rdquo;; &ldquo;if \(z\bar z=...\)&rdquo;.</td>
+        <td><b>Cue:</b> bars, \(\bar z\), or a distance from a point.<br><b>Route:</b> use \(|z|^2=z\bar z\), the triangle inequality, or the circle formula \(|z_0|\pm r\). Equality in \(|z_1+z_2|\le|z_1|+|z_2|\) needs the same direction.</td>
+        <td class="c">Very high<br><span class="tiny muted">every year</span></td>
+      </tr>
+      <tr>
+        <td class="c"><b>2</b></td>
+        <td class="leadcol">Argument, polar form, powers</td>
+        <td>&ldquo;Find \(\arg z\)&rdquo;; &ldquo;express in polar form&rdquo;; &ldquo;find the smallest \(n\) for which \((1+i\sqrt3)^n\) is real.&rdquo;</td>
+        <td><b>Cue:</b> a power, a quotient, or the word &ldquo;real / purely imaginary&rdquo;.<br><b>Route:</b> convert to \(re^{i\theta}\), reduce the exponent modulo \(2\pi\) (or \(\pi\) for real/imaginary). Never expand a high power algebraically.</td>
+        <td class="c">Very high<br><span class="tiny muted">2018&ndash;25</span></td>
+      </tr>
+      <tr>
+        <td class="c"><b>3</b></td>
+        <td class="leadcol">Loci and Argand geometry</td>
+        <td>&ldquo;Locus of \(z\) if \(|z-2|=|z+2i|\)&rdquo;; &ldquo;\(|z-1|+|z+1|=4\)&rdquo;; &ldquo;\(\arg\frac{z-1}{z+1}=\frac\pi3\).&rdquo;</td>
+        <td><b>Cue:</b> an equation in \(z\) with no request to solve for \(z\).<br><b>Route:</b> translate: modulus difference &rarr; bisector; sum &rarr; ellipse; quotient argument &rarr; circle arc; \(\operatorname{Re}/\operatorname{Im}\) &rarr; line. Draw before algebra.</td>
+        <td class="c">Very high<br><span class="tiny muted">2021&ndash;25</span></td>
+      </tr>
+      <tr>
+        <td class="c"><b>4</b></td>
+        <td class="leadcol">Cube roots and roots of unity</td>
+        <td>&ldquo;If \(\omega\) is a non-real cube root of unity, evaluate&hellip;&rdquo;; &ldquo;\(1+\omega+\omega^2\)&rdquo;; &ldquo;roots of \(z^n=1\).&rdquo;</td>
+        <td><b>Cue:</b> \(\omega\), \(z^3=1\), or a sum of consecutive powers.<br><b>Route:</b> reduce powers mod \(3\), use \(1+\omega+\omega^2=0\). For \(n\)-th roots, the sum is \(0\) and the product is \((-1)^{n-1}\).</td>
+        <td class="c">High<br><span class="tiny muted">2019&ndash;25</span></td>
+      </tr>
+      <tr>
+        <td class="c"><b>5</b></td>
+        <td class="leadcol">Complex roots of quadratics &amp; rotation</td>
+        <td>&ldquo;\(\alpha,\beta\) are roots of \(x^2-\sqrt2x+2=0\), find \(\alpha^{14}+\beta^{14}\)&rdquo;; &ldquo;equilateral triangle in the Argand plane.&rdquo;</td>
+        <td><b>Cue:</b> a quadratic with \(D\lt0\), or three vertices with equal sides.<br><b>Route:</b> write the roots in polar form \(re^{\pm i\theta}\), then use De Moivre. For an equilateral triangle, rotate one side by \(\pm\pi/3\).</td>
+        <td class="c">High<br><span class="tiny muted">2021&ndash;25</span></td>
+      </tr>
+    </tbody>
+  </table>
+
+  <h3>Where each theme is practised</h3>
+  <table class="tight">
+    <thead><tr><th style="width:46mm">Theme</th><th>Level 1 / 2</th><th>Level 3</th><th>Vault (2021&ndash;25)</th><th style="width:40mm">If you miss it, revise</th></tr></thead>
+    <tbody>
+      <tr><td class="leadcol">Modulus / conjugate</td><td>Q1, Q4, Q5</td><td>Q7</td><td>Q1, Q2, Q3, Q10</td><td>p. 18 &sect;2&ndash;3</td></tr>
+      <tr><td class="leadcol">Argument / powers</td><td>Q2, Q3, Q6</td><td>Q9</td><td>Q4, Q5, Q8, Q11</td><td>p. 19 &sect;1&ndash;5</td></tr>
+      <tr><td class="leadcol">Loci / geometry</td><td>Q5, Q6</td><td>Q7, Q8</td><td>Q2, Q9</td><td>p. 20 &sect;1&ndash;5</td></tr>
+      <tr><td class="leadcol">Roots of unity</td><td>&mdash;</td><td>Q9</td><td>Q6, Q8, Q12</td><td>p. 21 &sect;1&ndash;2</td></tr>
+      <tr><td class="leadcol">Complex quadratics / rotation</td><td>&mdash;</td><td>Q8, Q9</td><td>Q5, Q6, Q11, Q12</td><td>p. 18 &sect;5; p. 20 &sect;2</td></tr>
+    </tbody>
+  </table>
+
+  <div class="box">
+    <div class="bt">The pattern in one sentence</div>
+    <p style="margin-bottom:0">Almost every complex-number question is a <b>translation</b>: from algebra to a point, a distance, an angle, or a rotation. The student who draws first usually finishes first.</p>
+  </div>
+
+  <div class="grid2">
+    <div>
+      <h3>Three translations to memorise</h3>
+      <ul class="small">
+        <li>\(|z-a|=r\): circle, centre \(a\), radius \(r\).</li>
+        <li>\(\arg\frac{z-a}{z-b}\): angle subtended by \(ab\) at \(z\).</li>
+        <li>\(z\mapsto ze^{i\theta}\): rotation about the origin.</li>
+      </ul>
+    </div>
+    <div>
+      <h3>Three phrases to translate</h3>
+      <ul class="small">
+        <li>&ldquo;Purely imaginary&rdquo; &rarr; real part \(0\) (check whether \(0\) is allowed).</li>
+        <li>&ldquo;Unimodular&rdquo; &rarr; \(|z|=1\), so \(\bar z=1/z\).</li>
+        <li>&ldquo;Real&rdquo; &rarr; imaginary part \(0\), or \(z=\bar z\).</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="pf"><span><b>B2</b> &middot; Pattern mapping</span><span class="pn"></span></div>
+</section>
+
+<!-- ============================ 23 SHORTCUTS + TRAPS ============================ -->
+<section class="page" data-folio="B2">
+  <div class="ph"><span>Part B &middot; Complex Numbers</span><span class="r">B2 &middot; Shortcuts, traps, checks</span></div>
+
+  <div class="kicker">B2 &middot; Speed layer</div>
+  <h2><span class="num">B2</span>Shortcuts, traps and 60-second checks</h2>
+
+  <div class="grid2">
+    <div>
+      <h3 style="margin-top:0">Fourteen shortcuts worth automatic recall</h3>
+      <ol class="small numberlist">
+        <li><b>Reduce \(i^n\) mod \(4\).</b> \(i^{4k+r}=i^r\).</li>
+        <li><b>\(\frac{1+i}{1-i}=i\).</b> Any quotient of this shape becomes a power of \(i\).</li>
+        <li><b>\(|z|^2=z\bar z\).</b> Converts modulus to algebra and removes roots.</li>
+        <li><b>\(|z_1+z_2|^2=|z_1|^2+|z_2|^2+2\operatorname{Re}(z_1\bar z_2)\).</b></li>
+        <li><b>Triangle equality:</b> \(|z_1+z_2|=|z_1|+|z_2|\iff z_1/z_2\ge0\) real.</li>
+        <li><b>\(\arg(z_1z_2)=\arg z_1+\arg z_2\) mod \(2\pi\).</b></li>
+        <li><b>Rotation:</b> multiply by \(e^{i\theta}\); by \(i\) for \(90^\circ\) counter-clockwise.</li>
+        <li><b>\(|z-z_0|=r\):</b> \(\max|z|=|z_0|+r\), \(\min|z|=\bigl||z_0|-r\bigr|\).</li>
+        <li><b>\(|z|=1\iff\bar z=1/z\).</b> The most powerful unimodular move.</li>
+        <li><b>\(\omega^3=1,\ 1+\omega+\omega^2=0\).</b> Reduce powers mod \(3\).</li>
+        <li><b>\((1+\omega)=-\omega^2\), \((1-\omega)^2=-3\omega\).</b> Turns sums into monomials.</li>
+        <li><b>\(z+1/z=2\cos\theta\)</b> when \(z=e^{i\theta}\); \(z^n+z^{-n}=2\cos n\theta\).</li>
+        <li><b>Perpendicular bisector:</b> \(|z-a|=|z-b|\).</li>
+        <li><b>Angle:</b> \(\arg\frac{z_3-z_1}{z_2-z_1}\). Collinear &rarr; real; perpendicular &rarr; purely imaginary.</li>
+      </ol>
+    </div>
+    <div>
+      <h3 style="margin-top:0">Ten traps that produce the wrong option</h3>
+      <ol class="small numberlist">
+        <li><b>\(|z|^2\ne z^2\).</b> One is real; the other is complex.</li>
+        <li><b>\(\arg\) is multivalued.</b> Principal value is in \((-\pi,\pi]\); adjust by \(2\pi\).</li>
+        <li><b>Squaring a locus.</b> It can add points; keep the geometric set in view.</li>
+        <li><b>Conjugate roots need real coefficients.</b> Not true for \(x^2+ix+1=0\).</li>
+        <li><b>\(z^{1/n}\) has \(n\) values.</b> Do not report only the principal root.</li>
+        <li><b>\(\omega\ne1\).</b> \(1+\omega+\omega^2=0\), not \(1\).</li>
+        <li><b>\(|z_1+z_2|\ne|z_1|+|z_2|\)</b> in general; equality is special.</li>
+        <li><b>Rotation direction.</b> \(e^{i\theta}\) is counter-clockwise; \(e^{-i\theta}\) is clockwise.</li>
+        <li><b>&ldquo;Purely imaginary&rdquo;</b> may or may not include \(0\); check the options and the wording.</li>
+        <li><b>\(\sqrt{z^2}\ne z\)</b> in general; avoid writing it.</li>
+      </ol>
+    </div>
+  </div>
+
+  <h3>60-second pre-submit checklist</h3>
+  <div class="grid2">
+    <ul class="checklist small" style="margin-bottom:1mm">
+      <li>Did I check the quadrant before writing \(\arg z\)?</li>
+      <li>Did I reduce powers modulo \(4\) (for \(i\)) or \(2\pi\) (for arguments)?</li>
+      <li>For a locus, did I translate to geometry before squaring?</li>
+      <li>Did I include both orientations for a rotation / equilateral triangle?</li>
+    </ul>
+    <ul class="checklist small" style="margin-bottom:1mm">
+      <li>Is the answer real / purely imaginary as requested, including the \(0\) case?</li>
+      <li>For a modulus maximum, did I use the centre distance plus/minus the radius?</li>
+      <li>Did I keep the principal argument in \((-\pi,\pi]\)?</li>
+      <li>For a numerical answer, did I use exact values (no decimals)?</li>
+    </ul>
+  </div>
+
+  <div class="note">
+    <b>Answer-shape heuristic.</b> &ldquo;Find the locus&rdquo; expects a geometric object (circle / line / ellipse / arc), not an equation in \(x,y\) alone. &ldquo;Find the maximum&rdquo; expects a number. &ldquo;Find \(\arg\)&rdquo; expects an angle in radians in the principal range. Match the shape before you match the algebra.
+  </div>
+
+  <div class="trap">
+    <div class="bt">The 10-second decision tree</div>
+    <p style="margin-bottom:0"><b>Bars?</b> &rarr; distance or modulus identity. <b>Argument?</b> &rarr; angle, often a circle arc. <b>Power?</b> &rarr; polar form. <b>\(\omega\)?</b> &rarr; reduce mod \(3\). <b>Quadratic with \(D\lt0\)?</b> &rarr; polar roots, then De Moivre. <b>Three points?</b> &rarr; rotation or area.</p>
+  </div>
+
+  <div class="footer-note">In this chapter, the first line is almost always one of: \(|z|^2=z\bar z\), \(z=re^{i\theta}\), or &ldquo;this is a distance/angle&rdquo;.</div>
+
+  <div class="pf"><span><b>B2</b> &middot; Speed layer</span><span class="pn"></span></div>
+</section>
+
+
+
+<!-- ============================ 24 B3 LEVEL 1 + 2 ============================ -->
+<section class="page" data-folio="B3">
+  <div class="ph"><span>Part B &middot; Complex Numbers</span><span class="r">B3 &middot; Level 1 + Level 2</span></div>
+
+  <div class="lvl"><span class="badge">Level 1</span><h2>Foundations</h2><span class="sub">Direct computation &middot; cover the grey strip &middot; 45&ndash;75 seconds each</span></div>
+
+  <div class="q"><span class="qn">Q1</span><span class="tag">Numerical</span> <span class="stem">For \(z=3-4i\), find \(|z|\), \(\bar z\) and \(\dfrac1z\).</span></div>
+  <div class="sol"><span class="lab">Answer &middot;</span> <span class="ans">\(5,\ 3+4i,\ \dfrac{3+4i}{25}\).</span> \(|z|=\sqrt{9+16}=5\); \(\bar z=3+4i\); \(\frac1z=\frac{\bar z}{|z|^2}=\frac{3+4i}{25}\). <span class="trick"><b class="t">Route:</b> division is multiplication by the conjugate over \(|z|^2\).</span></div>
+
+  <div class="q"><span class="qn">Q2</span><span class="tag">Numerical</span> <span class="stem">Evaluate \((1+i)^{10}\).</span></div>
+  <div class="sol"><span class="lab">Answer &middot;</span> <span class="ans">\(32i\).</span> \((1+i)^2=2i\), so \((1+i)^{10}=(2i)^5=32i^5=32i\). <span class="trick"><b class="t">Route:</b> pair the base before expanding; \(i^5=i\).</span></div>
+
+  <div class="q"><span class="qn">Q3</span><span class="tag">Numerical</span> <span class="stem">Find the modulus and the principal argument of \(z=-1+i\sqrt3\).</span></div>
+  <div class="sol"><span class="lab">Answer &middot;</span> <span class="ans">\(|z|=2,\ \arg z=\dfrac{2\pi}{3}\).</span> \(r=\sqrt{1+3}=2\). The point is in quadrant II, so \(\theta=\pi-\tan^{-1}(\sqrt3)=2\pi/3\). <span class="trick"><b class="t">Route:</b> quadrant first, then the reference angle; never trust \(\tan^{-1}(y/x)\) alone.</span></div>
+
+  <div class="lvl" style="margin-top:4.5mm"><span class="badge">Level 2</span><h2>Two-step models</h2><span class="sub">Standard Mains mix &middot; argument and loci</span></div>
+
+  <div class="q"><span class="qn">Q4</span><span class="tag">Numerical</span> <span class="stem">If \(z=\dfrac{1+i}{1-i}\), find \(z^{2026}\).</span></div>
+  <div class="sol"><span class="lab">Answer &middot;</span> <span class="ans">\(-1\).</span> \(\frac{1+i}{1-i}=i\). Since \(2026=4(506)+2\), \(i^{2026}=i^2=-1\). <span class="trick"><b class="t">Route:</b> simplify the quotient to a power of \(i\), then reduce the exponent mod \(4\).</span></div>
+
+  <div class="q"><span class="qn">Q5</span><span class="tag">MCQ</span> <span class="stem">The locus of \(z\) satisfying \(|z-1|^2+|z+1|^2=4\) is</span>
+    <div class="opts">(a) the real axis &nbsp;&nbsp; (b) the imaginary axis &nbsp;&nbsp; (c) \(|z|=1\) &nbsp;&nbsp; (d) \(|z|=2\)</div>
+  </div>
+  <div class="sol"><span class="lab">Answer &middot;</span> <span class="ans">(c).</span> Use \(|z-1|^2+|z+1|^2=2|z|^2+2\). Setting this equal to \(4\) gives \(2|z|^2=2\), so \(|z|=1\). <span class="trick"><b class="t">Route:</b> the parallelogram identity removes \(x\) and \(y\) in one line.</span></div>
+
+  <div class="q"><span class="qn">Q6</span><span class="tag">Numerical</span> <span class="stem">If \(|z-3|=2\), find the maximum values of \(|z|\) and \(|z+4|\).</span></div>
+  <div class="sol"><span class="lab">Answer &middot;</span> <span class="ans">\(5\) and \(9\).</span> The locus is a circle centred at \(3\) with radius \(2\). \(\max|z|=3+2=5\). The distance from \(-4\) to the centre is \(7\), so \(\max|z+4|=7+2=9\). <span class="trick"><b class="t">Route:</b> farthest point = distance between centres + radius.</span></div>
+
+  <div class="pf"><span><b>B3</b> &middot; Level 1 + 2</span><span class="pn"></span></div>
+</section>
+
+<!-- ============================ 25 B4 LEVEL 3 ============================ -->
+<section class="page" data-folio="B4">
+  <div class="ph"><span>Part B &middot; Complex Numbers</span><span class="r">B4 &middot; Level 3</span></div>
+
+  <div class="lvl"><span class="badge">Level 3</span><h2>JEE-style synthesis</h2><span class="sub">Locus inversion &middot; rotation &middot; De Moivre</span></div>
+
+  <div class="q" style="margin-top:3mm"><span class="qn">Q7</span><span class="tag">MCQ</span> <span class="stem">If \(|z|=1\), \(z\ne-1\), and \(w=\dfrac{z-1}{z+1}\), then the locus of \(w\) is</span>
+    <div class="opts">(a) the real axis &nbsp;&nbsp; (b) the imaginary axis &nbsp;&nbsp; (c) the unit circle &nbsp;&nbsp; (d) a circle of radius \(2\)</div>
+  </div>
+  <div class="sol"><span class="lab">Answer &middot;</span> <span class="ans">(b).</span> Solve for \(z\): \(w(z+1)=z-1\Rightarrow z=\frac{1+w}{1-w}\). Then \(|z|=1\Rightarrow|1+w|=|1-w|\), which says \(w\) is equidistant from \(1\) and \(-1\). Hence \(\operatorname{Re}w=0\): the imaginary axis. <span class="trick"><b class="t">Route:</b> invert the Möbius map, then use \(|z|=1\). Do not substitute \(z=x+iy\) and expand.</span></div>
+
+  <div class="q"><span class="qn">Q8</span><span class="tag">Numerical</span> <span class="stem">If \(z_1=1+2i\) and \(z_2=3+4i\) are two vertices of an equilateral triangle, find the two possible values of the third vertex \(z_3\).</span></div>
+  <div class="sol"><span class="lab">Answer &middot;</span> <span class="ans">\((2-\sqrt3)+i(3+\sqrt3)\) or \((2+\sqrt3)+i(3-\sqrt3)\).</span> Rotate the side \(z_2-z_1=2+2i\) by \(\pm60^\circ\):
+    \[z_3=z_1+(2+2i)e^{\pm i\pi/3}.\]
+    Using \(e^{\pm i\pi/3}=\frac12\pm i\frac{\sqrt3}{2}\) gives the two values. <span class="trick"><b class="t">Route:</b> an equilateral triangle has two orientations; always produce both unless the diagram fixes one.</span></div>
+
+  <div class="q"><span class="qn">Q9</span><span class="tag">Numerical</span> <span class="stem">If \(\alpha,\beta\) are the roots of \(x^2-2x+4=0\), find \(\alpha^{2025}+\beta^{2025}\).</span></div>
+  <div class="sol"><span class="lab">Answer &middot;</span> <span class="ans">\(-2^{2026}\).</span> The roots are \(1\pm i\sqrt3=2e^{\pm i\pi/3}\). Hence
+    \[\alpha^{2025}+\beta^{2025}=2\cdot2^{2025}\cos\frac{2025\pi}{3}=2^{2026}\cos(675\pi)=-2^{2026}.\]
+    <span class="trick"><b class="t">Route:</b> polar roots convert a huge power into one cosine. Reduce the angle modulo \(2\pi\) before evaluating.</span></div>
+
+  <div class="q"><span class="qn">Q10</span><span class="tag">Challenge</span> <span class="stem">The roots of \(x^2-px+q=0\) are \(\alpha,\beta\). If \(\alpha+1,\beta+1\) are the roots of \(x^2-qx+p=0\), find \(p+q\).</span></div>
+  <div class="sol"><span class="lab">Answer &middot;</span> <span class="ans">\(-4\).</span> Original: \(S=p,\ P=q\). New sum \(=p+2=q\); new product \(=(p+1)(q+1)?\) No &mdash; carefully: \((\alpha+1)(\beta+1)=q+p+1\), and this must equal \(p\). Hence \(q+1=0\), so \(q=-1\) and \(p=q-2=-3\). Thus \(p+q=-4\). <span class="trick"><b class="t">Route:</b> write the new sum and product in terms of the old, then equate to the new coefficients.</span></div>
+
+  <div class="trap">
+    <div class="bt">The mistake in Q10</div>
+    <p style="margin-bottom:0">Do not set the new product equal to \(q\). The new equation is \(x^2-qx+p=0\), so its product is \(p\), not \(q\). Reading coefficients in the wrong order is the entire difficulty of the question.</p>
+  </div>
+
+  <div class="pf"><span><b>B4</b> &middot; Level 3</span><span class="pn"></span></div>
+</section>
+
+<!-- ============================ 26 B5 VAULT ============================ -->
+<section class="page" data-folio="B5">
+  <div class="ph"><span>Part B &middot; Complex Numbers</span><span class="r">B5 &middot; PYQ Vault 2021&ndash;2025</span></div>
+
+  <div class="kicker">B5 &middot; Previous-year vault</div>
+  <h2><span class="num">B5</span>Twelve questions from 2021&ndash;2025</h2>
+  <p class="small" style="margin-bottom:2mm"><b>Reconstructed models</b> from reported papers. Attempt in <b>20 minutes</b>; key on page 27. Write your answers in the grid at the bottom.</p>
+
+  <div class="q"><span class="qn">Q1</span><span class="tag">2021</span><span class="tag">Numerical</span> <span class="stem">If \(z=\dfrac{1+i}{1-i}\), find \(z^{2021}\).</span></div>
+  <div class="q"><span class="qn">Q2</span><span class="tag">2021</span><span class="tag">MCQ</span> <span class="stem">The locus of \(z\) satisfying \(|z-1|=|z+1|\) is</span>
+    <div class="opts">(a) the real axis &nbsp;&nbsp; (b) the imaginary axis &nbsp;&nbsp; (c) \(|z|=1\) &nbsp;&nbsp; (d) a circle of radius \(1\)</div>
+  </div>
+  <div class="q"><span class="qn">Q3</span><span class="tag">2022</span><span class="tag">Numerical</span> <span class="stem">Find \((1+i)^8+(1-i)^8\).</span></div>
+  <div class="q"><span class="qn">Q4</span><span class="tag">2022</span><span class="tag">Numerical</span> <span class="stem">If \(|z|=1\) and \(\arg z=\dfrac\pi4\), find \(z+\dfrac1z\).</span></div>
+  <div class="q"><span class="qn">Q5</span><span class="tag">2023</span><span class="tag">Numerical</span> <span class="stem">If \(z=\cos\theta+i\sin\theta\), simplify \(\dfrac{z^2-1}{z^2+1}\).</span></div>
+  <div class="q"><span class="qn">Q6</span><span class="tag">2023</span><span class="tag">Numerical</span> <span class="stem">If \(\alpha,\beta\) are the roots of \(x^2-\sqrt2x+2=0\), find \(\alpha^{14}+\beta^{14}\).</span></div>
+  <div class="q"><span class="qn">Q7</span><span class="tag">2023</span><span class="tag">Numerical</span> <span class="stem">If \(\omega\) is a non-real cube root of unity, find \((1+\omega-\omega^2)^3\).</span></div>
+  <div class="q"><span class="qn">Q8</span><span class="tag">2024</span><span class="tag">Numerical</span> <span class="stem">If \(z^2+z+1=0\) and \(\operatorname{Im}z\gt0\), find \(z^{2024}+z^{2025}\).</span></div>
+  <div class="q"><span class="qn">Q9</span><span class="tag">2024</span><span class="tag">MCQ</span> <span class="stem">The locus of \(z\) satisfying \(\arg\dfrac{z-1}{z+1}=\dfrac\pi3\) is</span>
+    <div class="opts">(a) a line &nbsp;&nbsp; (b) the upper arc of a circle through \(\pm1\) &nbsp;&nbsp; (c) an ellipse &nbsp;&nbsp; (d) a parabola</div>
+  </div>
+  <div class="q"><span class="qn">Q10</span><span class="tag">2025</span><span class="tag">Numerical</span> <span class="stem">If \(|z-3-4i|=2\), find the maximum value of \(|z|\).</span></div>
+  <div class="q"><span class="qn">Q11</span><span class="tag">2025</span><span class="tag">Numerical</span> <span class="stem">If \(z+\dfrac1z=1\), find \(z^{2025}+\dfrac1{z^{2025}}\).</span></div>
+  <div class="q"><span class="qn">Q12</span><span class="tag">2025</span><span class="tag">Numerical</span> <span class="stem">Find the sum of all roots of \(z^6+z^3+1=0\).</span></div>
+
+  <h3 style="margin-top:3.5mm">Your answer grid</h3>
+  <table class="tight" style="margin-bottom:0">
+    <tbody>
+      <tr><td class="c" style="width:12mm"><b>Q1</b></td><td style="width:28mm"></td><td class="c" style="width:12mm"><b>Q7</b></td><td></td></tr>
+      <tr><td class="c"><b>Q2</b></td><td></td><td class="c"><b>Q8</b></td><td></td></tr>
+      <tr><td class="c"><b>Q3</b></td><td></td><td class="c"><b>Q9</b></td><td></td></tr>
+      <tr><td class="c"><b>Q4</b></td><td></td><td class="c"><b>Q10</b></td><td></td></tr>
+      <tr><td class="c"><b>Q5</b></td><td></td><td class="c"><b>Q11</b></td><td></td></tr>
+      <tr><td class="c"><b>Q6</b></td><td></td><td class="c"><b>Q12</b></td><td></td></tr>
+    </tbody>
+  </table>
+
+  <div class="pf"><span><b>B5</b> &middot; Vault</span><span class="pn"></span></div>
+</section>
+
+<!-- ============================ 27 B5 KEY ============================ -->
+<section class="page" data-folio="B5">
+  <div class="ph"><span>Part B &middot; Complex Numbers</span><span class="r">B5 &middot; Vault key</span></div>
+
+  <div class="kicker">B5 &middot; Answers</div>
+  <h2><span class="num">B5</span>Key &mdash; answer plus the first line</h2>
+
+  <table class="tight">
+    <thead><tr><th style="width:8mm">Q</th><th style="width:34mm">Answer</th><th>Short solution / route</th></tr></thead>
+    <tbody>
+      <tr><td class="c"><b>1</b></td><td class="leadcol">\(i\)</td><td>\(\frac{1+i}{1-i}=i\); \(2021=4(505)+1\), so \(i^{2021}=i\).</td></tr>
+      <tr><td class="c"><b>2</b></td><td class="leadcol">(b)</td><td>Equidistant from \(1\) and \(-1\): the perpendicular bisector of the segment joining them, i.e. the imaginary axis.</td></tr>
+      <tr><td class="c"><b>3</b></td><td class="leadcol">\(32\)</td><td>\((1+i)^2=2i\Rightarrow(1+i)^8=(2i)^4=16\). Similarly \((1-i)^8=16\). Sum \(32\).</td></tr>
+      <tr><td class="c"><b>4</b></td><td class="leadcol">\(\sqrt2\)</td><td>\(z=e^{i\pi/4}\), so \(z+1/z=2\cos(\pi/4)=\sqrt2\).</td></tr>
+      <tr><td class="c"><b>5</b></td><td class="leadcol">\(i\tan\theta\)</td><td>\(z^2=e^{2i\theta}\). \(\frac{e^{2i\theta}-1}{e^{2i\theta}+1}=\frac{2i\sin\theta}{2\cos\theta}=i\tan\theta\).</td></tr>
+      <tr><td class="c"><b>6</b></td><td class="leadcol">\(-128\)</td><td>Roots \(=\sqrt2\,e^{\pm i\pi/3}\). Sum \(=2(\sqrt2)^{14}\cos(14\pi/3)=2\cdot128\cdot(-\frac12)=-128\).</td></tr>
+      <tr><td class="c"><b>7</b></td><td class="leadcol">\(-8\)</td><td>\(1+\omega=-\omega^2\), so \(1+\omega-\omega^2=-2\omega^2\). Cube: \(-8\omega^6=-8\).</td></tr>
+      <tr><td class="c"><b>8</b></td><td class="leadcol">\(-\omega=e^{-i\pi/3}\)</td><td>\(z=\omega\) (since \(\operatorname{Im}z\gt0\)). \(2024\equiv2\pmod3\), \(2025\equiv0\), so \(z^{2024}+z^{2025}=z^2+1=-z=-\omega\).</td></tr>
+      <tr><td class="c"><b>9</b></td><td class="leadcol">(b)</td><td>Angle \(\pi/3\) subtended by chord from \(-1\) to \(1\): an arc of a circle through \(\pm1\), above the real axis. Radius \(=1/\sin(\pi/3)=2/\sqrt3\).</td></tr>
+      <tr><td class="c"><b>10</b></td><td class="leadcol">\(7\)</td><td>Centre \(3+4i\), radius \(2\); \(|3+4i|=5\). Maximum \(=5+2=7\).</td></tr>
+      <tr><td class="c"><b>11</b></td><td class="leadcol">\(-2\)</td><td>\(z^2-z+1=0\Rightarrow z=e^{\pm i\pi/3}\). Then \(z^n+z^{-n}=2\cos(n\pi/3)\); at \(n=2025\), \(2\cos(675\pi)=-2\).</td></tr>
+      <tr><td class="c"><b>12</b></td><td class="leadcol">\(0\)</td><td>\(z^6+z^3+1=(z^9-1)/(z^3-1)\): the roots are the 9th roots of unity excluding the cube roots. Their sum is \(0-0=0\).</td></tr>
+    </tbody>
+  </table>
+
+  <div class="grid2">
+    <div>
+      <h3 style="margin-top:1mm">Scoring</h3>
+      <table class="tight plain" style="margin-top:0">
+        <tbody>
+          <tr><td class="leadcol" style="width:22mm">10&ndash;12</td><td>Exam-ready. Move to the mixed checkpoint.</td></tr>
+          <tr><td class="leadcol">7&ndash;9</td><td>Revise the missed themes on pages 18&ndash;21, then retry.</td></tr>
+          <tr><td class="leadcol">4&ndash;6</td><td>Rebuild the locus and polar tables from memory.</td></tr>
+          <tr><td class="leadcol">0&ndash;3</td><td>Return to Level 1; do not attempt timed sets yet.</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div>
+      <h3 style="margin-top:1mm">Three patterns worth naming</h3>
+      <ul class="small" style="margin-bottom:0">
+        <li><b>Powers</b> (Q1, Q3, Q6, Q8, Q11): polar form, reduce the angle mod \(2\pi\) (or the exponent mod \(4\)).</li>
+        <li><b>Loci</b> (Q2, Q9): distance &rarr; bisector; angle subtended by a chord &rarr; arc of a circle.</li>
+        <li><b>Roots of unity</b> (Q7, Q8, Q12): \(1+\omega+\omega^2=0\), and sums of roots vanish.</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="trap">
+    <div class="bt">Most common miss</div>
+    <p style="margin-bottom:0"><b>Q8:</b> forgetting the condition \(\operatorname{Im}z\gt0\), which selects \(z=\omega\) and not \(\omega^2\). <b>Q9:</b> choosing &ldquo;a line&rdquo; because the equation looks like an argument; a quotient of distances produces a circle arc, not a straight line (unless the angle is \(0\) or \(\pi\)).</p>
+  </div>
+
+  <div class="pf"><span><b>B5</b> &middot; Vault key</span><span class="pn"></span></div>
+</section>
+
+<!-- ============================ 28 B6 ERROR CONTROL ============================ -->
+<section class="page" data-folio="B6">
+  <div class="ph"><span>Part B &middot; Complex Numbers</span><span class="r">B6 &middot; Error control and self-test</span></div>
+
+  <div class="kicker">B6 &middot; Correction</div>
+  <h2><span class="num">B6</span>Error control &mdash; the complex-number edition</h2>
+
+  <p class="small">Complex-number errors are usually <b>branch errors</b> or <b>translation errors</b>: the right algebra with the wrong quadrant, or the right locus with the wrong object. Check these before redoing a question.</p>
+
+  <table class="tight">
+    <thead><tr><th style="width:7mm">#</th><th style="width:52mm">Error</th><th style="width:54mm">What it looks like</th><th>Permanent fix</th></tr></thead>
+    <tbody>
+      <tr><td class="c">1</td><td class="leadcol">\(|z|^2\) confused with \(z^2\)</td><td>Writing \(|z|^2=z^2\), then treating a real as complex.</td><td>Use \(|z|^2=z\bar z\); it is real and non-negative.</td></tr>
+      <tr><td class="c">2</td><td class="leadcol">Wrong argument quadrant</td><td>\(\tan^{-1}(y/x)\) used in Q II or III.</td><td>Locate the point first; adjust by \(\pi\); principal value in \((-\pi,\pi]\).</td></tr>
+      <tr><td class="c">3</td><td class="leadcol">Conjugate roots with complex coefficients</td><td>Assuming \(p+iq\) and \(p-iq\) are both roots of a quadratic with non-real coefficients.</td><td>The theorem needs real coefficients. Otherwise solve directly.</td></tr>
+      <tr><td class="c">4</td><td class="leadcol">Missing \(n\)-th roots</td><td>Reporting only the principal root of \(z^n=\alpha\).</td><td>There are \(n\) roots, equally spaced in argument.</td></tr>
+      <tr><td class="c">5</td><td class="leadcol">\(\omega\) treated as \(1\)</td><td>Using \(1+\omega+\omega^2=1\) or \(\omega^3=\omega\).</td><td>\(\omega^3=1\), \(1+\omega+\omega^2=0\).</td></tr>
+      <tr><td class="c">6</td><td class="leadcol">Triangle inequality abused</td><td>Writing \(|z_1+z_2|=|z_1|+|z_2|\) without checking direction.</td><td>Equality only when \(z_1/z_2\ge0\) real.</td></tr>
+      <tr><td class="c">7</td><td class="leadcol">Rotation sign</td><td>Multiplying by \(e^{i\theta}\) for a clockwise rotation.</td><td>Counter-clockwise \(=+\theta\); clockwise \(=-\theta\).</td></tr>
+      <tr><td class="c">8</td><td class="leadcol">Squaring a locus</td><td>Adding points or losing the geometric set.</td><td>Translate to geometry first; square only with equivalence.</td></tr>
+    </tbody>
+  </table>
+
+  <h3>Five-question self-test (7 minutes)</h3>
+  <table class="tight">
+    <thead><tr><th style="width:8mm">#</th><th>Question</th><th style="width:40mm">Answer</th></tr></thead>
+    <tbody>
+      <tr><td class="c">1</td><td>If \(|z|=2\) and \(\arg z=3\pi/4\), write \(z\) in Cartesian form.</td><td class="leadcol">\(-\sqrt2+i\sqrt2\)</td></tr>
+      <tr><td class="c">2</td><td>If \(z=\dfrac{1+i\sqrt3}{1-i\sqrt3}\), find \(z^3\).</td><td class="leadcol">\(1\)</td></tr>
+      <tr><td class="c">3</td><td>If \(|z|=1\), find the maximum of \(|z-3+4i|\).</td><td class="leadcol">\(6\)</td></tr>
+      <tr><td class="c">4</td><td>Number of complex solutions of \(z^2=\bar z\).</td><td class="leadcol">\(4\)</td></tr>
+      <tr><td class="c">5</td><td>Sum of the 2025-th powers of all roots of \(z^{2025}=1\).</td><td class="leadcol">\(2025\)</td></tr>
+    </tbody>
+  </table>
+
+  <div class="grid2">
+    <div class="trap" style="margin-top:0">
+      <div class="bt">Self-test 4 explained</div>
+      <p class="small" style="margin-bottom:0">Write \(z=re^{i\theta}\): \(r^2e^{2i\theta}=re^{-i\theta}\). Thus \(r=0\) or \(r=1\); and \(3\theta\equiv0\pmod{2\pi}\), giving \(\theta=0,2\pi/3,4\pi/3\). The solutions are \(0,1,\omega,\omega^2\): four in total. Sympy-style algebra alone often reports only \(0,1\).</p>
+    </div>
+    <div class="box" style="margin-top:0">
+      <div class="bt">Your 48-hour retest</div>
+      <ul class="small" style="margin-bottom:0">
+        <li>Re-solve only the questions marked <b>X</b> or <b>S</b>, from a blank page.</li>
+        <li>Before starting, say the geometric meaning of the equation aloud.</li>
+        <li>If the same branch error repeats, write &ldquo;quadrant first&rdquo; on your formula sheet.</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="note">
+    <b>Complex chapter &mdash; final recall test.</b> On a blank sheet, write: (1) the six modulus identities; (2) the four quadrant formulas for \(\arg\); (3) the five locus translations; (4) the cube-root identities; (5) the rotation formula. If this takes more than five minutes, revisit pages 18&ndash;21.
+  </div>
+
+  <div class="pf"><span><b>B6</b> &middot; Error control</span><span class="pn"></span></div>
+</section>
+
+
+
+<!-- ============================ 29 MIXED CHECKPOINT ============================ -->
+<section class="page" data-folio="C">
+  <div class="ph"><span>Part C &middot; Mixed checkpoint</span><span class="r">Both chapters &middot; 30 minutes</span></div>
+
+  <div class="kicker">C &middot; Final checkpoint</div>
+  <h2><span class="num">C</span>Twelve questions, both chapters</h2>
+  <p class="small" style="margin-bottom:2mm"><b>Closed book. 30 minutes.</b> The questions are deliberately unlabelled: deciding which chapter and which route is part of the test. Key and routes on page 30.</p>
+
+  <div class="q"><span class="qn">Q1</span><span class="tag">Quadratic</span> <span class="stem">If \(\alpha,\beta\) are the roots of \(x^2-5x+6=0\), find \(\alpha^3+\beta^3\).</span></div>
+  <div class="q"><span class="qn">Q2</span><span class="tag">Modulus</span> <span class="stem">Find the number of real roots of \(x^2-4|x|+3=0\).</span></div>
+  <div class="q"><span class="qn">Q3</span><span class="tag">Location</span> <span class="stem">Find all \(k\) for which both roots of \(x^2-2x+k=0\) lie in \((0,2)\).</span></div>
+  <div class="q"><span class="qn">Q4</span><span class="tag">Symmetric</span> <span class="stem">If \(\alpha,\beta\) are the roots of \(x^2+2x+3=0\), find \(\alpha^2+\beta^2\).</span></div>
+  <div class="q"><span class="qn">Q5</span><span class="tag">Polar</span> <span class="stem">Write \(z=2\left(\cos\frac{3\pi}{4}+i\sin\frac{3\pi}{4}\right)\) in Cartesian form.</span></div>
+  <div class="q"><span class="qn">Q6</span><span class="tag">Complex</span> <span class="stem">If \(z=\dfrac{1+i\sqrt3}{1-i\sqrt3}\), find \(z^3\).</span></div>
+  <div class="q"><span class="qn">Q7</span><span class="tag">Locus</span> <span class="stem">Find the locus of \(z\) satisfying \(|z-1|=|z+i|\).</span></div>
+  <div class="q"><span class="qn">Q8</span><span class="tag">Complex</span> <span class="stem">Find the number of complex solutions of \(z^2=\bar z\).</span></div>
+  <div class="q"><span class="qn">Q9</span><span class="tag">Roots of unity</span> <span class="stem">Find the sum of the \(2025\)-th powers of all roots of \(z^{2025}=1\).</span></div>
+  <div class="q"><span class="qn">Q10</span><span class="tag">Max-min</span> <span class="stem">If \(|z-3-4i|=1\), find the maximum value of \(|z|\).</span></div>
+  <div class="q"><span class="qn">Q11</span><span class="tag">Parameter</span> <span class="stem">Find the number of integral values of \(m\) for which \(x^2-(m-2)x+m^2+3m+5=0\) has real roots.</span></div>
+  <div class="q"><span class="qn">Q12</span><span class="tag">Powers</span> <span class="stem">If \(z=e^{2\pi i/3}\), find \(z^{2025}\).</span></div>
+
+  <div class="note" style="margin-top:2.5mm">
+    <b>Scoring.</b> 10&ndash;12: exam-ready. 7&ndash;9: revise the missed route, not the chapter. 4&ndash;6: redo the two compression spreads. 0&ndash;3: restart at Level 1 with a blank page and a timer.
+  </div>
+
+  <div class="pf"><span><b>C</b> &middot; Mixed checkpoint</span><span class="pn"></span></div>
+</section>
+
+<!-- ============================ 30 CHECKPOINT KEY ============================ -->
+<section class="page" data-folio="C">
+  <div class="ph"><span>Part C &middot; Mixed checkpoint</span><span class="r">Key &middot; answers and first lines</span></div>
+
+  <div class="kicker">C &middot; Answers</div>
+  <h2><span class="num">C</span>Key &mdash; and the line that decides it</h2>
+
+  <table class="tight">
+    <thead><tr><th style="width:8mm">Q</th><th style="width:36mm">Answer</th><th>Route</th></tr></thead>
+    <tbody>
+      <tr><td class="c"><b>1</b></td><td class="leadcol">\(35\)</td><td>\(S=5,\ P=6\). \(\alpha^3+\beta^3=S^3-3PS=125-90=35\).</td></tr>
+      <tr><td class="c"><b>2</b></td><td class="leadcol">\(4\)</td><td>\(t=|x|\): \(t^2-4t+3=0\Rightarrow t=1,3\). Each gives two \(x\): \(\pm1,\pm3\).</td></tr>
+      <tr><td class="c"><b>3</b></td><td class="leadcol">\(0\lt k\le1\)</td><td>\(D=4-4k\ge0\Rightarrow k\le1\); \(f(0)=k\gt0\); vertex \(1\in(0,2)\). Hence \(0\lt k\le1\).</td></tr>
+      <tr><td class="c"><b>4</b></td><td class="leadcol">\(-2\)</td><td>\(S=-2,\ P=3\). \(\alpha^2+\beta^2=S^2-2P=4-6=-2\).</td></tr>
+      <tr><td class="c"><b>5</b></td><td class="leadcol">\(-\sqrt2+i\sqrt2\)</td><td>\(2\cos\frac{3\pi}{4}=-\sqrt2\), \(2\sin\frac{3\pi}{4}=\sqrt2\).</td></tr>
+      <tr><td class="c"><b>6</b></td><td class="leadcol">\(1\)</td><td>Numerator \(2e^{i\pi/3}\), denominator \(2e^{-i\pi/3}\); quotient \(e^{2i\pi/3}\), cube \(=1\).</td></tr>
+      <tr><td class="c"><b>7</b></td><td class="leadcol">\(y=-x\)</td><td>Equidistant from \((1,0)\) and \((0,-1)\): perpendicular bisector, i.e. \(y=-x\).</td></tr>
+      <tr><td class="c"><b>8</b></td><td class="leadcol">\(4\)</td><td>\(z=0\) or \(|z|=1\) with \(z^3=1\): \(0,1,\omega,\omega^2\).</td></tr>
+      <tr><td class="c"><b>9</b></td><td class="leadcol">\(2025\)</td><td>Each root satisfies \(z^{2025}=1\); there are \(2025\) roots, so the sum is \(2025\).</td></tr>
+      <tr><td class="c"><b>10</b></td><td class="leadcol">\(6\)</td><td>Centre \(3+4i\), radius \(1\), \(|3+4i|=5\). Maximum \(=5+1=6\).</td></tr>
+      <tr><td class="c"><b>11</b></td><td class="leadcol">\(3\)</td><td>\(D=-3m^2-16m-16\ge0\Rightarrow-4\le m\le-\frac43\). Integers: \(-4,-3,-2\).</td></tr>
+      <tr><td class="c"><b>12</b></td><td class="leadcol">\(1\)</td><td>\(2025=3(675)\), so \((e^{2\pi i/3})^{2025}=e^{1350\pi i}=1\).</td></tr>
+    </tbody>
+  </table>
+
+  <div class="grid2">
+    <div class="trap" style="margin-top:0">
+      <div class="bt">If you missed 3 or 9</div>
+      <p class="small" style="margin-bottom:0"><b>Q3:</b> \(D\ge0\) and \(f(0)\gt0\) are not enough; the vertex must also sit inside the interval. <b>Q9:</b> do not sum a geometric series with ratio \(1\); every term equals \(1\).</p>
+    </div>
+    <div class="box" style="margin-top:0">
+      <div class="bt">If you missed 2 or 8</div>
+      <p class="small" style="margin-bottom:0"><b>Q2:</b> a positive \(t\) gives two \(x\)-values, so always count back. <b>Q8:</b> polar form exposes the three unit-modulus solutions plus \(z=0\); plain algebra often finds only \(0,1\).</p>
+    </div>
+  </div>
+
+  <div class="footer-note">A checkpoint is diagnostic, not decorative. Write the missed question numbers on page 34 and schedule them for a 48-hour retest.</div>
+
+  <div class="pf"><span><b>C</b> &middot; Checkpoint key</span><span class="pn"></span></div>
+</section>
+
+<!-- ============================ 31 FINAL RECALL ============================ -->
+<section class="page" data-folio="D">
+  <div class="ph"><span>Part D &middot; Last-mile recall</span><span class="r">One page &middot; both chapters</span></div>
+
+  <div class="kicker">D &middot; Recall sheet</div>
+  <h2><span class="num">D</span>The one page to reread</h2>
+
+  <div class="grid2">
+    <div>
+      <h3 style="margin-top:0">Quadratic Equations</h3>
+      <table class="tight plain" style="margin-top:0">
+        <tbody>
+          <tr><td class="leadcol" style="width:30mm">Roots</td><td>\(x=\dfrac{-b\pm\sqrt D}{2a}\), \(D=b^2-4ac\)</td></tr>
+          <tr><td class="leadcol">Nature</td><td>\(D\gt0\) real distinct; \(D=0\) equal; \(D\lt0\) non-real conjugate pair</td></tr>
+          <tr><td class="leadcol">Symmetric</td><td>\(S=-\frac ba,\ P=\frac ca\); \(\alpha^2+\beta^2=S^2-2P\); \(\alpha^3+\beta^3=S^3-3PS\)</td></tr>
+          <tr><td class="leadcol">Signs</td><td>Both positive: \(D\ge0,S\gt0,P\gt0\). Opposite: \(P\lt0\).</td></tr>
+          <tr><td class="leadcol">Location</td><td>\(k\) between roots: \(af(k)\lt0\). Both \(\gt k\): \(D\ge0,af(k)\gt0,-\frac{b}{2a}\gt k\).</td></tr>
+          <tr><td class="leadcol">Special</td><td>\(a+b+c=0\Rightarrow\) root \(1\); reciprocal roots \(\Rightarrow a=c\); roots differ by \(d\Rightarrow D=a^2d^2\).</td></tr>
+          <tr><td class="leadcol">Common root</td><td>Subtract the equations; the difference is linear.</td></tr>
+          <tr><td class="leadcol">All \(x\)</td><td>\(ax^2+bx+c\gt0\iff a\gt0,\ D\lt0\).</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div>
+      <h3 style="margin-top:0">Complex Numbers</h3>
+      <table class="tight plain" style="margin-top:0">
+        <tbody>
+          <tr><td class="leadcol" style="width:30mm">Basics</td><td>\(z=x+iy\), \(\bar z=x-iy\), \(|z|^2=z\bar z\)</td></tr>
+          <tr><td class="leadcol">Division</td><td>\(\dfrac{z_1}{z_2}=\dfrac{z_1\bar z_2}{|z_2|^2}\)</td></tr>
+          <tr><td class="leadcol">Modulus</td><td>\(|z_1z_2|=|z_1||z_2|\); \(\bigl||z_1|-|z_2|\bigr|\le|z_1\pm z_2|\le|z_1|+|z_2|\)</td></tr>
+          <tr><td class="leadcol">Polar</td><td>\(z=re^{i\theta}\), \(r=|z|\), \(\theta=\arg z\in(-\pi,\pi]\)</td></tr>
+          <tr><td class="leadcol">De Moivre</td><td>\((\cos\theta+i\sin\theta)^n=\cos n\theta+i\sin n\theta\)</td></tr>
+          <tr><td class="leadcol">Loci</td><td>\(|z-a|=r\) circle; \(|z-a|=|z-b|\) bisector; \(\arg\frac{z-a}{z-b}=\theta\) arc</td></tr>
+          <tr><td class="leadcol">Rotation</td><td>Multiply by \(e^{i\theta}\); by \(i\) for \(90^\circ\) anticlockwise.</td></tr>
+          <tr><td class="leadcol">Unity</td><td>\(\omega^3=1,\ 1+\omega+\omega^2=0\); sum of all \(n\)-th roots \(=0\)</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <h3>Five sentences that unlock most questions</h3>
+  <ol class="small numberlist">
+    <li>Do I need the roots, or only their sum and product?</li>
+    <li>Is the boundary condition \(D\ge0\), \(f(k)\gt0\), or \(a f(k)\lt0\)?</li>
+    <li>Is the complex equation a distance, an angle, or a rotation?</li>
+    <li>Can the power be written in polar form and reduced modulo \(2\pi\)?</li>
+    <li>Does the answer have the shape the question asked for?</li>
+  </ol>
+
+  <div class="trap">
+    <div class="bt">The six conditions students forget</div>
+    <p style="margin-bottom:0">\(a\ne0\); \(D\ge0\) for &ldquo;real&rdquo;; vertex side for location; \(t\ge0\) after substitution; quadrant before \(\arg\); both orientations for an equilateral triangle.</p>
+  </div>
+
+  <div class="pf"><span><b>D</b> &middot; Recall sheet</span><span class="pn"></span></div>
+</section>
+
+<!-- ============================ 32 EXAM-DAY STRATEGY ============================ -->
+<section class="page" data-folio="D">
+  <div class="ph"><span>Part D &middot; Last-mile recall</span><span class="r">Exam-day strategy</span></div>
+
+  <div class="kicker">D &middot; Execution</div>
+  <h2><span class="num">D</span>How to spend the four minutes</h2>
+
+  <table class="tight">
+    <thead><tr><th style="width:24mm">Time</th><th>Action</th><th style="width:58mm">Why</th></tr></thead>
+    <tbody>
+      <tr><td class="leadcol">0:00&ndash;0:20</td><td>Underline what is asked: roots? count? range? locus? max?</td><td>The answer shape rules out half the options before any algebra.</td></tr>
+      <tr><td class="leadcol">0:20&ndash;0:50</td><td>Name the object: \(D\), \(S/P\), \(f(k)\), modulus, argument, rotation, \(\omega\).</td><td>The first line is the whole question; the rest is arithmetic.</td></tr>
+      <tr><td class="leadcol">0:50&ndash;2:30</td><td>Execute the shortest legal route. No expanding a high power; no solving for roots unless asked.</td><td>Most lost time is self-inflicted algebra.</td></tr>
+      <tr><td class="leadcol">2:30&ndash;3:20</td><td>Check the condition you were most likely to forget; test one boundary value.</td><td>Boundary tests catch almost every sign and endpoint error.</td></tr>
+      <tr><td class="leadcol">3:20&ndash;4:00</td><td>Match the answer shape; mark and move.</td><td>A blank is worse than a considered guess on an MCQ.</td></tr>
+    </tbody>
+  </table>
+
+  <h3>The ten traps, in the order they appear</h3>
+  <div class="grid2">
+    <ol class="small numberlist">
+      <li>Parameter multiplying \(x^2\): split \(a=0\).</li>
+      <li>&ldquo;Real&rdquo; vs &ldquo;distinct&rdquo;: \(D\ge0\) vs \(D\gt0\).</li>
+      <li>\(S\gt0,P\gt0\) without \(D\ge0\).</li>
+      <li>\(f(k)\gt0\) without the vertex.</li>
+      <li>Cancelling a factor and losing a root.</li>
+    </ol>
+    <ol class="small numberlist" start="6">
+      <li>\(t=|x|\) counted as one solution.</li>
+      <li>\(|z|^2\) written as \(z^2\).</li>
+      <li>\(\arg\) taken without a quadrant check.</li>
+      <li>Conjugate roots assumed with complex coefficients.</li>
+      <li>One orientation for a rotation or equilateral triangle.</li>
+    </ol>
+  </div>
+
+  <div class="box">
+    <div class="bt">Question-selection rule</div>
+    <p style="margin-bottom:0">In the first pass, take a quadratic/complex question only if the route is visible within 20 seconds. If not, mark it and return after the calculation questions. These chapters reward recognition; forcing a route under time pressure produces exactly the trap answer.</p>
+  </div>
+
+  <div class="note">
+    <b>Calculator discipline (numerical questions).</b> Keep exact values until the final step. For a count, re-read the word &ldquo;integral&rdquo;. For a range, check whether the endpoints are included. For a modulus, check the sign of the minimum when the origin lies inside the circle.
+  </div>
+
+  <div class="pf"><span><b>D</b> &middot; Exam-day strategy</span><span class="pn"></span></div>
+</section>
+
+<!-- ============================ 33 SOURCES ============================ -->
+<section class="page" data-folio="D">
+  <div class="ph"><span>Part D &middot; Last-mile recall</span><span class="r">Sources, scope and next steps</span></div>
+
+  <div class="kicker">D &middot; Provenance</div>
+  <h2><span class="num">D</span>Scope, sources and honest limits</h2>
+
+  <h3>What this workbook is built on</h3>
+  <table class="tight">
+    <thead><tr><th style="width:46mm">Layer</th><th>Basis</th></tr></thead>
+    <tbody>
+      <tr><td class="leadcol">Syllabus boundary</td><td>NTA JEE Main unit &ldquo;Complex Numbers and Quadratic Equations&rdquo;, plus the standard tools (modulus, argument, cube roots, rotation) used inside that unit.</td></tr>
+      <tr><td class="leadcol">Formula content</td><td>Standard higher-secondary algebra and complex-number theory; every result is stated with its validity condition.</td></tr>
+      <tr><td class="leadcol">Pattern mapping</td><td>Editorial analysis of publicly discussed JEE Main papers 2018&ndash;2025; frequency labels are ratings, not official counts.</td></tr>
+      <tr><td class="leadcol">Vault questions</td><td><b>Reconstructed models</b> of reported 2021&ndash;2025 questions: concept and answer faithful, wording adapted.</td></tr>
+      <tr><td class="leadcol">Answers</td><td>Independently checked by symbolic computation and by substitution into the original condition.</td></tr>
+    </tbody>
+  </table>
+
+  <h3>What is deliberately not included</h3>
+  <ul class="small">
+    <li><b>Full theory proofs.</b> This is a revision instrument, not a textbook. Proofs appear only where they produce a reusable one-liner.</li>
+    <li><b>Verbatim NTA questions.</b> The vault uses reconstructed models; disputed items should be checked against the official key.</li>
+    <li><b>Unrelated chapters.</b> Sequences, binomial, probability and calculus are outside this volume, even where a question borrows a quadratic.</li>
+    <li><b>Decimals.</b> Numerical answers are exact unless a question explicitly asks for an approximation.</li>
+  </ul>
+
+  <h3>If you have one week left</h3>
+  <table class="tight">
+    <thead><tr><th style="width:22mm">Day</th><th>Task</th><th style="width:44mm">Pass test</th></tr></thead>
+    <tbody>
+      <tr><td class="leadcol">1&ndash;2</td><td>Pages 06&ndash;13, then the quadratic vault (14&ndash;15).</td><td>10/12 vault, no formula sheet.</td></tr>
+      <tr><td class="leadcol">3&ndash;4</td><td>Pages 18&ndash;25, then the complex vault (26&ndash;27).</td><td>10/12 vault, loci under 30 seconds.</td></tr>
+      <tr><td class="leadcol">5</td><td>Mixed checkpoint (29&ndash;30), error log (34).</td><td>10/12 in 30 minutes.</td></tr>
+      <tr><td class="leadcol">6</td><td>Recall sheet (31) from a blank page.</td><td>Both tables reproduced in 8 minutes.</td></tr>
+      <tr><td class="leadcol">7</td><td>Only marked questions; no new material.</td><td>Every <b>X</b> becomes <b>G</b> or <b>S</b>.</td></tr>
+    </tbody>
+  </table>
+
+  <div class="trap">
+    <div class="bt">A note on the word &ldquo;PYQ&rdquo;</div>
+    <p style="margin-bottom:0">Year tags indicate the session whose pattern and concept the model reconstructs. They are study aids for recognition, not a claim of verbatim reproduction. If an official answer key contradicts a model, the official key wins; correct the model in the margin and move on.</p>
+  </div>
+
+  <div class="pf"><span><b>D</b> &middot; Sources</span><span class="pn"></span></div>
+</section>
+
+<!-- ============================ 34 SCORE LOG ============================ -->
+<section class="page" data-folio="D">
+  <div class="ph"><span>Part D &middot; Last-mile recall</span><span class="r">Score log and error record</span></div>
+
+  <div class="kicker">D &middot; Tracking</div>
+  <h2><span class="num">D</span>Score log &mdash; measure, don't guess</h2>
+
+  <p class="small">Fill one row after each set. A score without a time is not a score; a miss without a cause is not a diagnosis.</p>
+
+  <table class="tight">
+    <thead><tr><th style="width:19mm">Date</th><th style="width:38mm">Set</th><th class="c" style="width:13mm">Score</th><th class="c" style="width:15mm">Time</th><th>Missed question &rarr; cause</th><th style="width:25mm">Retest date</th></tr></thead>
+    <tbody>
+      <tr><td style="height:8mm"></td><td>A3 Level 1+2</td><td></td><td></td><td></td><td></td></tr>
+      <tr><td style="height:8mm"></td><td>A4 Level 3</td><td></td><td></td><td></td><td></td></tr>
+      <tr><td style="height:8mm"></td><td>A5 Vault</td><td></td><td></td><td></td><td></td></tr>
+      <tr><td style="height:8mm"></td><td>B3 Level 1+2</td><td></td><td></td><td></td><td></td></tr>
+      <tr><td style="height:8mm"></td><td>B4 Level 3</td><td></td><td></td><td></td><td></td></tr>
+      <tr><td style="height:8mm"></td><td>B5 Vault</td><td></td><td></td><td></td><td></td></tr>
+      <tr><td style="height:8mm"></td><td>Mixed checkpoint</td><td></td><td></td><td></td><td></td></tr>
+      <tr><td style="height:8mm"></td><td>Recall sheet</td><td></td><td></td><td></td><td></td></tr>
+    </tbody>
+  </table>
+
+  <h3>Error classification</h3>
+  <div class="grid3">
+    <div class="box" style="margin-top:0">
+      <div class="bt">Concept</div>
+      <p class="small" style="margin-bottom:0">I did not know the result or its condition. Fix: reread the relevant table, then state it aloud.</p>
+    </div>
+    <div class="box" style="margin-top:0">
+      <div class="bt">Application</div>
+      <p class="small" style="margin-bottom:0">I knew the result but chose the wrong route. Fix: write the recognition cue on the question.</p>
+    </div>
+    <div class="box" style="margin-top:0">
+      <div class="bt">Execution</div>
+      <p class="small" style="margin-bottom:0">Sign, arithmetic or endpoint slip. Fix: boundary test at the end of every question.</p>
+    </div>
+  </div>
+
+  <h3>My three recurring errors</h3>
+  <table class="tight">
+    <tbody>
+      <tr><td style="width:12mm" class="c">1</td><td style="height:8mm"></td></tr>
+      <tr><td class="c">2</td><td style="height:8mm"></td></tr>
+      <tr><td class="c">3</td><td style="height:8mm"></td></tr>
+    </tbody>
+  </table>
+
+  <div class="note">
+    <b>The only metric that matters:</b> the number of questions you can do correctly in under 90 seconds. Everything else &mdash; pages read, hours spent, solutions understood &mdash; is an input, not a result.
+  </div>
+
+  <div class="pf"><span><b>D</b> &middot; Score log</span><span class="pn"></span></div>
+</section>
+
+<!-- ============================ 35 NOTES GRID ============================ -->
+<section class="page" data-folio="D">
+  <div class="ph"><span>Part D &middot; Last-mile recall</span><span class="r">Blank working and notes</span></div>
+
+  <div class="kicker">D &middot; Workspace</div>
+  <h2><span class="num">D</span>Notes, retests, loose ends</h2>
+
+  <p class="small">Use this page for the three questions you marked <b>X</b> and the one route you keep forgetting. Write the condition, not the story.</p>
+
+  <div class="grid2">
+    <div class="box" style="margin-top:0;min-height:62mm">
+      <div class="bt">Quadratic &mdash; what I keep missing</div>
+    </div>
+    <div class="box" style="margin-top:0;min-height:62mm">
+      <div class="bt">Complex &mdash; what I keep missing</div>
+    </div>
+  </div>
+
+  <h3>Worked retest space</h3>
+  <table class="tight">
+    <tbody>
+      <tr><td style="height:30mm"></td></tr>
+      <tr><td style="height:30mm"></td></tr>
+      <tr><td style="height:30mm"></td></tr>
+      <tr><td style="height:30mm"></td></tr>
+    </tbody>
+  </table>
+
+  <div class="footer-note">When this page is full, stop adding notes. Rework the questions instead. A workbook is finished when the blank page is easy, not when the margins are full.</div>
+
+  <div class="pf"><span><b>D</b> &middot; Notes</span><span class="pn"></span></div>
+</section>
+
+<!-- ============================ 36 BACK COVER ============================ -->
+<section class="page cover" data-folio="D">
+  <div class="bigmark">&omega;</div>
+  <div class="cover-inner">
+    <div class="topline"><span>JEE Main Mathematics &middot; 2026 Edition</span><span>End matter</span></div>
+
+    <h1 style="font-size:34pt;margin-top:28mm">CONDITION<br>FIRST.<br><span class="amp">ALWAYS.</span></h1>
+
+    <div class="subtitle" style="max-width:140mm">Two chapters, one habit: before the algebra, name the condition. \(D\), \(S/P\), \(f(k)\), a distance, an angle, a rotation. The question is usually decided in the first line.</div>
+
+    <div class="rule" style="margin-top:10mm"></div>
+
+    <table class="tight plain" style="margin-top:2mm;font-size:8pt">
+      <tbody>
+        <tr><td class="leadcol" style="width:52mm">Quadratic Equations</td><td>Pages 05&ndash;16</td></tr>
+        <tr><td class="leadcol">Complex Numbers</td><td>Pages 17&ndash;28</td></tr>
+        <tr><td class="leadcol">Mixed checkpoint &amp; recall</td><td>Pages 29&ndash;36</td></tr>
+      </tbody>
+    </table>
+
+    <div class="box" style="margin-top:6mm">
+      <div class="bt">Final instruction</div>
+      <p style="margin-bottom:0">Close the workbook. On one blank sheet, write the two condition tables and the five locus translations. If you can do that in eight minutes, you are ready. If not, you know exactly which page to open.</p>
+    </div>
+
+    <div class="bottom">
+      <span>Built from the 16-page Concept-to-Question Workbook</span>
+      <span>36 pages &middot; 2026</span>
+    </div>
+  </div>
+</section>
+
+
+
+<script>
+window.addEventListener('load', function () {
+  renderMathInElement(document.body, {
+    delimiters: [
+      {left: '\\(', right: '\\)', display: false},
+      {left: '\\[', right: '\\]', display: true}
+    ],
+    throwOnError: false,
+    strict: false,
+    trust: false
+  });
+  var pages = document.querySelectorAll('.page');
+  var total = pages.length;
+  pages.forEach(function (p, i) {
+    var folio = p.getAttribute('data-folio') || '';
+    p.querySelectorAll('.pn').forEach(function (e) {
+      e.textContent = String(i + 1).padStart(2, '0') + ' / ' + total;
+    });
+  });
+  document.fonts.ready.then(function () { window.__ready = true; });
+});
+</script>
+</body>
+</html>

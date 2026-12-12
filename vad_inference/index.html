@@ -1,0 +1,281 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Browser VAD benchmark: Silero VAD, Chrome vs Firefox</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<style>
+  :root { --navy:#1f3a5f; --line:#c6cfdb; --bg:#f6f8fb; --warn:#8a5a00; --bad:#a12b2b; --ok:#1d6b3a; }
+  body { font:14px/1.45 system-ui, sans-serif; margin:0; color:#1b2430; background:#fff; }
+  header { background:var(--navy); color:#fff; padding:12px 20px; }
+  header h1 { margin:0; font-size:18px; } header small { opacity:.8; }
+  main { max-width:1180px; margin:0 auto; padding:16px 20px 60px; }
+  fieldset { border:1px solid var(--line); border-radius:6px; margin:0 0 14px; padding:10px 14px; background:var(--bg); }
+  legend { font-weight:600; color:var(--navy); padding:0 6px; }
+  label { margin-right:16px; white-space:nowrap; }
+  select, input[type=number] { padding:3px 6px; }
+  button { background:var(--navy); color:#fff; border:0; border-radius:4px; padding:7px 14px; cursor:pointer; font-size:14px; }
+  button.secondary { background:#fff; color:var(--navy); border:1px solid var(--navy); }
+  button:disabled { opacity:.45; cursor:default; }
+  table { border-collapse:collapse; width:100%; margin:6px 0 14px; font-size:13px; }
+  th, td { border:1px solid var(--line); padding:4px 7px; text-align:left; vertical-align:top; }
+  th { background:var(--navy); color:#fff; font-weight:600; }
+  tr:nth-child(even) td { background:#f6f8fb; }
+  td.n { text-align:right; font-variant-numeric:tabular-nums; }
+  #log { background:#0e1621; color:#cfe3ff; font:12px/1.4 ui-monospace, monospace; padding:8px 10px; height:150px; overflow:auto; border-radius:6px; white-space:pre-wrap; }
+  .tabs button { margin-right:4px; } .tabs { margin:10px 0; }
+  .note { color:#556; font-size:12px; } .warn { color:var(--warn); } .bad { color:var(--bad); } .ok { color:var(--ok); }
+  progress { width:320px; vertical-align:middle; }
+  #meter { display:inline-block; width:240px; height:14px; border:1px solid var(--line); vertical-align:middle; background:#fff; }
+  #meter i { display:block; height:100%; width:0; background:var(--ok); }
+  dialog { border:1px solid var(--navy); border-radius:8px; max-width:560px; }
+  .cards { display:flex; flex-wrap:wrap; gap:10px; margin:6px 0 12px; }
+  .card { border:1px solid var(--line); border-radius:6px; padding:8px 12px; min-width:150px; background:#fff; }
+  .card b { display:block; font-size:18px; color:var(--navy); } .card span { font-size:12px; color:#556; }
+</style>
+</head>
+<body>
+<header><h1>Browser VAD benchmark <small>Silero VAD on ONNX Runtime Web (WASM), Marimba-Bench digital injection</small></h1></header>
+<main>
+<div id="health" class="note">Checking assets...</div>
+
+<fieldset>
+  <legend>Benchmark settings</legend>
+  <label>Model <select id="model"><option value="silero" selected>Silero VAD (ONNX, WASM)</option></select></label>
+  <label>Mode <select id="mode"><option value="offline">Offline (as fast as possible)</option><option value="paced">Real-time paced (32 ms chunks)</option></select></label>
+  <label>Threads <select id="threads"><option>1</option><option>2</option><option>4</option></select></label>
+  <label>Passes <input id="passes" type="number" min="1" max="50" value="5" style="width:60px"></label>
+  <label>Rows <input id="rows" type="number" min="1" max="10" value="10" style="width:60px"></label>
+  <label><input id="ua" type="checkbox" checked> Chromium page-memory API</label>
+  <label id="manualWrap" hidden><input id="manual" type="checkbox" checked> Pause at memory checkpoints for manual entry (Firefox/Zen)</label>
+  <div style="margin-top:10px">
+    <button id="start">Start benchmark</button> <button id="abort" class="secondary" disabled>Abort</button>
+    <progress id="prog" value="0" max="1"></progress> <span id="progText" class="note"></span>
+  </div>
+  <div id="envLine" class="note" style="margin-top:8px"></div>
+</fieldset>
+
+<div id="log"></div>
+
+<div class="tabs">
+  <button data-tab="summary" class="secondary">Summary</button>
+  <button data-tab="recordings" class="secondary">Per recording</button>
+  <button data-tab="init" class="secondary">Initialization</button>
+  <button data-tab="memory" class="secondary">Memory and CPU</button>
+  <button data-tab="compare" class="secondary">Chrome vs Firefox</button>
+  <button data-tab="mic" class="secondary">Microphone path</button>
+  <span style="float:right"><button id="save" class="secondary" disabled>Save JSON to results/</button> <button id="download" class="secondary" disabled>Download JSON</button></span>
+</div>
+<div id="out"></div>
+</main>
+
+<dialog id="manualDlg">
+  <form method="dialog">
+    <h3 id="mdTitle"></h3>
+    <p class="note" id="mdHelp"></p>
+    <p><label>Source <select id="mdSource"></select></label></p>
+    <p><label>Memory (MB) <input id="mdValue" type="number" step="0.1" min="0"></label></p>
+    <p><button value="ok" id="mdOk">Record and continue</button> <button value="skip" class="secondary">Skip this checkpoint</button></p>
+  </form>
+</dialog>
+
+<script type="module">
+import * as B from "./bench.js";
+import * as R from "./report.js";
+
+const $ = (id) => document.getElementById(id);
+const deps = B.defaultDeps();
+let manifest = null, report = null, aborted = false, micCtl = null, view = "summary";
+const logEl = $("log");
+const log = (m) => { logEl.textContent += `[${(performance.now() / 1000).toFixed(1)}s] ${m}\n`; logEl.scrollTop = logEl.scrollHeight; };
+const esc = (s) => String(s ?? "").replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+const f = (v, d = 2) => R.num(v, d);
+const table = (head, rows) => `<table><tr>${head.map((h) => `<th>${esc(h)}</th>`).join("")}</tr>${rows.map((r) => `<tr>${r.map((c, i) => `<td class="${i && typeof c === "string" && /^-?[\d.,]+%?$/.test(c) ? "n" : ""}">${esc(c)}</td>`).join("")}</tr>`).join("")}</table>`;
+
+async function setup() {
+  manifest = await (await fetch("manifest.json", { cache: "no-store" })).json();
+  const h = await (await fetch("/api/health")).json();
+  $("health").innerHTML = h.ok ? `<span class="ok">Assets found.</span> Cross-origin isolation from server: ${h.isolation ? "on" : "off"}.`
+    : `<span class="bad">Missing assets: ${esc(h.missing.join(", "))}. Run <code>python fetch_assets.py</code> and reload.</span>`;
+  $("start").disabled = !h.ok;
+  const env = deps.environment();
+  $("envLine").textContent = `${env.browser.family} ${env.browser.version} | ${env.platform} | ${env.hardwareConcurrency} logical cores | crossOriginIsolated=${env.crossOriginIsolated} | WASM SIMD=${env.wasmSimd} | timer resolution ${env.timerResolutionMs.toFixed(3)} ms`;
+  $("manualWrap").hidden = !deps.probe.manualMode;
+  if (deps.probe.manualMode) log("This browser has no measureUserAgentSpecificMemory: manual process-memory entry is available.");
+  else if (!crossOriginIsolated) log("Not cross-origin isolated: Chromium page-memory API will report unsupported. Start server.py without --no-isolation.");
+  $("mode").onchange = () => { $("passes").value = $("mode").value === "paced" ? 1 : 5; };
+  document.querySelectorAll("[data-tab]").forEach((b) => (b.onclick = () => { view = b.dataset.tab; render(); }));
+  render();
+}
+
+function cfgFromUI() {
+  const u = (p) => new URL(p, location.href).href;
+  return {
+    mode: $("mode").value, threads: +$("threads").value, passes: +$("passes").value, maxRows: +$("rows").value,
+    uaMemory: $("ua").checked, manualPause: $("manual").checked, manifest,
+    ortUrl: u("vendor/ort/ort.wasm.min.mjs"), mjsUrl: u("vendor/ort/ort-wasm-simd-threaded.mjs"), wasmUrl: u("vendor/ort/ort-wasm-simd-threaded.wasm"),
+    modelUrl: u("models/silero_vad.onnx"), assetsManifestUrl: "assets_manifest.json",
+  };
+}
+
+function manualEntry(name, sources, prompt) {
+  return new Promise((resolve) => {
+    $("mdTitle").textContent = `Manual memory reading: ${name}`;
+    $("mdHelp").textContent = prompt || "Read the Memory value for this tab's content process now, then enter it. The benchmark is paused.";
+    $("mdSource").innerHTML = Object.entries(sources).map(([k, v]) => `<option value="${esc(v)}">${esc(v)}</option>`).join("");
+    $("mdValue").value = "";
+    const dlg = $("manualDlg");
+    dlg.onclose = () => resolve(dlg.returnValue === "ok" && $("mdValue").value !== "" ? { valueMB: +$("mdValue").value, source: $("mdSource").value } : null);
+    dlg.showModal();
+  });
+}
+
+$("start").onclick = async () => {
+  aborted = false; report = null; logEl.textContent = "";
+  $("start").disabled = true; $("abort").disabled = false; $("save").disabled = $("download").disabled = true;
+  try {
+    const cfg = cfgFromUI();
+    log(`mode=${cfg.mode} threads=${cfg.threads} passes=${cfg.passes} rows=${cfg.maxRows}`);
+    if (cfg.mode === "paced" && cfg.maxRows * 4 * cfg.passes > 600) log("note: paced mode runs in real time, this will take several minutes");
+    report = await B.runBenchmark(cfg, deps, {
+      log, aborted: () => aborted, manualEntry,
+      progress: (p) => { $("prog").max = p.total; $("prog").value = p.done; $("progText").textContent = p.phase === "dataset" ? `loading dataset ${p.done}/${p.total}` : `pass ${p.pass}/${p.passes}, recording ${p.done + 1}/${p.total}`; },
+    });
+    log("benchmark finished");
+    try { const s = await B.saveReport(report); log(`saved ${s.saved} (${s.bytes} bytes)`); } catch (e) { log(`auto-save failed: ${e.message}; use Download JSON`); }
+    $("save").disabled = $("download").disabled = false;
+    view = "summary";
+  } catch (e) { log(`ERROR: ${e.message}`); console.error(e); }
+  $("start").disabled = false; $("abort").disabled = true; $("prog").value = 0; $("progText").textContent = "";
+  render();
+};
+$("abort").onclick = () => { aborted = true; log("abort requested"); };
+$("save").onclick = async () => { try { const s = await B.saveReport(report); log(`saved ${s.saved}`); } catch (e) { log(e.message); } };
+$("download").onclick = () => {
+  const a = document.createElement("a");
+  a.href = URL.createObjectURL(new Blob([JSON.stringify(report, null, 2)], { type: "application/json" }));
+  a.download = B.reportFileName(report); a.click();
+};
+
+/* ---------- views ---------- */
+function render() {
+  document.querySelectorAll("[data-tab]").forEach((b) => (b.style.background = b.dataset.tab === view ? "#dce6f2" : ""));
+  const out = $("out");
+  if (view === "compare") return renderCompare(out);
+  if (view === "mic") return renderMic(out);
+  if (!report) { out.innerHTML = `<p class="note">No run yet. Choose a mode and press Start. The dataset is fetched automatically from Hugging Face and nothing is played or recorded.</p>`; return; }
+  ({ summary: renderSummary, recordings: renderRecordings, init: renderInit, memory: renderMemory })[view](out);
+}
+
+function renderSummary(out) {
+  const a = report.aggregate, p = a.performance, acc = a.accuracy, r = acc.pooledRates, e = report.environment.browser;
+  const card = (v, l) => `<div class="card"><b>${v}</b><span>${l}</span></div>`;
+  out.innerHTML = `<h3>${esc(e.family)} ${esc(e.version)}, ${esc(report.config.mode)} mode, ORT ${esc(report.assets.onnxruntimeWebVersion)}, ${esc(report.config.executionProvider)}, ${report.config.threads} thread(s)</h3>
+  <div class="cards">
+    ${card(f(p.chunkInferenceMs.mean, 3) + " ms", "mean chunk inference")}${card(f(p.chunkInferenceMs.p95, 3) + " ms", "p95 chunk inference")}
+    ${card(f(p.rtfInference, 4), "RTF, inference only")}${card(f(p.rtf, 4), "RTF, wall / audio")}${card(f(p.throughputChunksPerS, 0), "chunks / s")}
+    ${card(R.pct(r.f1), "F1")}${card(R.pct(r.precision), "precision")}${card(R.pct(r.recall), "recall")}
+    ${report.config.mode === "paced" ? card(a.realtime.missedDeadlines + " / " + p.chunks, "missed deadlines") + card(f(a.realtime.chunkLatencyMs.p95, 2) + " ms", "p95 chunk latency") : ""}
+  </div>
+  <p class="note">${esc(p.rtfNote)}</p>
+  <h4>Accuracy (pooled over ${a.recordings} recordings, versus the Python reference)</h4>
+  ${table(["", "TP", "FP", "TN", "FN", "Precision", "Recall", "F1", "Accuracy", "FPR", "FNR"], [
+    ["Browser (" + e.family + ")", ...["tp", "fp", "tn", "fn"].map((k) => acc.pooledCounts[k]), ...["precision", "recall", "f1", "accuracy", "falsePositiveRate", "falseNegativeRate"].map((k) => R.pct(r[k]))],
+    ["Python reference", ...["tp", "fp", "tn", "fn"].map((k) => acc.pythonReferencePooled[k]), ...["precision", "recall", "f1", "accuracy", "falsePositiveRate", "falseNegativeRate"].map((k) => R.pct(acc.pythonReferenceRates[k]))],
+    ["Difference (counts)", ...["tp", "fp", "tn", "fn"].map((k) => acc.deltaVsPython[k]), "", "", "", "", "", ""],
+  ])}
+  <h4>Performance</h4>
+  ${table(["Metric", "Value"], [
+    ["Chunk inference min / mean / median / p95 / max (ms)", [p.chunkInferenceMs.min, p.chunkInferenceMs.mean, p.chunkInferenceMs.median, p.chunkInferenceMs.p95, p.chunkInferenceMs.max].map((v) => f(v, 3)).join(" / ")],
+    ["Total audio / wall time (ms)", `${f(p.totalAudioMs, 0)} / ${f(p.totalWallMs, 0)}`], ["Python reference RTF", f(p.pythonReferenceRtf, 4)],
+    ["Audio seconds processed per second", f(p.audioSecondsPerSecond, 1)], ["Worker busy fraction (duty-cycle proxy)", R.pct(p.workerBusyFraction)],
+    ["Chunk generation, main thread, total (ms)", f(p.chunkGenerationMsTotal, 2)],
+    ...(report.config.mode === "paced" ? [["Queue delay mean / p95 / max (ms)", [a.realtime.queueDelayMs.mean, a.realtime.queueDelayMs.p95, a.realtime.queueDelayMs.max].map((v) => f(v, 3)).join(" / ")], ["Max backlog (chunks)", a.realtime.maxBacklogChunks], ["Send jitter p95 / max (ms)", `${f(a.realtime.sendJitterMs.p95, 2)} / ${f(a.realtime.sendJitterMs.max, 2)}`]] : []),
+  ])}
+  <p class="note">${report.unsupported.length ? "Not measurable here: " + esc(report.unsupported.join(" | ")) : "All requested measurements were available."}</p>`;
+}
+
+function renderRecordings(out) {
+  out.innerHTML = table(["#", "Recording", "Audio (s)", "Source Hz", "TP", "FP", "TN", "FN", "F1", "AUROC", "Python F1", "dTP/dFP/dTN/dFN", "Mean inf (ms)", "RTF inf", "Missed", "Input hash ok"],
+    report.recordings.map((r) => { const t = r.passes[0]; return [r.n, r.id, f(r.audioSec, 2), r.source.sampleRate, r.counts.tp, r.counts.fp, r.counts.tn, r.counts.fn, R.pct(r.rates.f1), f(r.auroc, 4), r.python ? R.pct(r.python.rates.f1) : "n/a", r.python ? ["tp", "fp", "tn", "fn"].map((k) => r.python.delta[k]).join("/") : "n/a", f(t.inferenceMs.mean, 3), f(t.rtfInference, 4), t.missedDeadlines ?? "n/a", r.idMatchesManifest ? "id ok, " + r.pcmSha256.slice(0, 8) : "ID MISMATCH"]; }))
+    + `<h4>Dataset loading per recording (ms)</h4>` + table(["#", "Rows API", "WAV fetch", "Decode", "Resample", "SHA-256", "WAV bytes", "Frames", "Hop (s)", "Speech fraction"],
+    report.recordings.map((r) => [r.n, f(r.load.rowsApiMs, 1), f(r.load.wavFetchMs, 1), f(r.load.decodeMs, 2), f(r.load.resampleMs, 2), f(r.load.hashMs, 2), r.source.wavBytes, r.frames, f(r.hopSec, 4), R.pct(r.truthSpeechFraction, 1)]));
+}
+
+function renderInit(out) {
+  const i = report.initialization;
+  out.innerHTML = table(["Stage", "ms", "Note"], [
+    ["Worker start + clock calibration", f(i.workerStartupMs), `offset ${f(i.clockCalibration.offsetMs, 3)} ms, uncertainty +/-${f(i.clockCalibration.uncertaintyMs, 3)} ms`],
+    ["Runtime initialization (import ONNX Runtime Web)", f(i.runtimeInitializationMs), "worker-side import() of ort.wasm.min.mjs"],
+    ["WASM retrieval", f(i.wasmRetrievalMs), `${i.wasmBytes} bytes`], ["Model retrieval", f(i.modelRetrievalMs), `${i.modelBytes} bytes`],
+    ["Session creation (model loading)", f(i.sessionCreationMs), "includes WASM instantiation on first use"],
+    ["WASM initialization estimate", f(i.wasmInstantiationEstimateMs), "derived: first session minus second session"],
+    ["Session creation without WASM startup", f(i.sessionCreationExcludingWasmMs), "second session, run after the model checkpoint"],
+    ["Warm-up (1 s of silence)", f(i.warmupMs), ""], ["Total initialization", f(i.totalInitializationMs), i.totalInitializationNote],
+  ]) + `<p class="note">Inputs: ${esc((i.inputNames || []).join(", "))}. Outputs: ${esc((i.outputNames || []).join(", "))}. Assets: ORT ${esc(report.assets.onnxruntimeWebVersion)}, Silero ${esc(report.assets.silero ? report.assets.silero.version : "n/a")}.</p>`;
+}
+
+function renderMemory(out) {
+  const cps = report.memory.checkpoints, m = (cp, k) => cp.metrics[k];
+  const val = (x) => (x.status === "measured" ? f(x.bytes / 1048576, 1) : x.status === "provided" ? f(x.valueMB, 1) : x.status);
+  const d = report.memory.derived, pk = report.memory.peakInference;
+  out.innerHTML = `<h4>Memory checkpoints (MB)</h4>` + table(["Checkpoint", "Page memory (Chromium API)", "Main JS heap", "Worker JS heap", "Manual process memory"],
+    cps.map((cp) => [cp.name, val(m(cp, "ua_specific_memory")), val(m(cp, "js_heap_main")), val(m(cp, "js_heap_worker")), val(m(cp, "manual_process_memory"))]))
+    + `<h4>Separated estimates (MB)</h4>` + table(["Quantity", "Page memory", "Main heap", "Worker heap"], [
+      ["Runtime initialization", ...["ua_specific_memory", "js_heap_main", "js_heap_worker"].map((k) => R.mb(d[k].runtimeInitBytes))],
+      ["Model loading", ...["ua_specific_memory", "js_heap_main", "js_heap_worker"].map((k) => R.mb(d[k].modelLoadingBytes))],
+      ["Dataset decoding (measured delta)", ...["ua_specific_memory", "js_heap_main", "js_heap_worker"].map((k) => R.mb(d[k].datasetDecodingBytes))],
+      ["Inference (delta after dataset)", ...["ua_specific_memory", "js_heap_main", "js_heap_worker"].map((k) => R.mb(d[k].inferenceBytes))],
+      ["Retained after test (vs baseline)", ...["ua_specific_memory", "js_heap_main", "js_heap_worker"].map((k) => R.mb(d[k].retainedAfterTestBytes))],
+      ["Dataset buffers, exact (PCM + labels)", R.mb(report.memory.datasetBuffers.retainedBytes, 2), "", ""],
+    ])
+    + `<p>Peak inference: page memory ${pk.ua.peakBytes === null ? esc(pk.ua.status + (pk.ua.reason ? " (" + pk.ua.reason + ")" : "")) : R.mb(pk.ua.peakBytes) + " MB"}; main JS heap ${pk.mainJsHeap.peakBytes === null ? esc(pk.mainJsHeap.status) : R.mb(pk.mainJsHeap.peakBytes) + " MB"}.</p>`
+    + `<h4>CPU and main-thread blocking</h4>` + table(["Metric", "Value"], [
+      ["OS CPU utilisation", report.cpu.osCpuUtilisation.status + ": " + report.cpu.osCpuUtilisation.reason],
+      ["Worker busy fraction (proxy)", R.pct(report.cpu.workerBusyFraction.value)],
+      ["Main-thread lag during inference, mean / p95 / max (ms)", report.cpu.mainThreadLagInference.mean === undefined ? "n/a" : [report.cpu.mainThreadLagInference.mean, report.cpu.mainThreadLagInference.p95, report.cpu.mainThreadLagInference.max].map((v) => f(v, 2)).join(" / ")],
+      ["Main-thread lag during dataset loading, max (ms)", f(report.cpu.mainThreadLagDataset.max, 2)],
+      ["Long tasks (over 50 ms)", report.cpu.longTasks.status === "measured" ? `${report.cpu.longTasks.count} tasks, max ${f(report.cpu.longTasks.maxMs, 1)} ms` : "unsupported in this browser"],
+      ["Background tab", report.cpu.backgroundTab.note],
+    ])
+    + `<h4>What each memory metric means</h4>` + table(["Metric", "Definition"], Object.entries(report.memory.definitions));
+}
+
+async function renderCompare(out) {
+  out.innerHTML = `<p><button id="loadSaved" class="secondary">Load saved reports from results/</button> <label>or choose JSON files <input id="files" type="file" accept=".json" multiple></label> <label>Mode <select id="cmode"><option>offline</option><option>paced</option></select></label></p><div id="cmp"></div>`;
+  let reports = report ? [report] : [];
+  const draw = () => {
+    const c = R.compareReports(reports, $("cmode").value);
+    if (c.status !== "ok") { $("cmp").innerHTML = `<p class="warn">Need one ${esc($("cmode").value)} run in each browser. Found: ${esc(c.have.join(", ") || "none")}. Run the benchmark in the other browser (same mode), then load reports.</p>`; return; }
+    $("cmp").innerHTML = `<p class="note">Latest runs: Chromium ${esc(c.chromeRunAt)}, Firefox ${esc(c.firefoxRunAt)}</p>`
+      + table(["Metric", "Chromium", "Firefox"], c.rows.map(([k, a, b]) => [k, typeof a === "number" ? f(a, Math.abs(a) < 10 && !Number.isInteger(a) ? 4 : 2) : a ?? "n/a", typeof b === "number" ? f(b, Math.abs(b) < 10 && !Number.isInteger(b) ? 4 : 2) : b ?? "n/a"]))
+      + `<h4>Same-input and same-configuration check</h4>` + table(["Check", "Result"], [["Identical PCM hashes and recording IDs", c.identity.identicalPcmAndIds], ["Identical Silero model SHA-256", c.identity.identicalModelSha256], ["Identical VAD settings", c.identity.identicalVadConfig], ["Identical ONNX Runtime Web version", c.identity.identicalOrtVersion], ["Max absolute probability difference between browsers", c.identity.maxAbsProbabilityDifference === null ? "n/a" : c.identity.maxAbsProbabilityDifference.toExponential(2)]].map(([a, b]) => [a, String(b)]))
+      + `<h4>Per recording</h4>` + table(["#", "Recording", "F1 Chromium", "F1 Firefox", "Mean inference Chromium (ms)", "Mean inference Firefox (ms)"], c.perRecording.map((r) => [r.n, r.id, R.pct(r.chromeF1), R.pct(r.firefoxF1), f(r.chromeMeanInferMs, 3), f(r.firefoxMeanInferMs, 3)]));
+  };
+  $("cmode").onchange = draw; draw();
+  $("loadSaved").onclick = async () => {
+    const list = (await (await fetch("/api/reports")).json()).reports;
+    reports = report ? [report] : [];
+    for (const it of list) { try { reports.push(await (await fetch("results/" + it.name, { cache: "no-store" })).json()); } catch (e) { log(`could not read ${it.name}`); } }
+    log(`loaded ${list.length} saved report(s)`); draw();
+  };
+  $("files").onchange = async (e) => { for (const file of e.target.files) { try { reports.push(JSON.parse(await file.text())); } catch { log(`${file.name} is not valid JSON`); } } draw(); };
+}
+
+function renderMic(out) {
+  out.innerHTML = `<p>Production path: microphone, AudioWorklet, shared preprocessing, the same VAD worker. This is a live check, not part of the dataset benchmark.</p>
+  <p><button id="micStart">Start microphone</button> <button id="micStop" class="secondary" disabled>Stop</button> <span id="meter"><i></i></span> <span id="micState" class="note"></span></p><pre id="micRes"></pre>`;
+  $("micStart").onclick = async () => {
+    $("micStart").disabled = true; $("micState").textContent = "initialising...";
+    try {
+      micCtl = await B.runMicDemo(cfgFromUI(), deps, { onProb: (p) => { $("meter").firstElementChild.style.width = Math.round(p * 100) + "%"; }, onStatus: (s) => ($("micState").textContent = s) });
+      $("micStop").disabled = false;
+    } catch (e) { $("micState").textContent = "failed: " + e.message; $("micStart").disabled = false; }
+  };
+  $("micStop").onclick = async () => { $("micStop").disabled = true; const r = await micCtl.stop(); micCtl = null; $("micRes").textContent = JSON.stringify(r, null, 2); $("micStart").disabled = false; $("micState").textContent = "stopped"; };
+}
+
+setup().catch((e) => { $("health").innerHTML = `<span class="bad">Setup failed: ${esc(e.message)}</span>`; });
+</script>
+</body>
+</html>

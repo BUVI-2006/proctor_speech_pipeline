@@ -1,0 +1,362 @@
+<!-- ============================ 17 PART B DIVIDER ============================ -->
+<section class="page divider" data-folio="B">
+  <div class="divider-inner">
+    <div class="partno">Part B &middot; Pages 17&ndash;28</div>
+    <h1>Complex<br>Numbers</h1>
+    <div class="tagline">A complex number is a point and an arrow. The modulus is distance, the argument is direction, and multiplication is rotation plus scaling. Almost every JEE Main question is one of those three sentences.</div>
+    <div class="bigrule"></div>
+
+    <table class="route">
+      <tbody>
+        <tr><td>B1.1</td><td>Algebra, conjugate, modulus, square root, complex quadratics</td><td>p. 18</td></tr>
+        <tr><td>B1.2</td><td>Argument, polar form, De Moivre, powers and roots</td><td>p. 19</td></tr>
+        <tr><td>B1.3</td><td>Argand geometry, loci, rotation, triangles</td><td>p. 20</td></tr>
+        <tr><td>B1.4</td><td>Roots of unity, special powers, max-min, standard results</td><td>p. 21</td></tr>
+        <tr><td>B2</td><td>Top five PYQ themes; shortcuts and traps</td><td>p. 22</td></tr>
+        <tr><td>B3&ndash;B4</td><td>Levels 1, 2 and 3 with fastest-route solutions</td><td>p. 24</td></tr>
+        <tr><td>B5</td><td>PYQ Vault 2021&ndash;2025 (12 questions)</td><td>p. 26</td></tr>
+        <tr><td>B6</td><td>Error control, self-test, final checks</td><td>p. 28</td></tr>
+      </tbody>
+    </table>
+
+    <div class="grid3" style="margin-top:9mm">
+      <div><div class="kicker" style="margin-bottom:.5mm">Coverage</div><div style="font-size:15pt;font-weight:700">16</div><div class="tiny muted">result groups</div></div>
+      <div><div class="kicker" style="margin-bottom:.5mm">Practice</div><div style="font-size:15pt;font-weight:700">9 + 12</div><div class="tiny muted">model + vault questions</div></div>
+      <div><div class="kicker" style="margin-bottom:.5mm">Target</div><div style="font-size:15pt;font-weight:700">45 sec</div><div class="tiny muted">to translate a locus</div></div>
+    </div>
+
+    <div class="bottom">
+      <b>The one-line big idea:</b> \(z=x+iy\leftrightarrow(x,y)\). Distance is \(|z_1-z_2|\); angle is \(\arg\frac{z_2-z_1}{z_3-z_1}\); rotation is multiplication by \(e^{i\theta}\).
+    </div>
+  </div>
+</section>
+
+<!-- ============================ 18 B1.1 ============================ -->
+<section class="page" data-folio="B1.1">
+  <div class="ph"><span>Part B &middot; Complex Numbers</span><span class="r">B1.1 &middot; Algebra, conjugate, modulus</span></div>
+
+  <div class="kicker">B1 &middot; Concept compression</div>
+  <h2><span class="num">B1.1</span>Algebra, conjugate and modulus</h2>
+
+  <h3>1 &middot; The object and its arithmetic</h3>
+  <table class="tight">
+    <thead><tr><th style="width:37mm">Object</th><th>Result</th><th style="width:47mm">Immediate use</th></tr></thead>
+    <tbody>
+      <tr><td class="leadcol">Form</td><td>\(z=x+iy,\ x,y\in\mathbb{R},\ i^2=-1\)</td><td>\(\operatorname{Re}z=x,\ \operatorname{Im}z=y\) (both real).</td></tr>
+      <tr><td class="leadcol">Equality</td><td>\(x_1+iy_1=x_2+iy_2\iff x_1=x_2,\ y_1=y_2\)</td><td>One complex equation = two real equations.</td></tr>
+      <tr><td class="leadcol">Powers of \(i\)</td><td>\(i^2=-1,\ i^3=-i,\ i^4=1;\quad i^{4k+r}=i^r\)</td><td>Reduce the exponent mod 4 immediately.</td></tr>
+      <tr><td class="leadcol">Product</td><td>\((x_1+iy_1)(x_2+iy_2)=(x_1x_2-y_1y_2)+i(x_1y_2+x_2y_1)\)</td><td>Ordinary expansion with \(i^2=-1\).</td></tr>
+      <tr><td class="leadcol">Division</td><td>\(\dfrac{z_1}{z_2}=\dfrac{z_1\overline{z_2}}{|z_2|^2}\quad(z_2\ne0)\)</td><td>Realise the denominator; never divide by \(i\) blindly.</td></tr>
+      <tr><td class="leadcol">Useful quotients</td><td>\(\dfrac{1+i}{1-i}=i,\quad \dfrac{1-i}{1+i}=-i,\quad \dfrac{1}{i}=-i\)</td><td>Convert powers to powers of \(i\).</td></tr>
+    </tbody>
+  </table>
+
+  <h3>2 &middot; Conjugate &mdash; reflection in the real axis</h3>
+  <div class="grid2" style="align-items:start">
+    <div>
+      <table class="tight plain" style="margin-top:0">
+        <tbody>
+          <tr><td class="leadcol" style="width:34mm">\(\bar z\)</td><td>\(x-iy\)</td></tr>
+          <tr><td class="leadcol">Sum / difference</td><td>\(z+\bar z=2x=2\operatorname{Re}z\)<br>\(z-\bar z=2iy=2i\operatorname{Im}z\)</td></tr>
+          <tr><td class="leadcol">Product</td><td>\(z\bar z=x^2+y^2=|z|^2\)</td></tr>
+          <tr><td class="leadcol">Operations</td><td>\(\overline{z_1\pm z_2}=\bar z_1\pm\bar z_2\), \(\overline{z_1z_2}=\bar z_1\bar z_2\), \(\overline{(z_1/z_2)}=\bar z_1/\bar z_2\)</td></tr>
+          <tr><td class="leadcol">Reality tests</td><td>\(z=\bar z\iff z\in\mathbb{R}\)<br>\(z=-\bar z\iff z\) is purely imaginary (or \(0\))</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="box" style="margin-top:0">
+      <div class="bt">The two-line proof habit</div>
+      <p class="small" style="margin-bottom:0">To prove a number is real, show it equals its conjugate. To prove it is purely imaginary, show \(z+\bar z=0\). This avoids writing \(x+iy\) and is usually the intended route.</p>
+    </div>
+  </div>
+
+  <h3>3 &middot; Modulus &mdash; distance from the origin</h3>
+  <table class="tight">
+    <thead><tr><th style="width:46mm">Identity</th><th>Form</th><th style="width:46mm">Equality / note</th></tr></thead>
+    <tbody>
+      <tr><td class="leadcol">Definition</td><td>\(|z|=\sqrt{x^2+y^2},\quad |z|^2=z\bar z\)</td><td>Use \(|z|^2\), not \(|z|\), to avoid roots.</td></tr>
+      <tr><td class="leadcol">Multiplicative</td><td>\(|z_1z_2|=|z_1||z_2|,\quad |z_1/z_2|=|z_1|/|z_2|\)</td><td>\(|z^n|=|z|^n\).</td></tr>
+      <tr><td class="leadcol">Triangle inequality</td><td>\(|z_1+z_2|\le|z_1|+|z_2|\)</td><td>Equality \(\iff z_1,z_2\) same direction, i.e. \(z_1/z_2\ge0\) real.</td></tr>
+      <tr><td class="leadcol">Reverse inequality</td><td>\(|z_1-z_2|\ge\bigl||z_1|-|z_2|\bigr|\)</td><td>Equality when same direction; also \(|z_1+z_2|\ge\bigl||z_1|-|z_2|\bigr|\).</td></tr>
+      <tr><td class="leadcol">Parallelogram</td><td>\(|z_1+z_2|^2+|z_1-z_2|^2=2(|z_1|^2+|z_2|^2)\)</td><td>Sum of squares of diagonals.</td></tr>
+      <tr><td class="leadcol">Expansion</td><td>\(|z_1+z_2|^2=|z_1|^2+|z_2|^2+2\operatorname{Re}(z_1\bar z_2)\)</td><td>Equality in triangle inequality when cross term is \(2|z_1||z_2|\).</td></tr>
+    </tbody>
+  </table>
+
+  <div class="grid2" style="align-items:start">
+    <div>
+      <h3>4 &middot; Square root of \(a+ib\)</h3>
+      <p class="small">For \(b\ne0\),</p>
+      \[\sqrt{a+ib}=\pm\left(\sqrt{\frac{|z|+a}{2}}+i\,\operatorname{sgn}(b)\sqrt{\frac{|z|-a}{2}}\right)\]
+      <p class="small" style="margin-bottom:0">where \(|z|=\sqrt{a^2+b^2}\). If \(b=0\) and \(a\lt0\), the roots are \(\pm i\sqrt{|a|}\); if \(a\ge0\), they are \(\pm\sqrt a\).</p>
+    </div>
+    <div>
+      <h3>5 &middot; Complex quadratic</h3>
+      <p class="small">For \(az^2+bz+c=0\) with \(a\ne0\) (coefficients may be complex), the roots are still</p>
+      \[z=\frac{-b\pm\sqrt{b^2-4ac}}{2a},\]
+      <p class="small" style="margin-bottom:0">and \(S=-b/a,\ P=c/a\) still hold. But the <b>conjugate-root theorem needs real coefficients</b>.</p>
+    </div>
+  </div>
+
+  <div class="trap">
+    <div class="bt">Trap &mdash; \(|z|^2\ne z^2\)</div>
+    <p style="margin-bottom:0">\(|z|^2=z\bar z\) is real and non-negative; \(z^2\) is complex. For \(z=1+i\), \(|z|^2=2\) but \(z^2=2i\). Also \(\sqrt{z^2}=|z|\) is false in general; \(\sqrt{z\bar z}=|z|\) is true.</p>
+  </div>
+
+  <div class="pf"><span><b>B1.1</b> &middot; Concept compression</span><span class="pn"></span></div>
+</section>
+
+<!-- ============================ 19 B1.2 ============================ -->
+<section class="page" data-folio="B1.2">
+  <div class="ph"><span>Part B &middot; Complex Numbers</span><span class="r">B1.2 &middot; Argument, polar, De Moivre</span></div>
+
+  <div class="kicker">B1 &middot; Concept compression</div>
+  <h2><span class="num">B1.2</span>Argument, polar form and De Moivre</h2>
+
+  <h3>1 &middot; Argument &mdash; direction, with a quadrant check</h3>
+  <table class="tight">
+    <thead><tr><th style="width:40mm">Location of \(z=x+iy\)</th><th>Principal argument \(\theta\in(-\pi,\pi]\)</th><th style="width:38mm">Example</th></tr></thead>
+    <tbody>
+      <tr><td class="leadcol">\(x\gt0\) (Q I / IV)</td><td>\(\theta=\tan^{-1}(y/x)\)</td><td>\(1-i:\ -\pi/4\)</td></tr>
+      <tr><td class="leadcol">\(x\lt0,\ y\ge0\) (Q II)</td><td>\(\theta=\pi-\tan^{-1}\bigl(|y/x|\bigr)\)</td><td>\(-1+i:\ 3\pi/4\)</td></tr>
+      <tr><td class="leadcol">\(x\lt0,\ y\lt0\) (Q III)</td><td>\(\theta=-\pi+\tan^{-1}\bigl(|y/x|\bigr)\)</td><td>\(-1-i:\ -3\pi/4\)</td></tr>
+      <tr><td class="leadcol">\(x=0,\ y\gt0\)</td><td>\(\pi/2\)</td><td>\(i:\ \pi/2\)</td></tr>
+      <tr><td class="leadcol">\(x=0,\ y\lt0\)</td><td>\(-\pi/2\)</td><td>\(-i:\ -\pi/2\)</td></tr>
+      <tr><td class="leadcol">Negative real axis</td><td>\(\pi\) (principal value, not \(-\pi\))</td><td>\(-1:\ \pi\)</td></tr>
+    </tbody>
+  </table>
+
+  <div class="grid2" style="align-items:start">
+    <div>
+      <h3>2 &middot; Argument identities</h3>
+      <table class="tight plain" style="margin-top:0">
+        <tbody>
+          <tr><td class="leadcol" style="width:36mm">Product</td><td>\(\arg(z_1z_2)=\arg z_1+\arg z_2\pmod{2\pi}\)</td></tr>
+          <tr><td class="leadcol">Quotient</td><td>\(\arg(z_1/z_2)=\arg z_1-\arg z_2\pmod{2\pi}\)</td></tr>
+          <tr><td class="leadcol">Conjugate</td><td>\(\arg\bar z=-\arg z\)</td></tr>
+          <tr><td class="leadcol">Negative</td><td>\(\arg(-z)=\arg z\pm\pi\)</td></tr>
+          <tr><td class="leadcol">Power</td><td>\(\arg(z^n)=n\arg z\pmod{2\pi}\)</td></tr>
+          <tr><td class="leadcol">Inverse</td><td>\(\arg(1/z)=-\arg z\)</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div>
+      <h3>3 &middot; Polar and Euler form</h3>
+      <p class="small">\(z=r(\cos\theta+i\sin\theta)=re^{i\theta}\), where \(r=|z|\) and \(\theta=\arg z\). Multiplication multiplies moduli and adds arguments; division divides moduli and subtracts arguments. Multiplication by \(e^{i\alpha}\) rotates \(z\) counter-clockwise through \(\alpha\) about the origin.</p>
+      <p class="small" style="margin-bottom:0">Euler: \(e^{i\theta}=\cos\theta+i\sin\theta\), \(e^{i\pi}=-1\), \(e^{2\pi i}=1\).</p>
+    </div>
+  </div>
+
+  <h3>4 &middot; De Moivre, powers and roots</h3>
+  <div class="grid2" style="align-items:start">
+    <div>
+      <p class="small">For integer \(n\),</p>
+      \[(\cos\theta+i\sin\theta)^n=\cos n\theta+i\sin n\theta.\]
+      <p class="small">For a rational power, take the principal value first, then list the branches. For \(z^n=\alpha=re^{i\theta}\), the \(n\) roots are</p>
+      \[z_k=r^{1/n}\exp\!\left(i\,\frac{\theta+2k\pi}{n}\right),\quad k=0,1,\dots,n-1.\]
+      <p class="small" style="margin-bottom:0">They are equally spaced on the circle \(|z|=r^{1/n}\), forming a regular \(n\)-gon.</p>
+    </div>
+    <div class="box" style="margin-top:0">
+      <div class="bt">Values worth recognising instantly</div>
+      <table class="tight plain" style="margin:0;font-size:7.3pt">
+        <tbody>
+          <tr><td>\(1+i\)</td><td>\(\sqrt2\,e^{i\pi/4}\)</td><td>\(-1+i\sqrt3\)</td><td>\(2e^{2\pi i/3}\)</td></tr>
+          <tr><td>\(1-i\)</td><td>\(\sqrt2\,e^{-i\pi/4}\)</td><td>\(1+i\sqrt3\)</td><td>\(2e^{i\pi/3}\)</td></tr>
+          <tr><td>\(-1+i\)</td><td>\(\sqrt2\,e^{3\pi i/4}\)</td><td>\(-1-i\sqrt3\)</td><td>\(2e^{-2\pi i/3}\)</td></tr>
+          <tr><td>\(i\)</td><td>\(e^{i\pi/2}\)</td><td>\(-i\)</td><td>\(e^{-i\pi/2}\)</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <h3>5 &middot; Powers that recur</h3>
+  <table class="tight">
+    <thead><tr><th style="width:42mm">Base</th><th>Closed form</th><th style="width:48mm">Use</th></tr></thead>
+    <tbody>
+      <tr><td class="leadcol">\((1+i)^n\)</td><td>\(2^{n/2}\bigl(\cos\frac{n\pi}{4}+i\sin\frac{n\pi}{4}\bigr)\)</td><td>\((1+i)^2=2i,\ (1+i)^4=-4,\ (1+i)^8=16\).</td></tr>
+      <tr><td class="leadcol">\((1-i)^n\)</td><td>\(2^{n/2}\bigl(\cos\frac{n\pi}{4}-i\sin\frac{n\pi}{4}\bigr)\)</td><td>Conjugate of the previous row.</td></tr>
+      <tr><td class="leadcol">\((\sqrt3+i)^n\)</td><td>\(2^n e^{in\pi/6}\)</td><td>Real when \(n\) is a multiple of \(6\).</td></tr>
+      <tr><td class="leadcol">\((1+i\sqrt3)^n\)</td><td>\(2^n e^{in\pi/3}\)</td><td>Real when \(n\) is a multiple of \(3\).</td></tr>
+      <tr><td class="leadcol">\(\left(\frac{1+i}{1-i}\right)^n\)</td><td>\(i^n\)</td><td>Reduce \(n\bmod4\).</td></tr>
+    </tbody>
+  </table>
+
+  <div class="trap">
+    <div class="bt">Trap &mdash; arguments are modulo \(2\pi\)</div>
+    <p style="margin-bottom:0">\(\arg(z_1z_2)=\arg z_1+\arg z_2\) is an equality modulo \(2\pi\), not necessarily as principal values. If the sum leaves \((-\pi,\pi]\), subtract or add \(2\pi\). A wrong branch changes the answer by a full turn, which is invisible in \(\tan^{-1}\) but visible in the option.</p>
+  </div>
+
+  <div class="pf"><span><b>B1.2</b> &middot; Concept compression</span><span class="pn"></span></div>
+</section>
+
+<!-- ============================ 20 B1.3 ============================ -->
+<section class="page" data-folio="B1.3">
+  <div class="ph"><span>Part B &middot; Complex Numbers</span><span class="r">B1.3 &middot; Argand geometry and loci</span></div>
+
+  <div class="kicker">B1 &middot; Concept compression</div>
+  <h2><span class="num">B1.3</span>Argand geometry, loci and rotation</h2>
+
+  <h3>1 &middot; Translate the equation before solving it</h3>
+  <table class="tight">
+    <thead><tr><th style="width:60mm">Complex condition</th><th>Cartesian locus</th><th style="width:38mm">Name</th></tr></thead>
+    <tbody>
+      <tr><td>\(|z-z_0|=r\)</td><td>\((x-x_0)^2+(y-y_0)^2=r^2\)</td><td>Circle, centre \(z_0\)</td></tr>
+      <tr><td>\(|z-z_0|\le r\) / \(\lt r\)</td><td>Inside / on the circle</td><td>Disk</td></tr>
+      <tr><td>\(|z-z_1|=|z-z_2|\)</td><td>Perpendicular bisector of \(z_1z_2\)</td><td>Line</td></tr>
+      <tr><td>\(|z-z_0|=k|z-z_1|,\ k\ne1\)</td><td>Circle (Apollonius)</td><td>Apollonius circle</td></tr>
+      <tr><td>\(|z-z_1|+|z-z_2|=2a\)</td><td>Ellipse if \(2a\gt|z_1-z_2|\)</td><td>Ellipse</td></tr>
+      <tr><td>\(\bigl||z-z_1|-|z-z_2|\bigr|=2a\)</td><td>Hyperbola if \(0\lt2a\lt|z_1-z_2|\)</td><td>Hyperbola</td></tr>
+      <tr><td>\(\operatorname{Re}z=a\) / \(\operatorname{Im}z=b\)</td><td>\(x=a\) / \(y=b\)</td><td>Vertical / horizontal line</td></tr>
+      <tr><td>\(\arg(z-z_0)=\theta\)</td><td>Ray from \(z_0\) at angle \(\theta\)</td><td>Half-line</td></tr>
+      <tr><td>\(\arg\dfrac{z-z_1}{z-z_2}=\theta\)</td><td>Arc of a circle through \(z_1,z_2\)</td><td>Circle arc</td></tr>
+      <tr><td>\(\arg\dfrac{z-z_1}{z-z_2}=\dfrac\pi2\)</td><td>Circle with diameter \(z_1z_2\)</td><td>Thales circle</td></tr>
+    </tbody>
+  </table>
+
+  <div class="box">
+    <div class="bt">The 30-second locus routine</div>
+    <p style="margin-bottom:0"><b>1.</b> Modulus difference? &rarr; distance / bisector. <b>2.</b> Argument? &rarr; angle; a quotient gives a circle through two fixed points. <b>3.</b> Sum of distances &rarr; ellipse; difference &rarr; hyperbola. <b>4.</b> \(\operatorname{Re}/\operatorname{Im}\) &rarr; line. Write \(z=x+iy\) only if the geometry is unclear.</p>
+  </div>
+
+  <h3>2 &middot; Rotation &mdash; the most useful geometric operation</h3>
+  <div class="grid2" style="align-items:start">
+    <div>
+      <p class="small">Rotating the vector \(z_1-z_0\) about \(z_0\) through angle \(\theta\) gives</p>
+      \[z_2-z_0=(z_1-z_0)e^{i\theta}.\]
+      <p class="small" style="margin-bottom:0">Special cases: \(\theta=\pi/2\) multiplies by \(i\); \(\theta=\pi\) multiplies by \(-1\); \(\theta=-\pi/2\) multiplies by \(-i\). For a point \(z\) rotated about the origin, the image is \(ze^{i\theta}\).</p>
+    </div>
+    <div>
+      <h3 style="margin-top:0">3 &middot; Angle, collinearity, perpendicularity</h3>
+      <p class="small">The directed angle from \(z_1z_2\) to \(z_1z_3\) is</p>
+      \[\arg\frac{z_3-z_1}{z_2-z_1}.\]
+      <p class="small" style="margin-bottom:0">Collinear: the quotient is real. Perpendicular: the quotient is purely imaginary. Parallel: the quotient is real and positive.</p>
+    </div>
+  </div>
+
+  <h3>4 &middot; Triangles and area</h3>
+  <table class="tight">
+    <thead><tr><th style="width:47mm">Quantity</th><th>Complex formula</th><th style="width:46mm">Check</th></tr></thead>
+    <tbody>
+      <tr><td class="leadcol">Area of \(\triangle z_1z_2z_3\)</td><td>\(\dfrac12\bigl|\operatorname{Im}\bigl((z_2-z_1)\overline{(z_3-z_1)}\bigr)\bigr|\)</td><td>Zero area \(\iff\) collinear.</td></tr>
+      <tr><td class="leadcol">Centroid</td><td>\(\dfrac{z_1+z_2+z_3}{3}\)</td><td>Average of the vertices.</td></tr>
+      <tr><td class="leadcol">Equilateral</td><td>\(z_1^2+z_2^2+z_3^2=z_1z_2+z_2z_3+z_3z_1\)</td><td>Equivalent to \(z_1+\omega z_2+\omega^2z_3=0\) for one orientation.</td></tr>
+      <tr><td class="leadcol">Third vertex</td><td>\(z_3=z_1+(z_2-z_1)e^{\pm i\pi/3}\)</td><td>Two orientations; two answers.</td></tr>
+    </tbody>
+  </table>
+
+  <h3>5 &middot; Reflections and standard circles</h3>
+  <div class="grid2">
+    <div>
+      <table class="tight plain" style="margin-top:0">
+        <tbody>
+          <tr><td class="leadcol" style="width:38mm">Reflect in real axis</td><td>\(\bar z\)</td></tr>
+          <tr><td class="leadcol">Reflect in imaginary axis</td><td>\(-\bar z\)</td></tr>
+          <tr><td class="leadcol">Reflect in \(y=x\)</td><td>\(i\bar z\)</td></tr>
+          <tr><td class="leadcol">Reflect in \(y=-x\)</td><td>\(-i\bar z\)</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div>
+      <p class="small" style="margin-bottom:0">General circle: \(z\bar z+\bar a z+a\bar z+b=0\) with \(b\in\mathbb{R}\): centre \(-a\), radius \(\sqrt{|a|^2-b}\). Completing the square is faster than memorising it.</p>
+    </div>
+  </div>
+
+  <div class="trap">
+    <div class="bt">Trap &mdash; squaring a locus can add points</div>
+    <p style="margin-bottom:0">\(|z-z_1|=|z-z_2|\) is a line, but squaring and simplifying can introduce the whole plane if you divide by a quantity that may be zero. Keep the geometric meaning in view: a locus is a set, not just an equation.</p>
+  </div>
+
+  <div class="pf"><span><b>B1.3</b> &middot; Concept compression</span><span class="pn"></span></div>
+</section>
+
+<!-- ============================ 21 B1.4 ============================ -->
+<section class="page" data-folio="B1.4">
+  <div class="ph"><span>Part B &middot; Complex Numbers</span><span class="r">B1.4 &middot; Roots of unity, max-min, special results</span></div>
+
+  <div class="kicker">B1 &middot; Concept compression</div>
+  <h2><span class="num">B1.4</span>Roots of unity, max-min and special results</h2>
+
+  <h3>1 &middot; Cube roots of unity</h3>
+  <div class="grid2" style="align-items:start">
+    <div>
+      <p class="small">The roots of \(z^3=1\) are \(1,\omega,\omega^2\), where</p>
+      \[\omega=\frac{-1+i\sqrt3}{2}=e^{2\pi i/3},\qquad \omega^2=\bar\omega=\frac1\omega.\]
+      <table class="tight plain" style="margin-top:1mm">
+        <tbody>
+          <tr><td class="leadcol" style="width:36mm">Basic</td><td>\(\omega^3=1,\ 1+\omega+\omega^2=0\)</td></tr>
+          <tr><td class="leadcol">Powers</td><td>\(\omega^{3k}=1,\ \omega^{3k+1}=\omega,\ \omega^{3k+2}=\omega^2\)</td></tr>
+          <tr><td class="leadcol">Conjugate</td><td>\(\bar\omega=\omega^2,\ 1/\omega=\omega^2\)</td></tr>
+          <tr><td class="leadcol">Symmetric sums</td><td>\(\omega+\omega^2=-1,\ \omega^3+\omega^6=2\)</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="box" style="margin-top:0">
+      <div class="bt">The linear-independence result</div>
+      <p class="small" style="margin-bottom:0">If \(a,b,c\in\mathbb{R}\) and \(a+b\omega+c\omega^2=0\), then \(a=b=c\). Reason: \(1,\omega\) are linearly independent over \(\mathbb{R}\), since \(\omega^2=-1-\omega\) gives \((a-c)+(b-c)\omega=0\). This is a frequent &ldquo;find \(a+b+c\)&rdquo; shortcut.</p>
+    </div>
+  </div>
+
+  <h3>2 &middot; \(n\)-th roots of unity</h3>
+  <table class="tight">
+    <thead><tr><th style="width:45mm">Fact</th><th>Result</th><th style="width:45mm">Use</th></tr></thead>
+    <tbody>
+      <tr><td class="leadcol">Roots of \(z^n=1\)</td><td>\(\zeta_k=e^{2k\pi i/n},\ k=0,1,\dots,n-1\)</td><td>Regular \(n\)-gon on \(|z|=1\).</td></tr>
+      <tr><td class="leadcol">Sum</td><td>\(1+\zeta+\zeta^2+\cdots+\zeta^{n-1}=0\) for \(\zeta\ne1\)</td><td>Sum of all \(n\) roots is \(0\).</td></tr>
+      <tr><td class="leadcol">Product</td><td>\(\prod_{k=0}^{n-1}\zeta_k=(-1)^{n-1}\)</td><td>For odd \(n\), product \(1\); even \(n\), \(-1\).</td></tr>
+      <tr><td class="leadcol">Factorisation</td><td>\(z^n-1=(z-1)(1+z+\cdots+z^{n-1})\)</td><td>Cancel the root \(1\) when needed.</td></tr>
+      <tr><td class="leadcol">Roots of \(z^n=\alpha\)</td><td>Multiply one root by all \(n\)-th roots of unity</td><td>Same modulus, rotated arguments.</td></tr>
+    </tbody>
+  </table>
+
+  <h3>3 &middot; The \(z+1/z\) family</h3>
+  <div class="grid2" style="align-items:start">
+    <div>
+      <p class="small">If \(z=e^{i\theta}\), then</p>
+      \[z+\frac1z=2\cos\theta,\qquad z^n+\frac1{z^n}=2\cos n\theta.\]
+      <p class="small" style="margin-bottom:0">Conversely, \(z+1/z=k\) with \(|k|\le2\) gives \(z=e^{\pm i\theta}\), \(\cos\theta=k/2\). If \(|k|\gt2\), \(z\) is real and the equation \(z^2-kz+1=0\) has two real roots whose product is \(1\).</p>
+    </div>
+    <div>
+      <table class="tight plain" style="margin-top:0">
+        <tbody>
+          <tr><td class="leadcol" style="width:39mm">\(z+1/z=1\)</td><td>\(z=e^{\pm i\pi/3}\), so \(z^3=-1\)</td></tr>
+          <tr><td class="leadcol">\(z+1/z=-1\)</td><td>\(z=e^{\pm 2\pi i/3}=\omega,\omega^2\)</td></tr>
+          <tr><td class="leadcol">\(z+1/z=0\)</td><td>\(z=\pm i\)</td></tr>
+          <tr><td class="leadcol">\(z+1/z=2\)</td><td>\(z=1\) (double)</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <h3>4 &middot; Maximum and minimum of \(|z|\)</h3>
+  <table class="tight">
+    <thead><tr><th style="width:58mm">Given</th><th>Maximum</th><th>Minimum</th></tr></thead>
+    <tbody>
+      <tr><td>\(|z-z_0|=r\)</td><td>\(|z_0|+r\)</td><td>\(\bigl||z_0|-r\bigr|\)</td></tr>
+      <tr><td>\(|z-z_0|\le r\)</td><td>\(|z_0|+r\)</td><td>\(\max(0,|z_0|-r)\)</td></tr>
+      <tr><td>\(|z-z_0|=r\), maximise \(|z-a|\)</td><td>\(|a-z_0|+r\)</td><td>\(\bigl||a-z_0|-r\bigr|\)</td></tr>
+      <tr><td>\(|z|=1\), maximise \(|z-a|\)</td><td>\(|a|+1\)</td><td>\(\bigl||a|-1\bigr|\)</td></tr>
+    </tbody>
+  </table>
+  <p class="small">All four are the triangle inequality in disguise: the farthest point on a circle is along the line through the centre; the nearest is on the same line, on the other side if the origin is outside.</p>
+
+  <h3>5 &middot; Unimodular shortcuts (\(|z|=1\))</h3>
+  <div class="grid2">
+    <ul class="small" style="margin-bottom:0">
+      <li>\(|z|=1\iff \bar z=1/z\).</li>
+      <li>\(z=e^{i\theta}\); \(z^n+z^{-n}=2\cos n\theta\).</li>
+      <li>\((z-1)/(z+1)\) is purely imaginary for \(z\ne-1\).</li>
+    </ul>
+    <ul class="small" style="margin-bottom:0">
+      <li>\(|z_1z_2|=1\) if both are unimodular.</li>
+      <li>\(1/z=\bar z\) turns division into reflection.</li>
+      <li>\(|z-a|=|z-b|\) with \(|z|=1\) gives a chord relation.</li>
+    </ul>
+  </div>
+
+  <div class="trap">
+    <div class="bt">Trap &mdash; \(\omega\) is not \(1\)</div>
+    <p style="margin-bottom:0">Every identity above assumes \(\omega\ne1\). Also \(1+\omega^n+\omega^{2n}=3\) if \(3\mid n\), and \(0\) otherwise. Do not write \(1+\omega+\omega^2=1\); the sum is \(0\).</p>
+  </div>
+
+  <div class="pf"><span><b>B1.4</b> &middot; Concept compression</span><span class="pn"></span></div>
+</section>

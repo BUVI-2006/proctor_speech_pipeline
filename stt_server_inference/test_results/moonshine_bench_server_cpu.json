@@ -1,0 +1,863 @@
+{
+  "schemaVersion": 1,
+  "generatedAt": "2026-11-18T06:12:09.496903+00:00",
+  "environment": {
+    "runtime": "python",
+    "pythonVersion": "3.11.9",
+    "os": "Windows-10-10.0.26200-SP0",
+    "cpu": "Intel64 Family 6 Model 183 Stepping 1, GenuineIntel",
+    "logicalCores": 20,
+    "physicalCores": 14,
+    "totalRamGB": 15.7,
+    "torchVersion": "2.15.0+cpu",
+    "torchThreads": 4,
+    "transformersVersion": "5.23.0",
+    "numpyVersion": "2.4.6"
+  },
+  "limitations": [
+    "This run uses the original Hugging Face checkpoint UsefulSensors/moonshine-tiny in fp32 on PyTorch CPU. The browser runs used the ONNX q8 export on ONNX Runtime Web, so precision, runtime and model file differ; results are not a runtime-only comparison.",
+    "Decoding uses model.generate with greedy defaults and the same cap as the browser runs: 6 new tokens per second of audio.",
+    "process_rss is the resident memory of this Python process (interpreter, numpy, torch native libraries, model tensors, allocator arenas). It is not equivalent to Chrome measureUserAgentSpecificMemory or Firefox about:processes values; compare increases, not absolutes.",
+    "The before_load baseline is taken after numpy and psutil are imported and before torch and transformers are imported, so the library import cost is included in the increase.",
+    "Files are fetched sequentially here, while the browser fetched them concurrently, so retrieval stage times are not directly comparable. runtimeInitialization is the torch and transformers import, not WASM download and compile. modelLoading corresponds to browser session creation only loosely.",
+    "encoderMs is measured with forward hooks on the encoder inside generate(); decoderMs is generateMs minus encoderMs and includes the generation loop overhead.",
+    "Total initialization is the sum of the sequential stage timings; memory checkpoints taken between stages are excluded.",
+    "Peak RSS is sampled every 20 ms during each phase; spikes shorter than that can be missed.",
+    "Results describe this server CPU and thread count, not student laptops.",
+    "Audio is captured with PortAudio at 16 kHz; if the device refuses 16 kHz it is captured at its default rate and linearly resampled (reported per utterance).",
+    "A warm run still contacts the Hub for file metadata unless --no-network-check is used."
+  ],
+  "sessions": [
+    {
+      "id": 1,
+      "startedAt": "2026-11-18T06:09:58.251394+00:00",
+      "mode": "cold",
+      "memoryMode": "process_rss",
+      "cacheState": {
+        "modelFilesPresentBeforeLoad": 0,
+        "verifiedEmptyBeforeLoad": true,
+        "clearedByThisScript": true,
+        "claim": "cold: model directory verified empty before load"
+      },
+      "config": {
+        "model": "UsefulSensors/moonshine-tiny",
+        "backend": "pytorch-cpu",
+        "dtype": "fp32",
+        "threads": 4,
+        "decoding": "model.generate greedy defaults, max_new_tokens = max(8, ceil(6 * audio seconds))"
+      },
+      "init": {
+        "stages": {
+          "assetRetrieval": {
+            "ms": 5089.2,
+            "status": "measured",
+            "method": "time.perf_counter() around listing the repo and hf_hub_download of tokenizer, processor and config files, fetched sequentially"
+          },
+          "modelWeightRetrieval": {
+            "ms": 6185.5,
+            "status": "measured",
+            "method": "time.perf_counter() around hf_hub_download of the .safetensors weight file(s)"
+          },
+          "runtimeInitialization": {
+            "ms": 46103.1,
+            "status": "measured",
+            "method": "time.perf_counter() around importing torch, transformers and the Moonshine classes"
+          },
+          "modelLoading": {
+            "ms": 168.3,
+            "status": "measured",
+            "method": "time.perf_counter() around MoonshineForConditionalGeneration.from_pretrained (weights deserialized and model instantiated) and eval()"
+          },
+          "pipelineConstruction": {
+            "ms": 132.5,
+            "status": "measured",
+            "method": "time.perf_counter() around processor load, encoder timing hooks and parameter inspection"
+          },
+          "totalInitialization": {
+            "ms": 57678.6,
+            "status": "measured",
+            "method": "sum of the sequential stage timings; memory checkpoints between stages are excluded"
+          }
+        },
+        "files": [
+          {
+            "file": "config.json",
+            "category": "tokenizer_config",
+            "bytes": 897,
+            "fetchMs": 916.1,
+            "downloadedThisRun": true
+          },
+          {
+            "file": "generation_config.json",
+            "category": "tokenizer_config",
+            "bytes": 189,
+            "fetchMs": 915.0,
+            "downloadedThisRun": true
+          },
+          {
+            "file": "preprocessor_config.json",
+            "category": "tokenizer_config",
+            "bytes": 215,
+            "fetchMs": 913.0,
+            "downloadedThisRun": true
+          },
+          {
+            "file": "tokenizer.json",
+            "category": "tokenizer_config",
+            "bytes": 1985530,
+            "fetchMs": 1149.6,
+            "downloadedThisRun": true
+          },
+          {
+            "file": "model.safetensors",
+            "category": "model_weights",
+            "bytes": 108389192,
+            "fetchMs": 6185.1,
+            "downloadedThisRun": true
+          }
+        ]
+      },
+      "warmup": {
+        "ms": 25.4,
+        "note": "silence clip, first inference after load"
+      },
+      "checkpoints": [
+        {
+          "processRss": {
+            "metric": "process_rss",
+            "method": "psutil memory_info().rss: resident memory of this Python process",
+            "status": "measured",
+            "bytes": 39428096
+          },
+          "processUss": {
+            "metric": "process_uss",
+            "method": "psutil memory_full_info().uss: memory unique to this process",
+            "status": "measured",
+            "bytes": 21749760
+          },
+          "label": "before_load",
+          "atSeconds": 0.33
+        },
+        {
+          "processRss": {
+            "metric": "process_rss",
+            "method": "psutil memory_info().rss: resident memory of this Python process",
+            "status": "measured",
+            "bytes": 65126400
+          },
+          "processUss": {
+            "metric": "process_uss",
+            "method": "psutil memory_full_info().uss: memory unique to this process",
+            "status": "measured",
+            "bytes": 41496576
+          },
+          "label": "after_asset_retrieval",
+          "atSeconds": 5.43
+        },
+        {
+          "processRss": {
+            "metric": "process_rss",
+            "method": "psutil memory_info().rss: resident memory of this Python process",
+            "status": "measured",
+            "bytes": 81084416
+          },
+          "processUss": {
+            "metric": "process_uss",
+            "method": "psutil memory_full_info().uss: memory unique to this process",
+            "status": "measured",
+            "bytes": 52125696
+          },
+          "label": "after_weight_retrieval",
+          "atSeconds": 11.63
+        },
+        {
+          "processRss": {
+            "metric": "process_rss",
+            "method": "psutil memory_info().rss: resident memory of this Python process",
+            "status": "measured",
+            "bytes": 360857600
+          },
+          "processUss": {
+            "metric": "process_uss",
+            "method": "psutil memory_full_info().uss: memory unique to this process",
+            "status": "measured",
+            "bytes": 304947200
+          },
+          "label": "after_runtime_init",
+          "atSeconds": 57.8
+        },
+        {
+          "processRss": {
+            "metric": "process_rss",
+            "method": "psutil memory_info().rss: resident memory of this Python process",
+            "status": "measured",
+            "bytes": 474943488
+          },
+          "processUss": {
+            "metric": "process_uss",
+            "method": "psutil memory_full_info().uss: memory unique to this process",
+            "status": "measured",
+            "bytes": 417124352
+          },
+          "label": "after_model_loading",
+          "atSeconds": 58.05
+        },
+        {
+          "processRss": {
+            "metric": "process_rss",
+            "method": "psutil memory_info().rss: resident memory of this Python process",
+            "status": "measured",
+            "bytes": 493641728
+          },
+          "processUss": {
+            "metric": "process_uss",
+            "method": "psutil memory_full_info().uss: memory unique to this process",
+            "status": "measured",
+            "bytes": 434270208
+          },
+          "label": "after_pipeline_ready",
+          "atSeconds": 58.27
+        },
+        {
+          "processRss": {
+            "metric": "process_rss",
+            "method": "psutil memory_info().rss: resident memory of this Python process",
+            "status": "measured",
+            "bytes": 504705024
+          },
+          "processUss": {
+            "metric": "process_uss",
+            "method": "psutil memory_full_info().uss: memory unique to this process",
+            "status": "measured",
+            "bytes": 440545280
+          },
+          "label": "after_warmup",
+          "atSeconds": 58.38
+        },
+        {
+          "processRss": {
+            "metric": "process_rss",
+            "method": "psutil memory_info().rss: resident memory of this Python process",
+            "status": "measured",
+            "bytes": 511700992
+          },
+          "processUss": {
+            "metric": "process_uss",
+            "method": "psutil memory_full_info().uss: memory unique to this process",
+            "status": "measured",
+            "bytes": 447229952
+          },
+          "label": "after_utterance_1",
+          "atSeconds": 70.92
+        },
+        {
+          "processRss": {
+            "metric": "process_rss",
+            "method": "psutil memory_info().rss: resident memory of this Python process",
+            "status": "measured",
+            "bytes": 514310144
+          },
+          "processUss": {
+            "metric": "process_uss",
+            "method": "psutil memory_full_info().uss: memory unique to this process",
+            "status": "measured",
+            "bytes": 449822720
+          },
+          "label": "after_utterance_2",
+          "atSeconds": 86.15
+        },
+        {
+          "processRss": {
+            "metric": "process_rss",
+            "method": "psutil memory_info().rss: resident memory of this Python process",
+            "status": "measured",
+            "bytes": 518955008
+          },
+          "processUss": {
+            "metric": "process_uss",
+            "method": "psutil memory_full_info().uss: memory unique to this process",
+            "status": "measured",
+            "bytes": 454402048
+          },
+          "label": "after_utterance_3",
+          "atSeconds": 98.6
+        },
+        {
+          "processRss": {
+            "metric": "process_rss",
+            "method": "psutil memory_info().rss: resident memory of this Python process",
+            "status": "measured",
+            "bytes": 524898304
+          },
+          "processUss": {
+            "metric": "process_uss",
+            "method": "psutil memory_full_info().uss: memory unique to this process",
+            "status": "measured",
+            "bytes": 460337152
+          },
+          "label": "after_utterance_4",
+          "atSeconds": 110.96
+        },
+        {
+          "processRss": {
+            "metric": "process_rss",
+            "method": "psutil memory_info().rss: resident memory of this Python process",
+            "status": "measured",
+            "bytes": 533172224
+          },
+          "processUss": {
+            "metric": "process_uss",
+            "method": "psutil memory_full_info().uss: memory unique to this process",
+            "status": "measured",
+            "bytes": 469114880
+          },
+          "label": "after_utterance_5",
+          "atSeconds": 131.17
+        },
+        {
+          "processRss": {
+            "metric": "process_rss",
+            "method": "psutil memory_info().rss: resident memory of this Python process",
+            "status": "measured",
+            "bytes": 532529152
+          },
+          "processUss": {
+            "metric": "process_uss",
+            "method": "psutil memory_full_info().uss: memory unique to this process",
+            "status": "measured",
+            "bytes": 467947520
+          },
+          "label": "after_all_tests",
+          "atSeconds": 131.24
+        }
+      ],
+      "utterances": [
+        {
+          "n": 1,
+          "audioSec": 3.35,
+          "inferenceMs": 49.2,
+          "preprocessMs": 0.3,
+          "encoderMs": 14.1,
+          "decoderMs": 34.7,
+          "generateMs": 48.8,
+          "postprocessMs": 0.1,
+          "generatedTokens": 7,
+          "maxNewTokens": 21,
+          "rtf": 0.015,
+          "roundTripMs": null,
+          "roundTripNote": "not applicable: no worker boundary in the Python script",
+          "cpuTimeMs": 187.5,
+          "cpuCoresUsed": 3.81,
+          "captureSampleRate": 16000,
+          "resampledTo16k": false,
+          "memoryBefore": {
+            "processRss": {
+              "metric": "process_rss",
+              "method": "psutil memory_info().rss: resident memory of this Python process",
+              "status": "measured",
+              "bytes": 504975360
+            },
+            "processUss": {
+              "metric": "process_uss",
+              "method": "psutil memory_full_info().uss: memory unique to this process",
+              "status": "measured",
+              "bytes": 440573952
+            }
+          },
+          "memoryAfter": {
+            "processRss": {
+              "metric": "process_rss",
+              "method": "psutil memory_info().rss: resident memory of this Python process",
+              "status": "measured",
+              "bytes": 511700992
+            },
+            "processUss": {
+              "metric": "process_uss",
+              "method": "psutil memory_full_info().uss: memory unique to this process",
+              "status": "measured",
+              "bytes": 447229952
+            }
+          },
+          "memoryIncrease": {
+            "processRss": {
+              "status": "measured",
+              "bytes": 6725632
+            },
+            "processUss": {
+              "status": "measured",
+              "bytes": 6656000
+            }
+          },
+          "peakDuringInference": {
+            "metric": "process_rss_peak",
+            "status": "measured",
+            "bytes": 511721472,
+            "method": "maximum RSS sampled every 20 ms while the phase ran"
+          },
+          "text": "The cat is sleeping.",
+          "outcome": "transcribed"
+        },
+        {
+          "n": 2,
+          "audioSec": 4.55,
+          "inferenceMs": 69.3,
+          "preprocessMs": 0.4,
+          "encoderMs": 16.9,
+          "decoderMs": 51.9,
+          "generateMs": 68.8,
+          "postprocessMs": 0.1,
+          "generatedTokens": 10,
+          "maxNewTokens": 28,
+          "rtf": 0.015,
+          "roundTripMs": null,
+          "roundTripNote": "not applicable: no worker boundary in the Python script",
+          "cpuTimeMs": 265.6,
+          "cpuCoresUsed": 3.83,
+          "captureSampleRate": 16000,
+          "resampledTo16k": false,
+          "memoryBefore": {
+            "processRss": {
+              "metric": "process_rss",
+              "method": "psutil memory_info().rss: resident memory of this Python process",
+              "status": "measured",
+              "bytes": 512004096
+            },
+            "processUss": {
+              "metric": "process_uss",
+              "method": "psutil memory_full_info().uss: memory unique to this process",
+              "status": "measured",
+              "bytes": 447524864
+            }
+          },
+          "memoryAfter": {
+            "processRss": {
+              "metric": "process_rss",
+              "method": "psutil memory_info().rss: resident memory of this Python process",
+              "status": "measured",
+              "bytes": 514310144
+            },
+            "processUss": {
+              "metric": "process_uss",
+              "method": "psutil memory_full_info().uss: memory unique to this process",
+              "status": "measured",
+              "bytes": 449822720
+            }
+          },
+          "memoryIncrease": {
+            "processRss": {
+              "status": "measured",
+              "bytes": 2306048
+            },
+            "processUss": {
+              "status": "measured",
+              "bytes": 2297856
+            }
+          },
+          "peakDuringInference": {
+            "metric": "process_rss_peak",
+            "status": "measured",
+            "bytes": 514330624,
+            "method": "maximum RSS sampled every 20 ms while the phase ran"
+          },
+          "text": "The students are studying for their exams.",
+          "outcome": "transcribed"
+        },
+        {
+          "n": 3,
+          "audioSec": 6.45,
+          "inferenceMs": 97.1,
+          "preprocessMs": 0.4,
+          "encoderMs": 23.6,
+          "decoderMs": 72.9,
+          "generateMs": 96.6,
+          "postprocessMs": 0.1,
+          "generatedTokens": 15,
+          "maxNewTokens": 39,
+          "rtf": 0.015,
+          "roundTripMs": null,
+          "roundTripNote": "not applicable: no worker boundary in the Python script",
+          "cpuTimeMs": 375.0,
+          "cpuCoresUsed": 3.86,
+          "captureSampleRate": 16000,
+          "resampledTo16k": false,
+          "memoryBefore": {
+            "processRss": {
+              "metric": "process_rss",
+              "method": "psutil memory_info().rss: resident memory of this Python process",
+              "status": "measured",
+              "bytes": 515153920
+            },
+            "processUss": {
+              "metric": "process_uss",
+              "method": "psutil memory_full_info().uss: memory unique to this process",
+              "status": "measured",
+              "bytes": 450658304
+            }
+          },
+          "memoryAfter": {
+            "processRss": {
+              "metric": "process_rss",
+              "method": "psutil memory_info().rss: resident memory of this Python process",
+              "status": "measured",
+              "bytes": 518955008
+            },
+            "processUss": {
+              "metric": "process_uss",
+              "method": "psutil memory_full_info().uss: memory unique to this process",
+              "status": "measured",
+              "bytes": 454402048
+            }
+          },
+          "memoryIncrease": {
+            "processRss": {
+              "status": "measured",
+              "bytes": 3801088
+            },
+            "processUss": {
+              "status": "measured",
+              "bytes": 3743744
+            }
+          },
+          "peakDuringInference": {
+            "metric": "process_rss_peak",
+            "status": "measured",
+            "bytes": 518975488,
+            "method": "maximum RSS sampled every 20 ms while the phase ran"
+          },
+          "text": "Artificial intelligence is transforming the way people work and communicate.",
+          "outcome": "transcribed"
+        },
+        {
+          "n": 4,
+          "audioSec": 9.85,
+          "inferenceMs": 186.4,
+          "preprocessMs": 0.4,
+          "encoderMs": 30.3,
+          "decoderMs": 155.6,
+          "generateMs": 185.8,
+          "postprocessMs": 0.1,
+          "generatedTokens": 38,
+          "maxNewTokens": 60,
+          "rtf": 0.019,
+          "roundTripMs": null,
+          "roundTripNote": "not applicable: no worker boundary in the Python script",
+          "cpuTimeMs": 703.1,
+          "cpuCoresUsed": 3.77,
+          "captureSampleRate": 16000,
+          "resampledTo16k": false,
+          "memoryBefore": {
+            "processRss": {
+              "metric": "process_rss",
+              "method": "psutil memory_info().rss: resident memory of this Python process",
+              "status": "measured",
+              "bytes": 520855552
+            },
+            "processUss": {
+              "metric": "process_uss",
+              "method": "psutil memory_full_info().uss: memory unique to this process",
+              "status": "measured",
+              "bytes": 456298496
+            }
+          },
+          "memoryAfter": {
+            "processRss": {
+              "metric": "process_rss",
+              "method": "psutil memory_info().rss: resident memory of this Python process",
+              "status": "measured",
+              "bytes": 524898304
+            },
+            "processUss": {
+              "metric": "process_uss",
+              "method": "psutil memory_full_info().uss: memory unique to this process",
+              "status": "measured",
+              "bytes": 460337152
+            }
+          },
+          "memoryIncrease": {
+            "processRss": {
+              "status": "measured",
+              "bytes": 4042752
+            },
+            "processUss": {
+              "status": "measured",
+              "bytes": 4038656
+            }
+          },
+          "peakDuringInference": {
+            "metric": "process_rss_peak",
+            "status": "measured",
+            "bytes": 524918784,
+            "method": "maximum RSS sampled every 20 ms while the phase ran"
+          },
+          "text": "The researchers, developer Lightweight Speeds, rather conditioned model that can transcripts, spoken language directly, and up their browser without relaying on cloud-based services.",
+          "outcome": "transcribed"
+        },
+        {
+          "n": 5,
+          "audioSec": 18.2,
+          "inferenceMs": 312.6,
+          "preprocessMs": 1.3,
+          "encoderMs": 55.5,
+          "decoderMs": 255.5,
+          "generateMs": 311.1,
+          "postprocessMs": 0.1,
+          "generatedTokens": 59,
+          "maxNewTokens": 110,
+          "rtf": 0.017,
+          "roundTripMs": null,
+          "roundTripNote": "not applicable: no worker boundary in the Python script",
+          "cpuTimeMs": 1203.1,
+          "cpuCoresUsed": 3.85,
+          "captureSampleRate": 16000,
+          "resampledTo16k": false,
+          "memoryBefore": {
+            "processRss": {
+              "metric": "process_rss",
+              "method": "psutil memory_info().rss: resident memory of this Python process",
+              "status": "measured",
+              "bytes": 526061568
+            },
+            "processUss": {
+              "metric": "process_uss",
+              "method": "psutil memory_full_info().uss: memory unique to this process",
+              "status": "measured",
+              "bytes": 461492224
+            }
+          },
+          "memoryAfter": {
+            "processRss": {
+              "metric": "process_rss",
+              "method": "psutil memory_info().rss: resident memory of this Python process",
+              "status": "measured",
+              "bytes": 533172224
+            },
+            "processUss": {
+              "metric": "process_uss",
+              "method": "psutil memory_full_info().uss: memory unique to this process",
+              "status": "measured",
+              "bytes": 469114880
+            }
+          },
+          "memoryIncrease": {
+            "processRss": {
+              "status": "measured",
+              "bytes": 7110656
+            },
+            "processUss": {
+              "status": "measured",
+              "bytes": 7622656
+            }
+          },
+          "peakDuringInference": {
+            "metric": "process_rss_peak",
+            "status": "measured",
+            "bytes": 535531520,
+            "method": "maximum RSS sampled every 20 ms while the phase ran"
+          },
+          "text": "A technology continues to evolve, deploying efficient phased-to-tech systems and resource-concentive measures as we come increasingly important, particularly when balanced, seen transcription accuracy, inference latency, memory consumption on computational efficiency, across different browsers and hardware configurations.",
+          "outcome": "transcribed"
+        }
+      ],
+      "storage": {
+        "onDiskModelStore": {
+          "status": "measured",
+          "totalBytes": 110376023,
+          "bytesByCategory": {
+            "tokenizer_config": 1986831,
+            "model_weights": 108389192
+          },
+          "files": [
+            {
+              "file": "config.json",
+              "category": "tokenizer_config",
+              "bytes": 897,
+              "fetchMs": 916.1,
+              "downloadedThisRun": true
+            },
+            {
+              "file": "generation_config.json",
+              "category": "tokenizer_config",
+              "bytes": 189,
+              "fetchMs": 915.0,
+              "downloadedThisRun": true
+            },
+            {
+              "file": "preprocessor_config.json",
+              "category": "tokenizer_config",
+              "bytes": 215,
+              "fetchMs": 913.0,
+              "downloadedThisRun": true
+            },
+            {
+              "file": "tokenizer.json",
+              "category": "tokenizer_config",
+              "bytes": 1985530,
+              "fetchMs": 1149.6,
+              "downloadedThisRun": true
+            },
+            {
+              "file": "model.safetensors",
+              "category": "model_weights",
+              "bytes": 108389192,
+              "fetchMs": 6185.1,
+              "downloadedThisRun": true
+            }
+          ],
+          "method": "os.path.getsize of each file in the model directory"
+        },
+        "inMemoryParameters": {
+          "status": "measured",
+          "count": 27092736,
+          "bytes": 108370944,
+          "method": "sum of numel and numel * element_size over model.parameters()"
+        },
+        "transferred": {
+          "status": "estimated",
+          "bytes": 110376023,
+          "method": "sum of on-disk sizes of files downloaded in this run; 0 when all files already existed. Wire-level overhead is not observable through hf_hub_download"
+        }
+      },
+      "summary": {
+        "utterances": 5,
+        "transcribed": 5,
+        "empty": 0,
+        "inferenceMs": {
+          "avg": 142.92,
+          "min": 49.2,
+          "max": 312.6
+        },
+        "encoderMsAvg": 28.08,
+        "decoderMsAvg": 114.12,
+        "rtfAvg": 0.016,
+        "cpuCoresUsedAvg": 3.824,
+        "memoryIncreaseFromBaseline": {
+          "after_asset_retrieval": {
+            "processRss": {
+              "status": "measured",
+              "bytes": 25698304
+            },
+            "processUss": {
+              "status": "measured",
+              "bytes": 19746816
+            }
+          },
+          "after_weight_retrieval": {
+            "processRss": {
+              "status": "measured",
+              "bytes": 41656320
+            },
+            "processUss": {
+              "status": "measured",
+              "bytes": 30375936
+            }
+          },
+          "after_runtime_init": {
+            "processRss": {
+              "status": "measured",
+              "bytes": 321429504
+            },
+            "processUss": {
+              "status": "measured",
+              "bytes": 283197440
+            }
+          },
+          "after_model_loading": {
+            "processRss": {
+              "status": "measured",
+              "bytes": 435515392
+            },
+            "processUss": {
+              "status": "measured",
+              "bytes": 395374592
+            }
+          },
+          "after_pipeline_ready": {
+            "processRss": {
+              "status": "measured",
+              "bytes": 454213632
+            },
+            "processUss": {
+              "status": "measured",
+              "bytes": 412520448
+            }
+          },
+          "after_warmup": {
+            "processRss": {
+              "status": "measured",
+              "bytes": 465276928
+            },
+            "processUss": {
+              "status": "measured",
+              "bytes": 418795520
+            }
+          },
+          "after_utterance_1": {
+            "processRss": {
+              "status": "measured",
+              "bytes": 472272896
+            },
+            "processUss": {
+              "status": "measured",
+              "bytes": 425480192
+            }
+          },
+          "after_utterance_2": {
+            "processRss": {
+              "status": "measured",
+              "bytes": 474882048
+            },
+            "processUss": {
+              "status": "measured",
+              "bytes": 428072960
+            }
+          },
+          "after_utterance_3": {
+            "processRss": {
+              "status": "measured",
+              "bytes": 479526912
+            },
+            "processUss": {
+              "status": "measured",
+              "bytes": 432652288
+            }
+          },
+          "after_utterance_4": {
+            "processRss": {
+              "status": "measured",
+              "bytes": 485470208
+            },
+            "processUss": {
+              "status": "measured",
+              "bytes": 438587392
+            }
+          },
+          "after_utterance_5": {
+            "processRss": {
+              "status": "measured",
+              "bytes": 493744128
+            },
+            "processUss": {
+              "status": "measured",
+              "bytes": 447365120
+            }
+          },
+          "after_all_tests": {
+            "processRss": {
+              "status": "measured",
+              "bytes": 493101056
+            },
+            "processUss": {
+              "status": "measured",
+              "bytes": 446197760
+            }
+          }
+        },
+        "peakProcessRss": {
+          "status": "measured",
+          "bytes": 535531520,
+          "method": "maximum of all sampled phase peaks"
+        }
+      }
+    }
+  ]
+}

@@ -1,0 +1,214 @@
+<!-- ============================ 24 B3 LEVEL 1 + 2 ============================ -->
+<section class="page" data-folio="B3">
+  <div class="ph"><span>Part B &middot; Complex Numbers</span><span class="r">B3 &middot; Level 1 + Level 2</span></div>
+
+  <div class="lvl"><span class="badge">Level 1</span><h2>Foundations</h2><span class="sub">Direct computation &middot; cover the grey strip &middot; 45&ndash;75 seconds each</span></div>
+
+  <div class="q"><span class="qn">Q1</span><span class="tag">Numerical</span> <span class="stem">For \(z=3-4i\), find \(|z|\), \(\bar z\) and \(\dfrac1z\).</span></div>
+  <div class="sol"><span class="lab">Answer &middot;</span> <span class="ans">\(5,\ 3+4i,\ \dfrac{3+4i}{25}\).</span> \(|z|=\sqrt{9+16}=5\); \(\bar z=3+4i\); \(\frac1z=\frac{\bar z}{|z|^2}=\frac{3+4i}{25}\). <span class="trick"><b class="t">Route:</b> division is multiplication by the conjugate over \(|z|^2\).</span></div>
+
+  <div class="q"><span class="qn">Q2</span><span class="tag">Numerical</span> <span class="stem">Evaluate \((1+i)^{10}\).</span></div>
+  <div class="sol"><span class="lab">Answer &middot;</span> <span class="ans">\(32i\).</span> \((1+i)^2=2i\), so \((1+i)^{10}=(2i)^5=32i^5=32i\). <span class="trick"><b class="t">Route:</b> pair the base before expanding; \(i^5=i\).</span></div>
+
+  <div class="q"><span class="qn">Q3</span><span class="tag">Numerical</span> <span class="stem">Find the modulus and the principal argument of \(z=-1+i\sqrt3\).</span></div>
+  <div class="sol"><span class="lab">Answer &middot;</span> <span class="ans">\(|z|=2,\ \arg z=\dfrac{2\pi}{3}\).</span> \(r=\sqrt{1+3}=2\). The point is in quadrant II, so \(\theta=\pi-\tan^{-1}(\sqrt3)=2\pi/3\). <span class="trick"><b class="t">Route:</b> quadrant first, then the reference angle; never trust \(\tan^{-1}(y/x)\) alone.</span></div>
+
+  <div class="lvl" style="margin-top:4.5mm"><span class="badge">Level 2</span><h2>Two-step models</h2><span class="sub">Standard Mains mix &middot; argument and loci</span></div>
+
+  <div class="q"><span class="qn">Q4</span><span class="tag">Numerical</span> <span class="stem">If \(z=\dfrac{1+i}{1-i}\), find \(z^{2026}\).</span></div>
+  <div class="sol"><span class="lab">Answer &middot;</span> <span class="ans">\(-1\).</span> \(\frac{1+i}{1-i}=i\). Since \(2026=4(506)+2\), \(i^{2026}=i^2=-1\). <span class="trick"><b class="t">Route:</b> simplify the quotient to a power of \(i\), then reduce the exponent mod \(4\).</span></div>
+
+  <div class="q"><span class="qn">Q5</span><span class="tag">MCQ</span> <span class="stem">The locus of \(z\) satisfying \(|z-1|^2+|z+1|^2=4\) is</span>
+    <div class="opts">(a) the real axis &nbsp;&nbsp; (b) the imaginary axis &nbsp;&nbsp; (c) \(|z|=1\) &nbsp;&nbsp; (d) \(|z|=2\)</div>
+  </div>
+  <div class="sol"><span class="lab">Answer &middot;</span> <span class="ans">(c).</span> Use \(|z-1|^2+|z+1|^2=2|z|^2+2\). Setting this equal to \(4\) gives \(2|z|^2=2\), so \(|z|=1\). <span class="trick"><b class="t">Route:</b> the parallelogram identity removes \(x\) and \(y\) in one line.</span></div>
+
+  <div class="q"><span class="qn">Q6</span><span class="tag">Numerical</span> <span class="stem">If \(|z-3|=2\), find the maximum values of \(|z|\) and \(|z+4|\).</span></div>
+  <div class="sol"><span class="lab">Answer &middot;</span> <span class="ans">\(5\) and \(9\).</span> The locus is a circle centred at \(3\) with radius \(2\). \(\max|z|=3+2=5\). The distance from \(-4\) to the centre is \(7\), so \(\max|z+4|=7+2=9\). <span class="trick"><b class="t">Route:</b> farthest point = distance between centres + radius.</span></div>
+
+  <div class="pf"><span><b>B3</b> &middot; Level 1 + 2</span><span class="pn"></span></div>
+</section>
+
+<!-- ============================ 25 B4 LEVEL 3 ============================ -->
+<section class="page" data-folio="B4">
+  <div class="ph"><span>Part B &middot; Complex Numbers</span><span class="r">B4 &middot; Level 3</span></div>
+
+  <div class="lvl"><span class="badge">Level 3</span><h2>JEE-style synthesis</h2><span class="sub">Locus inversion &middot; rotation &middot; De Moivre</span></div>
+
+  <div class="q" style="margin-top:3mm"><span class="qn">Q7</span><span class="tag">MCQ</span> <span class="stem">If \(|z|=1\), \(z\ne-1\), and \(w=\dfrac{z-1}{z+1}\), then the locus of \(w\) is</span>
+    <div class="opts">(a) the real axis &nbsp;&nbsp; (b) the imaginary axis &nbsp;&nbsp; (c) the unit circle &nbsp;&nbsp; (d) a circle of radius \(2\)</div>
+  </div>
+  <div class="sol"><span class="lab">Answer &middot;</span> <span class="ans">(b).</span> Solve for \(z\): \(w(z+1)=z-1\Rightarrow z=\frac{1+w}{1-w}\). Then \(|z|=1\Rightarrow|1+w|=|1-w|\), which says \(w\) is equidistant from \(1\) and \(-1\). Hence \(\operatorname{Re}w=0\): the imaginary axis. <span class="trick"><b class="t">Route:</b> invert the Möbius map, then use \(|z|=1\). Do not substitute \(z=x+iy\) and expand.</span></div>
+
+  <div class="q"><span class="qn">Q8</span><span class="tag">Numerical</span> <span class="stem">If \(z_1=1+2i\) and \(z_2=3+4i\) are two vertices of an equilateral triangle, find the two possible values of the third vertex \(z_3\).</span></div>
+  <div class="sol"><span class="lab">Answer &middot;</span> <span class="ans">\((2-\sqrt3)+i(3+\sqrt3)\) or \((2+\sqrt3)+i(3-\sqrt3)\).</span> Rotate the side \(z_2-z_1=2+2i\) by \(\pm60^\circ\):
+    \[z_3=z_1+(2+2i)e^{\pm i\pi/3}.\]
+    Using \(e^{\pm i\pi/3}=\frac12\pm i\frac{\sqrt3}{2}\) gives the two values. <span class="trick"><b class="t">Route:</b> an equilateral triangle has two orientations; always produce both unless the diagram fixes one.</span></div>
+
+  <div class="q"><span class="qn">Q9</span><span class="tag">Numerical</span> <span class="stem">If \(\alpha,\beta\) are the roots of \(x^2-2x+4=0\), find \(\alpha^{2025}+\beta^{2025}\).</span></div>
+  <div class="sol"><span class="lab">Answer &middot;</span> <span class="ans">\(-2^{2026}\).</span> The roots are \(1\pm i\sqrt3=2e^{\pm i\pi/3}\). Hence
+    \[\alpha^{2025}+\beta^{2025}=2\cdot2^{2025}\cos\frac{2025\pi}{3}=2^{2026}\cos(675\pi)=-2^{2026}.\]
+    <span class="trick"><b class="t">Route:</b> polar roots convert a huge power into one cosine. Reduce the angle modulo \(2\pi\) before evaluating.</span></div>
+
+  <div class="q"><span class="qn">Q10</span><span class="tag">Challenge</span> <span class="stem">The roots of \(x^2-px+q=0\) are \(\alpha,\beta\). If \(\alpha+1,\beta+1\) are the roots of \(x^2-qx+p=0\), find \(p+q\).</span></div>
+  <div class="sol"><span class="lab">Answer &middot;</span> <span class="ans">\(-4\).</span> Original: \(S=p,\ P=q\). New sum \(=p+2=q\); new product \(=(p+1)(q+1)?\) No &mdash; carefully: \((\alpha+1)(\beta+1)=q+p+1\), and this must equal \(p\). Hence \(q+1=0\), so \(q=-1\) and \(p=q-2=-3\). Thus \(p+q=-4\). <span class="trick"><b class="t">Route:</b> write the new sum and product in terms of the old, then equate to the new coefficients.</span></div>
+
+  <div class="trap">
+    <div class="bt">The mistake in Q10</div>
+    <p style="margin-bottom:0">Do not set the new product equal to \(q\). The new equation is \(x^2-qx+p=0\), so its product is \(p\), not \(q\). Reading coefficients in the wrong order is the entire difficulty of the question.</p>
+  </div>
+
+  <div class="pf"><span><b>B4</b> &middot; Level 3</span><span class="pn"></span></div>
+</section>
+
+<!-- ============================ 26 B5 VAULT ============================ -->
+<section class="page" data-folio="B5">
+  <div class="ph"><span>Part B &middot; Complex Numbers</span><span class="r">B5 &middot; PYQ Vault 2021&ndash;2025</span></div>
+
+  <div class="kicker">B5 &middot; Previous-year vault</div>
+  <h2><span class="num">B5</span>Twelve questions from 2021&ndash;2025</h2>
+  <p class="small" style="margin-bottom:2mm"><b>Reconstructed models</b> from reported papers. Attempt in <b>20 minutes</b>; key on page 27. Write your answers in the grid at the bottom.</p>
+
+  <div class="q"><span class="qn">Q1</span><span class="tag">2021</span><span class="tag">Numerical</span> <span class="stem">If \(z=\dfrac{1+i}{1-i}\), find \(z^{2021}\).</span></div>
+  <div class="q"><span class="qn">Q2</span><span class="tag">2021</span><span class="tag">MCQ</span> <span class="stem">The locus of \(z\) satisfying \(|z-1|=|z+1|\) is</span>
+    <div class="opts">(a) the real axis &nbsp;&nbsp; (b) the imaginary axis &nbsp;&nbsp; (c) \(|z|=1\) &nbsp;&nbsp; (d) a circle of radius \(1\)</div>
+  </div>
+  <div class="q"><span class="qn">Q3</span><span class="tag">2022</span><span class="tag">Numerical</span> <span class="stem">Find \((1+i)^8+(1-i)^8\).</span></div>
+  <div class="q"><span class="qn">Q4</span><span class="tag">2022</span><span class="tag">Numerical</span> <span class="stem">If \(|z|=1\) and \(\arg z=\dfrac\pi4\), find \(z+\dfrac1z\).</span></div>
+  <div class="q"><span class="qn">Q5</span><span class="tag">2023</span><span class="tag">Numerical</span> <span class="stem">If \(z=\cos\theta+i\sin\theta\), simplify \(\dfrac{z^2-1}{z^2+1}\).</span></div>
+  <div class="q"><span class="qn">Q6</span><span class="tag">2023</span><span class="tag">Numerical</span> <span class="stem">If \(\alpha,\beta\) are the roots of \(x^2-\sqrt2x+2=0\), find \(\alpha^{14}+\beta^{14}\).</span></div>
+  <div class="q"><span class="qn">Q7</span><span class="tag">2023</span><span class="tag">Numerical</span> <span class="stem">If \(\omega\) is a non-real cube root of unity, find \((1+\omega-\omega^2)^3\).</span></div>
+  <div class="q"><span class="qn">Q8</span><span class="tag">2024</span><span class="tag">Numerical</span> <span class="stem">If \(z^2+z+1=0\) and \(\operatorname{Im}z\gt0\), find \(z^{2024}+z^{2025}\).</span></div>
+  <div class="q"><span class="qn">Q9</span><span class="tag">2024</span><span class="tag">MCQ</span> <span class="stem">The locus of \(z\) satisfying \(\arg\dfrac{z-1}{z+1}=\dfrac\pi3\) is</span>
+    <div class="opts">(a) a line &nbsp;&nbsp; (b) the upper arc of a circle through \(\pm1\) &nbsp;&nbsp; (c) an ellipse &nbsp;&nbsp; (d) a parabola</div>
+  </div>
+  <div class="q"><span class="qn">Q10</span><span class="tag">2025</span><span class="tag">Numerical</span> <span class="stem">If \(|z-3-4i|=2\), find the maximum value of \(|z|\).</span></div>
+  <div class="q"><span class="qn">Q11</span><span class="tag">2025</span><span class="tag">Numerical</span> <span class="stem">If \(z+\dfrac1z=1\), find \(z^{2025}+\dfrac1{z^{2025}}\).</span></div>
+  <div class="q"><span class="qn">Q12</span><span class="tag">2025</span><span class="tag">Numerical</span> <span class="stem">Find the sum of all roots of \(z^6+z^3+1=0\).</span></div>
+
+  <h3 style="margin-top:3.5mm">Your answer grid</h3>
+  <table class="tight" style="margin-bottom:0">
+    <tbody>
+      <tr><td class="c" style="width:12mm"><b>Q1</b></td><td style="width:28mm"></td><td class="c" style="width:12mm"><b>Q7</b></td><td></td></tr>
+      <tr><td class="c"><b>Q2</b></td><td></td><td class="c"><b>Q8</b></td><td></td></tr>
+      <tr><td class="c"><b>Q3</b></td><td></td><td class="c"><b>Q9</b></td><td></td></tr>
+      <tr><td class="c"><b>Q4</b></td><td></td><td class="c"><b>Q10</b></td><td></td></tr>
+      <tr><td class="c"><b>Q5</b></td><td></td><td class="c"><b>Q11</b></td><td></td></tr>
+      <tr><td class="c"><b>Q6</b></td><td></td><td class="c"><b>Q12</b></td><td></td></tr>
+    </tbody>
+  </table>
+
+  <div class="pf"><span><b>B5</b> &middot; Vault</span><span class="pn"></span></div>
+</section>
+
+<!-- ============================ 27 B5 KEY ============================ -->
+<section class="page" data-folio="B5">
+  <div class="ph"><span>Part B &middot; Complex Numbers</span><span class="r">B5 &middot; Vault key</span></div>
+
+  <div class="kicker">B5 &middot; Answers</div>
+  <h2><span class="num">B5</span>Key &mdash; answer plus the first line</h2>
+
+  <table class="tight">
+    <thead><tr><th style="width:8mm">Q</th><th style="width:34mm">Answer</th><th>Short solution / route</th></tr></thead>
+    <tbody>
+      <tr><td class="c"><b>1</b></td><td class="leadcol">\(i\)</td><td>\(\frac{1+i}{1-i}=i\); \(2021=4(505)+1\), so \(i^{2021}=i\).</td></tr>
+      <tr><td class="c"><b>2</b></td><td class="leadcol">(b)</td><td>Equidistant from \(1\) and \(-1\): the perpendicular bisector of the segment joining them, i.e. the imaginary axis.</td></tr>
+      <tr><td class="c"><b>3</b></td><td class="leadcol">\(32\)</td><td>\((1+i)^2=2i\Rightarrow(1+i)^8=(2i)^4=16\). Similarly \((1-i)^8=16\). Sum \(32\).</td></tr>
+      <tr><td class="c"><b>4</b></td><td class="leadcol">\(\sqrt2\)</td><td>\(z=e^{i\pi/4}\), so \(z+1/z=2\cos(\pi/4)=\sqrt2\).</td></tr>
+      <tr><td class="c"><b>5</b></td><td class="leadcol">\(i\tan\theta\)</td><td>\(z^2=e^{2i\theta}\). \(\frac{e^{2i\theta}-1}{e^{2i\theta}+1}=\frac{2i\sin\theta}{2\cos\theta}=i\tan\theta\).</td></tr>
+      <tr><td class="c"><b>6</b></td><td class="leadcol">\(-128\)</td><td>Roots \(=\sqrt2\,e^{\pm i\pi/3}\). Sum \(=2(\sqrt2)^{14}\cos(14\pi/3)=2\cdot128\cdot(-\frac12)=-128\).</td></tr>
+      <tr><td class="c"><b>7</b></td><td class="leadcol">\(-8\)</td><td>\(1+\omega=-\omega^2\), so \(1+\omega-\omega^2=-2\omega^2\). Cube: \(-8\omega^6=-8\).</td></tr>
+      <tr><td class="c"><b>8</b></td><td class="leadcol">\(-\omega=e^{-i\pi/3}\)</td><td>\(z=\omega\) (since \(\operatorname{Im}z\gt0\)). \(2024\equiv2\pmod3\), \(2025\equiv0\), so \(z^{2024}+z^{2025}=z^2+1=-z=-\omega\).</td></tr>
+      <tr><td class="c"><b>9</b></td><td class="leadcol">(b)</td><td>Angle \(\pi/3\) subtended by chord from \(-1\) to \(1\): an arc of a circle through \(\pm1\), above the real axis. Radius \(=1/\sin(\pi/3)=2/\sqrt3\).</td></tr>
+      <tr><td class="c"><b>10</b></td><td class="leadcol">\(7\)</td><td>Centre \(3+4i\), radius \(2\); \(|3+4i|=5\). Maximum \(=5+2=7\).</td></tr>
+      <tr><td class="c"><b>11</b></td><td class="leadcol">\(-2\)</td><td>\(z^2-z+1=0\Rightarrow z=e^{\pm i\pi/3}\). Then \(z^n+z^{-n}=2\cos(n\pi/3)\); at \(n=2025\), \(2\cos(675\pi)=-2\).</td></tr>
+      <tr><td class="c"><b>12</b></td><td class="leadcol">\(0\)</td><td>\(z^6+z^3+1=(z^9-1)/(z^3-1)\): the roots are the 9th roots of unity excluding the cube roots. Their sum is \(0-0=0\).</td></tr>
+    </tbody>
+  </table>
+
+  <div class="grid2">
+    <div>
+      <h3 style="margin-top:1mm">Scoring</h3>
+      <table class="tight plain" style="margin-top:0">
+        <tbody>
+          <tr><td class="leadcol" style="width:22mm">10&ndash;12</td><td>Exam-ready. Move to the mixed checkpoint.</td></tr>
+          <tr><td class="leadcol">7&ndash;9</td><td>Revise the missed themes on pages 18&ndash;21, then retry.</td></tr>
+          <tr><td class="leadcol">4&ndash;6</td><td>Rebuild the locus and polar tables from memory.</td></tr>
+          <tr><td class="leadcol">0&ndash;3</td><td>Return to Level 1; do not attempt timed sets yet.</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div>
+      <h3 style="margin-top:1mm">Three patterns worth naming</h3>
+      <ul class="small" style="margin-bottom:0">
+        <li><b>Powers</b> (Q1, Q3, Q6, Q8, Q11): polar form, reduce the angle mod \(2\pi\) (or the exponent mod \(4\)).</li>
+        <li><b>Loci</b> (Q2, Q9): distance &rarr; bisector; angle subtended by a chord &rarr; arc of a circle.</li>
+        <li><b>Roots of unity</b> (Q7, Q8, Q12): \(1+\omega+\omega^2=0\), and sums of roots vanish.</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="trap">
+    <div class="bt">Most common miss</div>
+    <p style="margin-bottom:0"><b>Q8:</b> forgetting the condition \(\operatorname{Im}z\gt0\), which selects \(z=\omega\) and not \(\omega^2\). <b>Q9:</b> choosing &ldquo;a line&rdquo; because the equation looks like an argument; a quotient of distances produces a circle arc, not a straight line (unless the angle is \(0\) or \(\pi\)).</p>
+  </div>
+
+  <div class="pf"><span><b>B5</b> &middot; Vault key</span><span class="pn"></span></div>
+</section>
+
+<!-- ============================ 28 B6 ERROR CONTROL ============================ -->
+<section class="page" data-folio="B6">
+  <div class="ph"><span>Part B &middot; Complex Numbers</span><span class="r">B6 &middot; Error control and self-test</span></div>
+
+  <div class="kicker">B6 &middot; Correction</div>
+  <h2><span class="num">B6</span>Error control &mdash; the complex-number edition</h2>
+
+  <p class="small">Complex-number errors are usually <b>branch errors</b> or <b>translation errors</b>: the right algebra with the wrong quadrant, or the right locus with the wrong object. Check these before redoing a question.</p>
+
+  <table class="tight">
+    <thead><tr><th style="width:7mm">#</th><th style="width:52mm">Error</th><th style="width:54mm">What it looks like</th><th>Permanent fix</th></tr></thead>
+    <tbody>
+      <tr><td class="c">1</td><td class="leadcol">\(|z|^2\) confused with \(z^2\)</td><td>Writing \(|z|^2=z^2\), then treating a real as complex.</td><td>Use \(|z|^2=z\bar z\); it is real and non-negative.</td></tr>
+      <tr><td class="c">2</td><td class="leadcol">Wrong argument quadrant</td><td>\(\tan^{-1}(y/x)\) used in Q II or III.</td><td>Locate the point first; adjust by \(\pi\); principal value in \((-\pi,\pi]\).</td></tr>
+      <tr><td class="c">3</td><td class="leadcol">Conjugate roots with complex coefficients</td><td>Assuming \(p+iq\) and \(p-iq\) are both roots of a quadratic with non-real coefficients.</td><td>The theorem needs real coefficients. Otherwise solve directly.</td></tr>
+      <tr><td class="c">4</td><td class="leadcol">Missing \(n\)-th roots</td><td>Reporting only the principal root of \(z^n=\alpha\).</td><td>There are \(n\) roots, equally spaced in argument.</td></tr>
+      <tr><td class="c">5</td><td class="leadcol">\(\omega\) treated as \(1\)</td><td>Using \(1+\omega+\omega^2=1\) or \(\omega^3=\omega\).</td><td>\(\omega^3=1\), \(1+\omega+\omega^2=0\).</td></tr>
+      <tr><td class="c">6</td><td class="leadcol">Triangle inequality abused</td><td>Writing \(|z_1+z_2|=|z_1|+|z_2|\) without checking direction.</td><td>Equality only when \(z_1/z_2\ge0\) real.</td></tr>
+      <tr><td class="c">7</td><td class="leadcol">Rotation sign</td><td>Multiplying by \(e^{i\theta}\) for a clockwise rotation.</td><td>Counter-clockwise \(=+\theta\); clockwise \(=-\theta\).</td></tr>
+      <tr><td class="c">8</td><td class="leadcol">Squaring a locus</td><td>Adding points or losing the geometric set.</td><td>Translate to geometry first; square only with equivalence.</td></tr>
+    </tbody>
+  </table>
+
+  <h3>Five-question self-test (7 minutes)</h3>
+  <table class="tight">
+    <thead><tr><th style="width:8mm">#</th><th>Question</th><th style="width:40mm">Answer</th></tr></thead>
+    <tbody>
+      <tr><td class="c">1</td><td>If \(|z|=2\) and \(\arg z=3\pi/4\), write \(z\) in Cartesian form.</td><td class="leadcol">\(-\sqrt2+i\sqrt2\)</td></tr>
+      <tr><td class="c">2</td><td>If \(z=\dfrac{1+i\sqrt3}{1-i\sqrt3}\), find \(z^3\).</td><td class="leadcol">\(1\)</td></tr>
+      <tr><td class="c">3</td><td>If \(|z|=1\), find the maximum of \(|z-3+4i|\).</td><td class="leadcol">\(6\)</td></tr>
+      <tr><td class="c">4</td><td>Number of complex solutions of \(z^2=\bar z\).</td><td class="leadcol">\(4\)</td></tr>
+      <tr><td class="c">5</td><td>Sum of the 2025-th powers of all roots of \(z^{2025}=1\).</td><td class="leadcol">\(2025\)</td></tr>
+    </tbody>
+  </table>
+
+  <div class="grid2">
+    <div class="trap" style="margin-top:0">
+      <div class="bt">Self-test 4 explained</div>
+      <p class="small" style="margin-bottom:0">Write \(z=re^{i\theta}\): \(r^2e^{2i\theta}=re^{-i\theta}\). Thus \(r=0\) or \(r=1\); and \(3\theta\equiv0\pmod{2\pi}\), giving \(\theta=0,2\pi/3,4\pi/3\). The solutions are \(0,1,\omega,\omega^2\): four in total. Sympy-style algebra alone often reports only \(0,1\).</p>
+    </div>
+    <div class="box" style="margin-top:0">
+      <div class="bt">Your 48-hour retest</div>
+      <ul class="small" style="margin-bottom:0">
+        <li>Re-solve only the questions marked <b>X</b> or <b>S</b>, from a blank page.</li>
+        <li>Before starting, say the geometric meaning of the equation aloud.</li>
+        <li>If the same branch error repeats, write &ldquo;quadrant first&rdquo; on your formula sheet.</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="note">
+    <b>Complex chapter &mdash; final recall test.</b> On a blank sheet, write: (1) the six modulus identities; (2) the four quadrant formulas for \(\arg\); (3) the five locus translations; (4) the cube-root identities; (5) the rotation formula. If this takes more than five minutes, revisit pages 18&ndash;21.
+  </div>
+
+  <div class="pf"><span><b>B6</b> &middot; Error control</span><span class="pn"></span></div>
+</section>
